@@ -7,6 +7,7 @@ IDA CALIFANO...
 RITA CASO....  
 Ciao ora funziona?
 lll
+oooooooo
 ## Documentazione
 - [Documento di Specifica dei Requisiti](docs/requisiti/documento_specifica_requisiti.pdf)
 ## Compilazione
