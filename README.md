@@ -6,6 +6,7 @@ Progetto di Ingegneria del Software – Università degli Studi di Salerno, A.A.
 IDA CALIFANO...
 RITA CASO....  
 Ciao ora funziona?
+lll
 ## Documentazione
 - [Documento di Specifica dei Requisiti](docs/requisiti/documento_specifica_requisiti.pdf)
 ## Compilazione
