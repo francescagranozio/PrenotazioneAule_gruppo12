@@ -1,0 +1,19 @@
+% 04-requisiti-non-funzionali.tex
+\section{Requisiti non funzionali}\label{sec:requisiti-non-funzionali}
+
+\subsection{Funzionamento e affidabilità}
+\begin{tabellarequisiti}{Caso d'uso correlato}
+  NF1 & \reqtitle{Esecuzione locale} \newline L'applicazione deve funzionare senza dipendere da connessioni di rete o da servizi esterni. & UC36 & Must have & Basso & \prio{2} \\ \hline
+  NF2 & \reqtitle{Integrità dell'archivio} \newline In caso di errore durante il salvataggio, il file dell'archivio deve conservare l'ultima versione salvata correttamente. & UC40 & Must have & Alto & \prio{1} \\
+\end{tabellarequisiti}
+
+\Needspace*{14\baselineskip}
+\subsection{Vincoli di sviluppo}
+\begin{tabellarequisiti}{Caso d'uso correlato}
+  NF3 & \reqtitle{Compilazione tramite Maven} \newline Il progetto deve poter essere compilato tramite Maven. & -- & Must have & Basso & \prio{2} \\ \hline
+  NF4 & \reqtitle{Esecuzione dei test tramite Maven} \newline I test automatizzati devono poter essere eseguiti tramite Maven. & -- & Must have & Basso & \prio{2} \\ \hline
+  NF5 & \reqtitle{Test unitari} \newline Tutte le classi, a eccezione di quelle relative all'interfaccia utente, devono essere accompagnate da test unitari automatizzati realizzati mediante JUnit. & -- & Must have & Medio & \prio{1} \\ \hline
+  NF6 & \reqtitle{Superamento dei test} \newline Tutti i test unitari devono essere superati con successo. & -- & Must have & Medio & \prio{1} \\ \hline
+  NF7 & \reqtitle{Documentazione delle interfacce} \newline Le interfacce pubbliche delle classi devono essere documentate mediante commenti Doxygen. & -- & Must have & Basso & \prio{2} \\ \hline
+  NF8 & \reqtitle{Generazione della documentazione} \newline La documentazione delle interfacce deve poter essere generata tramite Doxygen a partire dal codice sorgente. & -- & Must have & Basso & \prio{2} \\
+\end{tabellarequisiti}

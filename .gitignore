@@ -1,0 +1,12 @@
+# File compilati da Maven
+target/
+
+# Impostazioni personali degli IDE
+nbproject/private/
+.idea/
+*.iml
+.vscode/
+
+# File di sistema
+.DS_Store
+Thumbs.db

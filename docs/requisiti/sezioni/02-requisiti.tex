@@ -1,0 +1,30 @@
+% 02-requisiti.tex
+\section{Requisiti}\label{sec:requisiti}
+
+In questa sezione sono descritti la codifica e i criteri di valutazione comuni a tutti i requisiti. I requisiti funzionali sono riportati nella sezione~\ref{sec:requisiti-funzionali}, quelli non funzionali nella sezione~\ref{sec:requisiti-non-funzionali}.
+
+\subsection{Codifica dei requisiti}\label{sec:codifica}
+Ogni requisito è identificato da un codice univoco, formato da un prefisso che indica la categoria e da un numero progressivo.
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}l l l@{}}
+\hline
+\rowcolor{intestazione}\textbf{Prefisso} & \textbf{Categoria} & \textbf{Sezione} \\ \hline
+FI & Funzionalità individuali & \ref{sec:fi} \\
+BF & Business flow & \ref{sec:bf} \\
+ED & Esigenze di dati e informazioni & \ref{sec:ed} \\
+IU & Interfacce utente & \ref{sec:iu} \\
+NF & Requisiti non funzionali & \ref{sec:requisiti-non-funzionali} \\ \hline
+\end{tabular}
+\end{center}
+
+Per ciascun requisito sono indicati i casi d'uso correlati (sezione~\ref{sec:casi-uso}) oppure, per i business flow, i requisiti correlati. Sono indicati inoltre il Business Value, il rischio tecnico e la priorità, assegnati secondo i criteri descritti nella sezione~\ref{sec:criteri}. La matrice di tracciabilità completa è riportata nella sezione~\ref{sec:tracciabilita}.
+
+\Needspace*{14\baselineskip}
+\subsection{Criteri di valutazione}\label{sec:criteri}
+Business Value: Must have (se il requisito non è soddisfatto, il sistema non è utilizzabile); Should have (requisito importante ma la sua omissione non compromette l'utilizzo del sistema); Nice to have (requisito utile ma non necessario ai fini del progetto).
+
+Rischio Tecnico: Alto (è difficile prevedere se si riuscirà a realizzare il requisito entro i tempi del progetto); Medio (si ritiene di poterlo realizzare, ma con fattori di rischio non controllabili); Basso (il requisito può essere realizzato senza difficoltà).
+
+Priorità (da 1, massima, a 4), ottenuta combinando i due criteri: 1 = Must have con rischio tecnico alto o medio; 2 = Must have con rischio tecnico basso; 3 = Should have; 4 = Nice to have. A parità di valore, i requisiti con rischio più alto sono affrontati per primi.

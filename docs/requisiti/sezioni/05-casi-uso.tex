@@ -1,0 +1,1058 @@
+% 05-casi-uso.tex
+\section{Casi d'uso}\label{sec:casi-uso}
+
+\subsection{Gestione delle aule}
+
+\casouso{UC1}{Visualizzare elenco aule}
+\ucfield{Attore principale}{Utente}
+\ucfield{Precondizioni}{}
+\begin{itemize}
+  \item L'applicazione è avviata.
+\end{itemize}
+\ucfield{Postcondizioni}{}
+\begin{itemize}
+  \item Il sistema visualizza l'elenco delle aule registrate e non eliminate.
+\end{itemize}
+\ucfield{Flusso principale}{}
+\begin{enumerate}
+  \item L'utente accede alla sezione dedicata alle aule.
+  \item Il sistema recupera le aule registrate, escludendo quelle eliminate.
+  \item Il sistema visualizza l'elenco delle aule.
+\end{enumerate}
+\ucfield{Flussi alternativi}{}
+\begin{itemize}
+  \item Se non sono presenti aule registrate, il sistema visualizza un elenco vuoto.
+\end{itemize}
+\ucfield{Requisiti associati}{FI1.12, FI1.21, IU2.4}
+
+\casouso{UC2}{Consultare dettagli aula}
+\ucfield{Attore principale}{Utente}
+\ucfield{Precondizioni}{}
+\begin{itemize}
+  \item L'applicazione è avviata.
+  \item È registrata almeno un'aula non eliminata.
+\end{itemize}
+\ucfield{Postcondizioni}{}
+\begin{itemize}
+  \item Il sistema visualizza le informazioni dell'aula selezionata.
+\end{itemize}
+\ucfield{Flusso principale}{}
+\begin{enumerate}
+  \item L'utente seleziona un'aula dall'elenco.
+  \item Il sistema evidenzia l'aula selezionata.
+  \item Il sistema visualizza tutti i dettagli dell'aula.
+\end{enumerate}
+\ucfield{Flussi alternativi}{nessuno.}
+\ucfield{Requisiti associati}{ED1.1, FI1.13, IU2.1, IU2.4}
+
+\casouso{UC3}{Ricercare aule}
+\ucfield{Attore principale}{Utente}
+\ucfield{Precondizioni}{}
+\begin{itemize}
+  \item L'applicazione è avviata.
+\end{itemize}
+\ucfield{Postcondizioni}{}
+\begin{itemize}
+  \item Il sistema visualizza le aule non eliminate corrispondenti al criterio di ricerca selezionato.
+\end{itemize}
+\ucfield{Flusso principale}{}
+\begin{enumerate}
+  \item L'utente accede alla ricerca delle aule.
+  \item Il sistema rende disponibili i criteri di ricerca per nome, codice identificativo e capienza minima.
+  \item L'utente specifica il criterio e il valore da ricercare.
+  \item Il sistema esegue la ricerca secondo il criterio selezionato, escludendo le aule eliminate.
+  \item Il sistema visualizza i risultati.
+\end{enumerate}
+\ucfield{Flussi alternativi}{}
+\begin{itemize}
+  \item Se nessuna aula soddisfa il criterio, il sistema comunica che la ricerca non ha prodotto risultati.
+  \item Se il valore di ricerca testuale è vuoto o contiene soltanto spazi, il sistema non esegue la ricerca e segnala il dato mancante. L'utente può specificare un valore valido.
+\end{itemize}
+\ucfield{Requisiti associati}{ED6.4, FI1.21, FI1.22, IU1.6, IU2.4, IU2.6, IU4.1, IU4.3. UC3 è il caso d'uso generale, specializzato in UC4, UC5 e UC6.}
+
+\casouso{UC4}{Ricercare aule per nome}
+\ucfield{Attore principale}{Utente}
+\ucfield{Precondizioni}{}
+\begin{itemize}
+  \item L'applicazione è avviata.
+\end{itemize}
+\ucfield{Postcondizioni}{}
+\begin{itemize}
+  \item Il sistema visualizza le aule non eliminate il cui nome contiene la sequenza di caratteri specificata.
+\end{itemize}
+\ucfield{Flusso principale}{}
+\begin{enumerate}
+  \item L'utente seleziona la ricerca per nome.
+  \item L'utente inserisce il nome, o una sua parte.
+  \item Il sistema ricerca le aule il cui nome contiene il testo inserito, senza distinguere tra lettere maiuscole e minuscole.
+  \item Il sistema visualizza le aule corrispondenti, escludendo quelle eliminate.
+\end{enumerate}
+\ucfield{Flussi alternativi}{}
+\begin{itemize}
+  \item Se non vengono trovate corrispondenze, il sistema comunica che la ricerca non ha prodotto risultati.
+  \item Se il valore di ricerca testuale è vuoto o contiene soltanto spazi, il sistema non esegue la ricerca e segnala il dato mancante. L'utente può specificare un valore valido.
+\end{itemize}
+\ucfield{Requisiti associati}{ED4.5, ED6.4, FI1.14, FI1.15, FI1.21, FI1.22, IU4.1, IU4.3}
+
+\casouso{UC5}{Ricercare aula per codice identificativo}
+\ucfield{Attore principale}{Utente}
+\ucfield{Precondizioni}{}
+\begin{itemize}
+  \item L'applicazione è avviata.
+\end{itemize}
+\ucfield{Postcondizioni}{}
+\begin{itemize}
+  \item Il sistema visualizza l'eventuale aula non eliminata il cui codice identificativo coincide con quello specificato.
+\end{itemize}
+\ucfield{Flusso principale}{}
+\begin{enumerate}
+  \item L'utente seleziona la ricerca per codice identificativo.
+  \item L'utente inserisce il codice.
+  \item Il sistema ricerca l'aula il cui codice coincide interamente con quello inserito, senza distinguere tra lettere maiuscole e minuscole.
+  \item Il sistema visualizza l'aula corrispondente, se presente e non eliminata.
+\end{enumerate}
+\ucfield{Flussi alternativi}{}
+\begin{itemize}
+  \item Se nessuna aula presenta il codice specificato, il sistema comunica che la ricerca non ha prodotto risultati.
+  \item Se il valore di ricerca testuale è vuoto o contiene soltanto spazi, il sistema non esegue la ricerca e segnala il dato mancante. L'utente può specificare un valore valido.
+\end{itemize}
+\ucfield{Requisiti associati}{ED4.5, ED6.4, FI1.16, FI1.17, FI1.21, FI1.22, IU4.1, IU4.3}
+
+\casouso{UC6}{Ricercare aule per capienza minima}
+\ucfield{Attore principale}{Utente}
+\ucfield{Precondizioni}{}
+\begin{itemize}
+  \item L'applicazione è avviata.
+\end{itemize}
+\ucfield{Postcondizioni}{}
+\begin{itemize}
+  \item Il sistema visualizza le aule non eliminate con capienza maggiore o uguale al valore specificato.
+\end{itemize}
+\ucfield{Flusso principale}{}
+\begin{enumerate}
+  \item L'utente seleziona la ricerca per capienza minima.
+  \item L'utente inserisce la capienza minima.
+  \item Il sistema verifica che la capienza minima sia stata specificata.
+  \item Il sistema verifica la validità della capienza minima.
+  \item Il sistema ricerca le aule con capienza maggiore o uguale al valore specificato.
+  \item Il sistema visualizza i risultati, escludendo le aule eliminate.
+\end{enumerate}
+\ucfield{Flussi alternativi}{}
+\begin{itemize}
+  \item Se la capienza minima non è specificata, il sistema impedisce l'esecuzione della ricerca e lo segnala all'utente.
+  \item Se la capienza minima non è valida, il sistema impedisce l'esecuzione della ricerca e indica le condizioni da rispettare.
+  \item Se nessuna aula soddisfa il criterio, il sistema comunica che la ricerca non ha prodotto risultati.
+\end{itemize}
+\ucfield{Requisiti associati}{ED6.2, ED6.3, FI1.18, FI1.19, FI1.20, FI1.21, IU4.1, IU4.3}
+
+\casouso{UC7}{Inserire aula}
+\ucfield{Attore principale}{Utente}
+\ucfield{Precondizioni}{}
+\begin{itemize}
+  \item L'applicazione è avviata.
+\end{itemize}
+\ucfield{Postcondizioni}{}
+\begin{itemize}
+  \item Se l'operazione viene completata, la nuova aula è registrata nell'archivio e compare nell'elenco delle aule.
+  \item In caso contrario, l'archivio rimane invariato.
+\end{itemize}
+\ucfield{Flusso principale}{}
+\begin{enumerate}
+  \item L'utente accede alla sezione dedicata alle aule e richiede l'inserimento di una nuova aula.
+  \item Il sistema presenta il modulo di inserimento.
+  \item L'utente inserisce il codice identificativo, il nome, l'edificio, il piano e la capienza.
+  \item L'utente conferma l'inserimento.
+  \item Il sistema verifica che tutti i campi obbligatori siano compilati.
+  \item Il sistema verifica la validità della capienza e del piano.
+  \item Il sistema verifica l'univocità del codice identificativo.
+  \item Il sistema registra la nuova aula.
+  \item Il sistema salva l'archivio (UC39).
+  \item Il sistema aggiorna l'elenco delle aule e comunica l'esito positivo dell'operazione.
+\end{enumerate}
+\ucfield{Flussi alternativi}{}
+\begin{itemize}
+  \item Se uno o più campi obbligatori non sono compilati, il sistema impedisce la registrazione e segnala i campi interessati. L'utente corregge i dati e riprende dal punto 4.
+  \item Se la capienza o il piano non sono validi, il sistema impedisce la registrazione e indica le condizioni da rispettare. L'utente corregge i dati e riprende dal punto 4.
+  \item Se il codice identificativo è già assegnato a un'altra aula presente nell'archivio, anche se eliminata, il sistema impedisce la registrazione e lo segnala. L'utente modifica il codice e riprende dal punto 4.
+  \item Se l'utente annulla l'operazione prima della conferma, si esegue UC33.
+  \item Se il salvataggio dell'archivio non va a buon fine (UC39), il caso d'uso termina senza modificare l'archivio.
+\end{itemize}
+\ucfield{Requisiti associati}{ED1.1, ED1.2, ED1.3, ED1.4, ED1.5, ED4.1, ED4.5, FI1.1, FI1.2, FI1.3, FI1.4, FI1.5, FI5.2, IU1.3, IU1.4, IU1.6, IU1.7, IU2.2, IU4.1}
+
+\casouso{UC8}{Modificare aula}
+\ucfield{Attore principale}{Utente}
+\ucfield{Precondizioni}{}
+\begin{itemize}
+  \item L'applicazione è avviata.
+  \item L'aula da modificare è registrata e non eliminata.
+\end{itemize}
+\ucfield{Postcondizioni}{}
+\begin{itemize}
+  \item Se l'operazione viene completata, i dati dell'aula sono aggiornati e le prenotazioni associate continuano a riferirsi alla medesima aula.
+  \item In caso contrario, i dati dell'aula rimangono invariati.
+\end{itemize}
+\ucfield{Flusso principale}{}
+\begin{enumerate}
+  \item L'utente seleziona l'aula da modificare.
+  \item L'utente richiede la modifica.
+  \item Il sistema presenta il modulo precompilato con i dati correnti dell'aula.
+  \item L'utente modifica uno o più dati.
+  \item L'utente conferma la modifica.
+  \item Il sistema verifica che tutti i campi obbligatori siano compilati.
+  \item Il sistema verifica la validità della capienza e del piano.
+  \item Il sistema verifica l'univocità del codice identificativo.
+  \item Il sistema verifica se all'aula sono associate prenotazioni future o in corso.
+  \item Il sistema aggiorna i dati dell'aula, mantenendo inalterate le associazioni con le prenotazioni.
+  \item Il sistema salva l'archivio (UC39).
+  \item Il sistema aggiorna l'elenco delle aule e comunica l'esito positivo dell'operazione.
+\end{enumerate}
+\ucfield{Flussi alternativi}{}
+\begin{itemize}
+  \item Se uno o più campi obbligatori non sono compilati, il sistema impedisce la modifica e segnala i campi interessati. L'utente corregge i dati e riprende dal punto 5.
+  \item Se la capienza o il piano non sono validi, il sistema impedisce la modifica e indica le condizioni da rispettare. L'utente corregge i dati e riprende dal punto 5.
+  \item Se il codice identificativo è già assegnato a un'altra aula presente nell'archivio, anche se eliminata, il sistema impedisce la modifica e lo segnala. L'utente modifica il codice e riprende dal punto 5.
+  \item Se all'aula sono associate prenotazioni future o in corso, si esegue UC32 prima di proseguire dal punto 10.
+  \item Se l'utente annulla l'operazione prima della conferma, si esegue UC33.
+  \item Se il salvataggio dell'archivio non va a buon fine (UC39), il caso d'uso termina senza modificare l'archivio.
+\end{itemize}
+\ucfield{Requisiti associati}{ED1.1, ED1.2, ED1.3, ED1.4, ED1.5, ED4.1, ED4.5, FI1.2, FI1.3, FI1.4, FI1.5, FI1.6, FI1.7, FI5.2, IU1.3, IU1.5, IU1.6, IU1.7, IU2.3, IU4.1}
+
+\casouso{UC9}{Eliminare aula}
+\ucfield{Attore principale}{Utente}
+\ucfield{Precondizioni}{}
+\begin{itemize}
+  \item L'applicazione è avviata.
+  \item L'aula da eliminare è registrata e non eliminata.
+\end{itemize}
+\ucfield{Postcondizioni}{}
+\begin{itemize}
+  \item Se l'operazione viene completata, l'aula non compare più nell'elenco, nelle ricerche e nella ricerca delle disponibilità, e non può essere associata a nuove prenotazioni. Le prenotazioni concluse associate all'aula restano consultabili.
+  \item In caso contrario, l'archivio rimane invariato.
+\end{itemize}
+\ucfield{Flusso principale}{}
+\begin{enumerate}
+  \item L'utente seleziona l'aula da eliminare.
+  \item L'utente richiede l'eliminazione.
+  \item Il sistema verifica che all'aula non siano associate prenotazioni in corso.
+  \item Il sistema verifica che all'aula non siano associate prenotazioni future.
+  \item Il sistema richiede conferma dell'eliminazione (UC31).
+  \item Il sistema elimina l'aula: se all'aula sono associate prenotazioni concluse, ne conserva i dati per lo storico; altrimenti la rimuove definitivamente dall'archivio.
+  \item Il sistema salva l'archivio (UC39).
+  \item Il sistema aggiorna l'elenco delle aule e comunica l'esito positivo dell'operazione.
+\end{enumerate}
+\ucfield{Flussi alternativi}{}
+\begin{itemize}
+  \item Se all'aula sono associate prenotazioni in corso o future, si esegue UC34 e il caso d'uso termina senza eliminare l'aula.
+  \item Se l'utente non conferma in UC31, il sistema non elimina l'aula e il caso d'uso termina.
+  \item Se il salvataggio dell'archivio non va a buon fine (UC39), il caso d'uso termina senza modificare l'archivio.
+\end{itemize}
+\ucfield{Requisiti associati}{ED5.1, ED5.2, FI1.8, FI1.9, FI1.10, FI1.11, FI1.21, FI5.2, IU1.3, IU4.6}
+
+\Needspace*{14\baselineskip}
+\subsection{Gestione dei docenti}
+
+\casouso{UC10}{Visualizzare elenco docenti}
+\ucfield{Attore principale}{Utente}
+\ucfield{Precondizioni}{}
+\begin{itemize}
+  \item L'applicazione è avviata.
+\end{itemize}
+\ucfield{Postcondizioni}{}
+\begin{itemize}
+  \item Il sistema visualizza l'elenco dei docenti registrati e non eliminati, ordinato per cognome e nome.
+\end{itemize}
+\ucfield{Flusso principale}{}
+\begin{enumerate}
+  \item L'utente accede alla sezione dedicata ai docenti.
+  \item Il sistema recupera i docenti registrati, escludendo quelli eliminati.
+  \item Il sistema ordina i docenti alfabeticamente per cognome e, a parità di cognome, per nome, senza distinguere tra lettere maiuscole e minuscole.
+  \item Il sistema visualizza l'elenco.
+\end{enumerate}
+\ucfield{Flussi alternativi}{}
+\begin{itemize}
+  \item Se non sono presenti docenti registrati, il sistema visualizza un elenco vuoto.
+\end{itemize}
+\ucfield{Requisiti associati}{FI2.11, FI2.13, FI2.14, FI2.19, IU2.5}
+
+\casouso{UC11}{Consultare dettagli docente}
+\ucfield{Attore principale}{Utente}
+\ucfield{Precondizioni}{}
+\begin{itemize}
+  \item L'applicazione è avviata.
+  \item È registrato almeno un docente non eliminato.
+\end{itemize}
+\ucfield{Postcondizioni}{}
+\begin{itemize}
+  \item Il sistema visualizza le informazioni del docente selezionato.
+\end{itemize}
+\ucfield{Flusso principale}{}
+\begin{enumerate}
+  \item L'utente seleziona un docente dall'elenco.
+  \item Il sistema evidenzia il docente selezionato.
+  \item Il sistema visualizza tutti i dettagli del docente.
+\end{enumerate}
+\ucfield{Flussi alternativi}{nessuno.}
+\ucfield{Requisiti associati}{ED2.1, FI2.12, IU2.1, IU2.5}
+
+\casouso{UC12}{Ricercare docenti}
+\ucfield{Attore principale}{Utente}
+\ucfield{Precondizioni}{}
+\begin{itemize}
+  \item L'applicazione è avviata.
+\end{itemize}
+\ucfield{Postcondizioni}{}
+\begin{itemize}
+  \item Il sistema visualizza i docenti non eliminati corrispondenti al criterio di ricerca selezionato.
+\end{itemize}
+\ucfield{Flusso principale}{}
+\begin{enumerate}
+  \item L'utente accede alla ricerca dei docenti.
+  \item Il sistema rende disponibili i criteri di ricerca per cognome e per indirizzo e-mail istituzionale.
+  \item L'utente specifica il criterio e il valore da ricercare.
+  \item Il sistema esegue la ricerca secondo il criterio selezionato, escludendo i docenti eliminati.
+  \item Il sistema visualizza i risultati.
+\end{enumerate}
+\ucfield{Flussi alternativi}{}
+\begin{itemize}
+  \item Se nessun docente soddisfa il criterio, il sistema comunica che la ricerca non ha prodotto risultati.
+  \item Se il valore di ricerca testuale è vuoto o contiene soltanto spazi, il sistema non esegue la ricerca e segnala il dato mancante. L'utente può specificare un valore valido.
+\end{itemize}
+\ucfield{Requisiti associati}{ED6.4, FI2.19, FI2.20, IU1.6, IU2.5, IU2.7, IU4.1, IU4.3. UC12 è il caso d'uso generale, specializzato in UC13 e UC14.}
+
+\casouso{UC13}{Ricercare docenti per cognome}
+\ucfield{Attore principale}{Utente}
+\ucfield{Precondizioni}{}
+\begin{itemize}
+  \item L'applicazione è avviata.
+\end{itemize}
+\ucfield{Postcondizioni}{}
+\begin{itemize}
+  \item Il sistema visualizza i docenti non eliminati il cui cognome contiene la sequenza di caratteri specificata.
+\end{itemize}
+\ucfield{Flusso principale}{}
+\begin{enumerate}
+  \item L'utente seleziona la ricerca per cognome.
+  \item L'utente inserisce il cognome, o una sua parte.
+  \item Il sistema ricerca i docenti il cui cognome contiene il testo inserito, senza distinguere tra lettere maiuscole e minuscole.
+  \item Il sistema visualizza i docenti corrispondenti, escludendo quelli eliminati.
+\end{enumerate}
+\ucfield{Flussi alternativi}{}
+\begin{itemize}
+  \item Se non vengono trovate corrispondenze, il sistema comunica che la ricerca non ha prodotto risultati.
+  \item Se il valore di ricerca testuale è vuoto o contiene soltanto spazi, il sistema non esegue la ricerca e segnala il dato mancante. L'utente può specificare un valore valido.
+\end{itemize}
+\ucfield{Requisiti associati}{ED4.5, ED6.4, FI2.15, FI2.16, FI2.19, FI2.20, IU4.1, IU4.3}
+
+\casouso{UC14}{Ricercare docente per e-mail istituzionale}
+\ucfield{Attore principale}{Utente}
+\ucfield{Precondizioni}{}
+\begin{itemize}
+  \item L'applicazione è avviata.
+\end{itemize}
+\ucfield{Postcondizioni}{}
+\begin{itemize}
+  \item Il sistema visualizza l'eventuale docente non eliminato il cui indirizzo e-mail istituzionale coincide con quello specificato.
+\end{itemize}
+\ucfield{Flusso principale}{}
+\begin{enumerate}
+  \item L'utente seleziona la ricerca per indirizzo e-mail istituzionale.
+  \item L'utente inserisce l'indirizzo.
+  \item Il sistema ricerca il docente il cui indirizzo coincide interamente con quello inserito, senza distinguere tra lettere maiuscole e minuscole.
+  \item Il sistema visualizza il docente corrispondente, se presente e non eliminato.
+\end{enumerate}
+\ucfield{Flussi alternativi}{}
+\begin{itemize}
+  \item Se nessun docente presenta l'indirizzo specificato, il sistema comunica che la ricerca non ha prodotto risultati.
+  \item Se il valore di ricerca testuale è vuoto o contiene soltanto spazi, il sistema non esegue la ricerca e segnala il dato mancante. L'utente può specificare un valore valido.
+\end{itemize}
+\ucfield{Requisiti associati}{ED2.5, ED4.5, ED6.4, FI2.17, FI2.18, FI2.19, FI2.20, IU4.1, IU4.3}
+
+\casouso{UC15}{Inserire docente}
+\ucfield{Attore principale}{Utente}
+\ucfield{Precondizioni}{}
+\begin{itemize}
+  \item L'applicazione è avviata.
+\end{itemize}
+\ucfield{Postcondizioni}{}
+\begin{itemize}
+  \item Se l'operazione viene completata, il nuovo docente è registrato nell'archivio e compare nell'elenco dei docenti.
+  \item In caso contrario, l'archivio rimane invariato.
+\end{itemize}
+\ucfield{Flusso principale}{}
+\begin{enumerate}
+  \item L'utente accede alla sezione dedicata ai docenti e richiede l'inserimento di un nuovo docente.
+  \item Il sistema presenta il modulo di inserimento.
+  \item L'utente inserisce il nome, il cognome e l'indirizzo e-mail istituzionale.
+  \item L'utente conferma l'inserimento.
+  \item Il sistema verifica che tutti i campi obbligatori siano compilati.
+  \item Il sistema verifica la validità dell'indirizzo e-mail istituzionale.
+  \item Il sistema verifica l'univocità dell'indirizzo e-mail istituzionale.
+  \item Il sistema registra il nuovo docente.
+  \item Il sistema salva l'archivio (UC39).
+  \item Il sistema aggiorna l'elenco dei docenti e comunica l'esito positivo dell'operazione.
+\end{enumerate}
+\ucfield{Flussi alternativi}{}
+\begin{itemize}
+  \item Se uno o più campi obbligatori non sono compilati, il sistema impedisce la registrazione e segnala i campi interessati. L'utente corregge i dati e riprende dal punto 4.
+  \item Se l'indirizzo e-mail non è valido, il sistema impedisce la registrazione e indica le condizioni da rispettare. L'utente corregge l'indirizzo e riprende dal punto 4.
+  \item Se l'indirizzo e-mail è già assegnato a un altro docente presente nell'archivio, anche se eliminato, il sistema impedisce la registrazione e lo segnala. L'utente modifica l'indirizzo e riprende dal punto 4.
+  \item Se l'utente annulla l'operazione prima della conferma, si esegue UC33.
+  \item Se il salvataggio dell'archivio non va a buon fine (UC39), il caso d'uso termina senza modificare l'archivio.
+\end{itemize}
+\ucfield{Requisiti associati}{ED2.1, ED2.2, ED2.3, ED2.4, ED2.5, ED4.1, ED4.5, FI2.1, FI2.2, FI2.3, FI2.4, FI5.2, IU1.3, IU1.4, IU1.6, IU1.7, IU2.2, IU4.1}
+
+\casouso{UC16}{Modificare docente}
+\ucfield{Attore principale}{Utente}
+\ucfield{Precondizioni}{}
+\begin{itemize}
+  \item L'applicazione è avviata.
+  \item Il docente da modificare è registrato e non eliminato.
+\end{itemize}
+\ucfield{Postcondizioni}{}
+\begin{itemize}
+  \item Se l'operazione viene completata, i dati del docente sono aggiornati e le prenotazioni associate continuano a riferirsi al medesimo docente.
+  \item In caso contrario, i dati del docente rimangono invariati.
+\end{itemize}
+\ucfield{Flusso principale}{}
+\begin{enumerate}
+  \item L'utente seleziona il docente da modificare.
+  \item L'utente richiede la modifica.
+  \item Il sistema presenta il modulo precompilato con i dati correnti del docente.
+  \item L'utente modifica uno o più dati.
+  \item L'utente conferma la modifica.
+  \item Il sistema verifica che tutti i campi obbligatori siano compilati.
+  \item Il sistema verifica la validità dell'indirizzo e-mail istituzionale.
+  \item Il sistema verifica l'univocità dell'indirizzo e-mail istituzionale.
+  \item Il sistema aggiorna i dati del docente, mantenendo inalterate le associazioni con le prenotazioni.
+  \item Il sistema salva l'archivio (UC39).
+  \item Il sistema aggiorna l'elenco dei docenti e comunica l'esito positivo dell'operazione.
+\end{enumerate}
+\ucfield{Flussi alternativi}{}
+\begin{itemize}
+  \item Se uno o più campi obbligatori non sono compilati, il sistema impedisce la modifica e segnala i campi interessati. L'utente corregge i dati e riprende dal punto 5.
+  \item Se l'indirizzo e-mail non è valido, il sistema impedisce la modifica e indica le condizioni da rispettare. L'utente corregge l'indirizzo e riprende dal punto 5.
+  \item Se l'indirizzo e-mail è già assegnato a un altro docente presente nell'archivio, anche se eliminato, il sistema impedisce la modifica e lo segnala. L'utente modifica l'indirizzo e riprende dal punto 5.
+  \item Se l'utente annulla l'operazione prima della conferma, si esegue UC33.
+  \item Se il salvataggio dell'archivio non va a buon fine (UC39), il caso d'uso termina senza modificare l'archivio.
+\end{itemize}
+\ucfield{Requisiti associati}{ED2.1, ED2.2, ED2.3, ED2.4, ED2.5, ED4.1, ED4.5, FI2.2, FI2.3, FI2.4, FI2.5, FI2.6, FI5.2, IU1.3, IU1.5, IU1.6, IU1.7, IU2.3, IU4.1}
+
+\casouso{UC17}{Eliminare docente}
+\ucfield{Attore principale}{Utente}
+\ucfield{Precondizioni}{}
+\begin{itemize}
+  \item L'applicazione è avviata.
+  \item Il docente da eliminare è registrato e non eliminato.
+\end{itemize}
+\ucfield{Postcondizioni}{}
+\begin{itemize}
+  \item Se l'operazione viene completata, il docente non compare più nell'elenco e nelle ricerche e non può essere associato a nuove prenotazioni. Le prenotazioni concluse associate al docente restano consultabili.
+  \item In caso contrario, l'archivio rimane invariato.
+\end{itemize}
+\ucfield{Flusso principale}{}
+\begin{enumerate}
+  \item L'utente seleziona il docente da eliminare.
+  \item L'utente richiede l'eliminazione.
+  \item Il sistema verifica che al docente non siano associate prenotazioni in corso.
+  \item Il sistema verifica che al docente non siano associate prenotazioni future.
+  \item Il sistema richiede conferma dell'eliminazione (UC31).
+  \item Il sistema elimina il docente: se al docente sono associate prenotazioni concluse, ne conserva i dati per lo storico; altrimenti lo rimuove definitivamente dall'archivio.
+  \item Il sistema salva l'archivio (UC39).
+  \item Il sistema aggiorna l'elenco dei docenti e comunica l'esito positivo dell'operazione.
+\end{enumerate}
+\ucfield{Flussi alternativi}{}
+\begin{itemize}
+  \item Se al docente sono associate prenotazioni in corso o future, si esegue UC34 e il caso d'uso termina senza eliminare il docente.
+  \item Se l'utente non conferma in UC31, il sistema non elimina il docente e il caso d'uso termina.
+  \item Se il salvataggio dell'archivio non va a buon fine (UC39), il caso d'uso termina senza modificare l'archivio.
+\end{itemize}
+\ucfield{Requisiti associati}{ED5.1, ED5.3, FI2.7, FI2.8, FI2.9, FI2.10, FI2.19, FI5.2, IU1.3, IU4.6}
+
+\Needspace*{14\baselineskip}
+\subsection{Ricerca delle disponibilità}
+
+\casouso{UC18}{Ricercare aule disponibili}
+\ucfield{Attore principale}{Utente}
+\ucfield{Precondizioni}{}
+\begin{itemize}
+  \item L'applicazione è avviata.
+\end{itemize}
+\ucfield{Postcondizioni}{}
+\begin{itemize}
+  \item Il sistema visualizza le aule disponibili nella data e nella fascia oraria specificate.
+\end{itemize}
+\ucfield{Flusso principale}{}
+\begin{enumerate}
+  \item L'utente accede alla sezione dedicata alla ricerca delle disponibilità.
+  \item Il sistema presenta il modulo di ricerca.
+  \item L'utente specifica la data, l'orario di inizio e l'orario di fine.
+  \item L'utente avvia la ricerca.
+  \item Il sistema verifica che tutti i parametri obbligatori siano specificati.
+  \item Il sistema verifica la validità della data e della fascia oraria.
+  \item Il sistema individua le aule non eliminate che non hanno prenotazioni sovrapposte, anche parzialmente, alla fascia oraria richiesta. Le prenotazioni che terminano esattamente all'istante di inizio della fascia, o iniziano al suo orario di fine, non sono considerate sovrapposte.
+  \item Il sistema visualizza l'elenco delle aule disponibili, riportando il codice identificativo, il nome e la capienza di ciascuna.
+\end{enumerate}
+\ucfield{Flussi alternativi}{}
+\begin{itemize}
+  \item Se l'utente specifica anche una capienza minima, si esegue UC19.
+  \item Se manca uno o più parametri obbligatori, il sistema impedisce l'esecuzione della ricerca e segnala i campi interessati. L'utente completa i dati e riprende dal punto 4.
+  \item Se la data o la fascia oraria non sono valide, il sistema impedisce l'esecuzione della ricerca e indica le condizioni da rispettare. L'utente corregge i dati e riprende dal punto 4.
+  \item Se nessuna aula risulta disponibile, il sistema comunica che la ricerca non ha prodotto risultati.
+\end{itemize}
+\ucfield{Requisiti associati}{ED4.2, ED4.3, ED4.4, ED6.1, FI1.21, FI3.1, FI3.2, FI3.3, FI3.4, FI3.7, FI4.14, IU1.6, IU1.7, IU1.8, IU3.1, IU3.2, IU3.18, IU4.1, IU4.3}
+
+\casouso{UC19}{Filtrare disponibilità per capienza minima}
+\ucfield{Attore principale}{Utente}
+\ucfield{Precondizioni}{}
+\begin{itemize}
+  \item È in corso la ricerca delle aule disponibili (UC18).
+  \item L'utente ha specificato una capienza minima.
+\end{itemize}
+\ucfield{Postcondizioni}{}
+\begin{itemize}
+  \item Il sistema visualizza soltanto le aule disponibili con capienza maggiore o uguale al valore specificato.
+\end{itemize}
+\ucfield{Flusso principale}{}
+\begin{enumerate}
+  \item Il sistema verifica la validità della capienza minima.
+  \item Il sistema considera, nella ricerca delle disponibilità, soltanto le aule con capienza maggiore o uguale al valore specificato.
+  \item Il sistema visualizza i risultati.
+\end{enumerate}
+\ucfield{Flussi alternativi}{}
+\begin{itemize}
+  \item Se la capienza minima non è valida, il sistema impedisce l'esecuzione della ricerca e indica le condizioni da rispettare. L'utente corregge il valore e ripete la ricerca.
+  \item Se nessuna aula soddisfa i criteri, il sistema comunica che la ricerca non ha prodotto risultati.
+\end{itemize}
+\ucfield{Requisiti associati}{ED6.2, FI3.5, FI3.6, IU3.18, IU4.1, IU4.3}
+
+\Needspace*{14\baselineskip}
+\subsection{Gestione delle prenotazioni}
+
+\casouso{UC20}{Inserire prenotazione}
+\ucfield{Attore principale}{Utente}
+\ucfield{Precondizioni}{}
+\begin{itemize}
+  \item L'applicazione è avviata.
+  \item Sono registrati almeno un'aula e un docente non eliminati.
+\end{itemize}
+\ucfield{Postcondizioni}{}
+\begin{itemize}
+  \item Se l'operazione viene completata, la prenotazione singola o l'intera serie è registrata e salvata.
+  \item In caso contrario, l'archivio rimane invariato.
+\end{itemize}
+\ucfield{Flusso principale}{}
+\begin{enumerate}
+  \item L'utente richiede l'inserimento di una prenotazione.
+  \item Il sistema presenta il modulo di prenotazione.
+  \item L'utente sceglie aula, docente e tipo di attività e specifica denominazione, data e ora di inizio, data e ora di fine.
+  \item L'utente indica se la prenotazione è singola o ricorrente e conferma i dati richiesti.
+  \item Il sistema verifica che i dati siano completi e validi, che l'inizio non sia nel passato e che non ci siano sovrapposizioni.
+  \item Il sistema registra la prenotazione o la serie e salva l'archivio (UC39).
+  \item Il sistema aggiorna l'elenco e comunica l'esito positivo.
+\end{enumerate}
+\ucfield{Flussi alternativi}{}
+\begin{itemize}
+  \item Se i dati non sono validi o sono incompleti, il sistema impedisce la registrazione e segnala le condizioni da rispettare; l'utente può correggerli e riprendere dal punto 4.
+  \item Se viene rilevata una sovrapposizione, si esegue UC35.
+  \item Se l'utente annulla l'operazione prima della conferma, si esegue UC33.
+  \item Se il salvataggio dell'archivio non va a buon fine (UC39), il caso d'uso termina senza modificare l'archivio.
+\end{itemize}
+\ucfield{Requisiti associati}{FI4.2, FI4.3, FI4.4, FI5.2, IU1.4, IU1.6, IU1.7, IU1.8, IU3.3, IU3.4, IU3.5, IU3.6, IU3.7, IU4.1. UC20 è il caso d'uso generale, specializzato in UC21 e UC22.}
+
+\casouso{UC21}{Inserire prenotazione singola}
+\ucfield{Attore principale}{Utente}
+\ucfield{Precondizioni}{}
+\begin{itemize}
+  \item L'applicazione è avviata.
+  \item Sono registrati almeno un'aula e un docente non eliminati.
+\end{itemize}
+\ucfield{Postcondizioni}{}
+\begin{itemize}
+  \item Se l'operazione viene completata, la prenotazione singola è registrata nell'archivio.
+  \item In caso contrario, l'archivio rimane invariato.
+\end{itemize}
+\ucfield{Flusso principale}{}
+\begin{enumerate}
+  \item L'utente richiede l'inserimento di una prenotazione.
+  \item Il sistema presenta il modulo di prenotazione.
+  \item L'utente seleziona l'aula, il docente e il tipo di attività e inserisce la denominazione dell'attività, la data e l'ora di inizio e la data e l'ora di fine, senza attivare la ricorrenza.
+  \item L'utente conferma l'inserimento.
+  \item Il sistema verifica che tutti i campi obbligatori siano compilati.
+  \item Il sistema verifica che l'aula e il docente associati rispettino i vincoli previsti.
+  \item Il sistema verifica la validità dell'intervallo temporale.
+  \item Il sistema verifica che l'inizio della prenotazione non preceda l'istante corrente.
+  \item Il sistema verifica che non vi siano sovrapposizioni con altre prenotazioni della stessa aula o dello stesso docente. Due prenotazioni in cui l'istante di fine della prima coincide con l'istante di inizio della seconda non sono considerate sovrapposte.
+  \item Il sistema registra la prenotazione.
+  \item Il sistema salva l'archivio (UC39).
+  \item Il sistema aggiorna l'elenco delle prenotazioni e comunica l'esito positivo dell'operazione.
+\end{enumerate}
+\ucfield{Flussi alternativi}{}
+\begin{itemize}
+  \item Se uno o più campi obbligatori non sono compilati, il sistema impedisce la registrazione e segnala i campi interessati. L'utente corregge i dati e riprende dal punto 4.
+  \item Se l'aula o il docente associati non rispettano i vincoli previsti, il sistema impedisce la registrazione e lo segnala. L'utente corregge i dati e riprende dal punto 4.
+  \item Se l'intervallo temporale non è valido, il sistema impedisce la registrazione e indica le condizioni da rispettare. L'utente corregge i dati e riprende dal punto 4.
+  \item Se l'inizio della prenotazione precede l'istante corrente, il sistema impedisce la registrazione e lo segnala. L'utente modifica i dati e riprende dal punto 4.
+  \item Se viene rilevata una sovrapposizione, si esegue UC35. L'utente modifica i dati e riprende dal punto 4.
+  \item Se l'utente annulla l'operazione prima della conferma, si esegue UC33.
+  \item Se il salvataggio dell'archivio non va a buon fine (UC39), il caso d'uso termina senza modificare l'archivio.
+\end{itemize}
+\ucfield{Requisiti associati}{ED3.1, ED3.2, ED3.3, ED3.7, ED3.8, ED4.1, ED4.2, ED4.3, ED4.4, ED4.6, FI4.1, FI4.2, FI4.3, FI4.4, FI4.11, FI4.12, FI4.14, FI4.24, FI4.25, FI5.2, IU1.3, IU3.3, IU3.4, IU3.5, IU3.6, IU3.7, IU4.1, IU4.2}
+
+\casouso{UC22}{Inserire prenotazione ricorrente}
+\ucfield{Attore principale}{Utente}
+\ucfield{Precondizioni}{}
+\begin{itemize}
+  \item L'applicazione è avviata.
+  \item Sono registrati almeno un'aula e un docente non eliminati.
+\end{itemize}
+\ucfield{Postcondizioni}{}
+\begin{itemize}
+  \item Se l'operazione viene completata, tutte le occorrenze della serie ricorrente sono registrate nell'archivio.
+  \item In caso contrario, nessuna occorrenza della serie viene registrata.
+\end{itemize}
+\ucfield{Flusso principale}{}
+\begin{enumerate}
+  \item L'utente richiede l'inserimento di una prenotazione.
+  \item Il sistema presenta il modulo di prenotazione.
+  \item L'utente seleziona l'aula, il docente e il tipo di attività e inserisce la denominazione dell'attività, la data e l'ora di inizio e la data e l'ora di fine della prima occorrenza.
+  \item L'utente attiva la ricorrenza settimanale.
+  \item Il sistema richiede la data di termine.
+  \item L'utente inserisce la data di termine della ricorrenza.
+  \item L'utente conferma l'inserimento.
+  \item Il sistema verifica che tutti i campi obbligatori, compresa la data di termine, siano compilati.
+  \item Il sistema verifica che l'aula e il docente associati rispettino i vincoli previsti.
+  \item Il sistema verifica la validità dell'intervallo temporale e della data di termine.
+  \item Il sistema verifica che l'inizio della prima occorrenza non preceda l'istante corrente.
+  \item Il sistema genera le occorrenze a intervalli di sette giorni di calendario, fino alla data di termine inclusa (riferita alla data di inizio), traslando inizio e fine di sette giorni per ciascuna occorrenza e mantenendo gli altri dati della prima.
+  \item Il sistema verifica che nessuna occorrenza presenti sovrapposizioni con prenotazioni della stessa aula o dello stesso docente. Due prenotazioni in cui l'istante di fine della prima coincide con l'istante di inizio della seconda non sono considerate sovrapposte.
+  \item Il sistema registra l'intera serie.
+  \item Il sistema salva l'archivio (UC39).
+  \item Il sistema aggiorna l'elenco delle prenotazioni e comunica l'esito positivo dell'operazione.
+\end{enumerate}
+\ucfield{Flussi alternativi}{}
+\begin{itemize}
+  \item Se uno o più campi obbligatori, compresa la data di termine, non sono compilati, il sistema impedisce la registrazione e segnala i campi interessati. L'utente corregge i dati e riprende dal punto 7.
+  \item Se l'aula o il docente associati non rispettano i vincoli previsti, il sistema impedisce la registrazione e lo segnala. L'utente corregge i dati e riprende dal punto 7.
+  \item Se l'intervallo temporale o la data di termine non sono validi, il sistema impedisce la registrazione e indica le condizioni da rispettare. L'utente corregge i dati e riprende dal punto 7.
+  \item Se l'inizio della prima occorrenza precede l'istante corrente, il sistema impedisce la registrazione e lo segnala. L'utente modifica i dati e riprende dal punto 7.
+  \item Se almeno un'occorrenza presenta una sovrapposizione, il sistema non registra alcuna occorrenza e si esegue UC35. L'utente modifica i dati e riprende dal punto 7.
+  \item Se l'utente annulla l'operazione prima della conferma, si esegue UC33.
+  \item Se il salvataggio dell'archivio non va a buon fine (UC39), il caso d'uso termina senza modificare l'archivio.
+\end{itemize}
+\ucfield{Requisiti associati}{ED3.1, ED3.2, ED3.3, ED3.4, ED3.5, ED3.6, ED3.7, ED3.8, ED4.1, ED4.2, ED4.3, ED4.4, ED4.6, FI4.2, FI4.3, FI4.4, FI4.5, FI4.6, FI4.7, FI4.8, FI4.9, FI4.10, FI4.11, FI4.12, FI4.13, FI4.14, FI4.24, FI4.25, FI5.2, IU1.3, IU3.3, IU3.4, IU3.5, IU3.6, IU3.7, IU3.8, IU4.1, IU4.2}
+
+\casouso{UC23}{Visualizzare elenco prenotazioni}
+\ucfield{Attore principale}{Utente}
+\ucfield{Precondizioni}{}
+\begin{itemize}
+  \item L'applicazione è avviata.
+\end{itemize}
+\ucfield{Postcondizioni}{}
+\begin{itemize}
+  \item Il sistema visualizza l'elenco delle prenotazioni registrate, indipendentemente dal loro stato.
+\end{itemize}
+\ucfield{Flusso principale}{}
+\begin{enumerate}
+  \item L'utente accede alla sezione dedicata alle prenotazioni.
+  \item Il sistema recupera tutte le prenotazioni registrate: future, in corso e concluse, comprese quelle associate ad aule o docenti successivamente eliminati.
+  \item Il sistema ordina le prenotazioni in ordine cronologico crescente, in base alla data e all'ora di inizio.
+  \item Il sistema visualizza l'elenco, distinguendo lo stato delle prenotazioni e le prenotazioni appartenenti a una serie ricorrente.
+\end{enumerate}
+\ucfield{Flussi alternativi}{}
+\begin{itemize}
+  \item Se non sono presenti prenotazioni registrate, il sistema visualizza un elenco vuoto.
+\end{itemize}
+\ucfield{Requisiti associati}{ED5.1, FI4.15, FI4.16, FI4.17, IU3.11, IU3.12, IU3.13}
+
+\casouso{UC24}{Consultare dettagli prenotazione}
+\ucfield{Attore principale}{Utente}
+\ucfield{Precondizioni}{}
+\begin{itemize}
+  \item L'applicazione è avviata.
+  \item È registrata almeno una prenotazione.
+\end{itemize}
+\ucfield{Postcondizioni}{}
+\begin{itemize}
+  \item Il sistema visualizza tutte le informazioni della prenotazione selezionata.
+\end{itemize}
+\ucfield{Flusso principale}{}
+\begin{enumerate}
+  \item L'utente seleziona una prenotazione dall'elenco.
+  \item Il sistema evidenzia la prenotazione selezionata.
+  \item Il sistema visualizza tutti i dettagli della prenotazione, compresa l'eventuale ricorrenza settimanale con la relativa data di termine.
+\end{enumerate}
+\ucfield{Flussi alternativi}{nessuno.}
+\ucfield{Requisiti associati}{ED3.1, ED3.4, FI4.18, IU3.11}
+
+\casouso{UC25}{Filtrare prenotazioni}
+\ucfield{Attore principale}{Utente}
+\ucfield{Precondizioni}{}
+\begin{itemize}
+  \item L'applicazione è avviata.
+  \item È registrata almeno una prenotazione.
+\end{itemize}
+\ucfield{Postcondizioni}{}
+\begin{itemize}
+  \item Il sistema visualizza le prenotazioni corrispondenti al criterio di filtro selezionato.
+\end{itemize}
+\ucfield{Flusso principale}{}
+\begin{enumerate}
+  \item L'utente accede all'elenco delle prenotazioni.
+  \item L'utente richiede l'applicazione di un filtro.
+  \item Il sistema rende disponibili i criteri di filtro per aula e per docente.
+  \item L'utente seleziona un criterio e il valore desiderato.
+  \item Il sistema visualizza soltanto le prenotazioni corrispondenti, mantenendo l'ordine cronologico.
+  \item Il sistema indica il filtro applicato.
+\end{enumerate}
+\ucfield{Flussi alternativi}{}
+\begin{itemize}
+  \item Se nessuna prenotazione corrisponde al filtro, il sistema comunica che il filtro non ha prodotto risultati.
+\end{itemize}
+\ucfield{Requisiti associati}{FI4.16, IU3.11, IU3.16, IU4.3. UC25 è il caso d'uso generale, specializzato in UC26 e UC27.}
+
+\casouso{UC26}{Filtrare prenotazioni per aula}
+\ucfield{Attore principale}{Utente}
+\ucfield{Precondizioni}{}
+\begin{itemize}
+  \item L'applicazione è avviata.
+  \item È registrata almeno una prenotazione.
+\end{itemize}
+\ucfield{Postcondizioni}{}
+\begin{itemize}
+  \item Il sistema visualizza tutte e sole le prenotazioni associate all'aula selezionata, anche se eliminata.
+\end{itemize}
+\ucfield{Flusso principale}{}
+\begin{enumerate}
+  \item L'utente richiede il filtro delle prenotazioni per aula.
+  \item Il sistema presenta le aule selezionabili, comprese quelle eliminate associate a prenotazioni. Il sistema indica quali aule sono state eliminate.
+  \item L'utente seleziona l'aula desiderata.
+  \item Il sistema individua le prenotazioni associate all'aula selezionata.
+  \item Il sistema visualizza le prenotazioni in ordine cronologico, indicando il filtro applicato.
+\end{enumerate}
+\ucfield{Flussi alternativi}{}
+\begin{itemize}
+  \item Se non esistono prenotazioni associate all'aula selezionata, il sistema comunica che il filtro non ha prodotto risultati.
+\end{itemize}
+\ucfield{Requisiti associati}{ED5.2, FI4.19, IU3.14, IU3.16, IU4.3}
+
+\casouso{UC27}{Filtrare prenotazioni per docente}
+\ucfield{Attore principale}{Utente}
+\ucfield{Precondizioni}{}
+\begin{itemize}
+  \item L'applicazione è avviata.
+  \item È registrata almeno una prenotazione.
+\end{itemize}
+\ucfield{Postcondizioni}{}
+\begin{itemize}
+  \item Il sistema visualizza tutte e sole le prenotazioni associate al docente selezionato, anche se eliminato.
+\end{itemize}
+\ucfield{Flusso principale}{}
+\begin{enumerate}
+  \item L'utente richiede il filtro delle prenotazioni per docente.
+  \item Il sistema presenta i docenti selezionabili, compresi quelli eliminati associati a prenotazioni. Il sistema indica quali docenti sono stati eliminati.
+  \item L'utente seleziona il docente desiderato.
+  \item Il sistema individua le prenotazioni associate al docente selezionato.
+  \item Il sistema visualizza le prenotazioni in ordine cronologico, indicando il filtro applicato.
+\end{enumerate}
+\ucfield{Flussi alternativi}{}
+\begin{itemize}
+  \item Se non esistono prenotazioni associate al docente selezionato, il sistema comunica che il filtro non ha prodotto risultati.
+\end{itemize}
+\ucfield{Requisiti associati}{ED5.3, FI4.20, IU3.15, IU3.16, IU4.3}
+
+\casouso{UC28}{Rimuovere filtro}
+\ucfield{Attore principale}{Utente}
+\ucfield{Precondizioni}{}
+\begin{itemize}
+  \item L'applicazione è avviata.
+  \item È applicato un filtro all'elenco delle prenotazioni.
+\end{itemize}
+\ucfield{Postcondizioni}{}
+\begin{itemize}
+  \item Il sistema visualizza nuovamente l'elenco completo delle prenotazioni registrate.
+\end{itemize}
+\ucfield{Flusso principale}{}
+\begin{enumerate}
+  \item L'utente richiede la rimozione del filtro applicato.
+  \item Il sistema elimina il criterio di filtro attivo.
+  \item Il sistema visualizza nuovamente tutte le prenotazioni registrate, ordinate cronologicamente.
+\end{enumerate}
+\ucfield{Flussi alternativi}{nessuno.}
+\ucfield{Requisiti associati}{FI4.15, FI4.16, IU3.17}
+
+\casouso{UC29}{Cancellare singola prenotazione}
+\ucfield{Attore principale}{Utente}
+\ucfield{Precondizioni}{}
+\begin{itemize}
+  \item L'applicazione è avviata.
+  \item È registrata almeno una prenotazione futura.
+\end{itemize}
+\ucfield{Postcondizioni}{}
+\begin{itemize}
+  \item Se l'operazione viene completata, la prenotazione selezionata è cancellata e le eventuali altre occorrenze della serie rimangono inalterate.
+  \item In caso contrario, l'archivio rimane invariato.
+\end{itemize}
+\ucfield{Flusso principale}{}
+\begin{enumerate}
+  \item L'utente seleziona una prenotazione futura e richiede la cancellazione della singola prenotazione o occorrenza.
+  \item Il sistema richiede conferma della cancellazione (UC31).
+  \item Il sistema verifica nuovamente che l'istante di inizio della prenotazione sia successivo all'istante corrente.
+  \item Il sistema cancella la prenotazione, mantenendo inalterate le altre occorrenze dell'eventuale serie.
+  \item Il sistema salva l'archivio (UC39).
+  \item Il sistema aggiorna l'elenco delle prenotazioni.
+\end{enumerate}
+\ucfield{Flussi alternativi}{}
+\begin{itemize}
+  \item Se l'utente non conferma in UC31, il caso termina senza modifiche.
+  \item Se al momento della verifica la prenotazione non è più futura, il sistema impedisce la cancellazione, informa l'utente e termina senza modifiche.
+  \item Se il salvataggio dell'archivio non va a buon fine (UC39), il caso d'uso termina senza modificare l'archivio.
+\end{itemize}
+\ucfield{Requisiti associati}{ED3.6, FI4.21, FI4.22, FI5.2, IU1.3, IU3.9, IU3.10, IU4.2, IU4.7}
+
+\casouso{UC30}{Cancellare occorrenze future di una serie}
+\ucfield{Attore principale}{Utente}
+\ucfield{Precondizioni}{}
+\begin{itemize}
+  \item L'applicazione è avviata.
+  \item È registrata una serie ricorrente con almeno un'occorrenza futura.
+\end{itemize}
+\ucfield{Postcondizioni}{}
+\begin{itemize}
+  \item Se l'operazione viene completata, tutte le occorrenze future della serie sono cancellate e quelle in corso o concluse rimangono inalterate.
+  \item In caso contrario, l'archivio rimane invariato.
+\end{itemize}
+\ucfield{Flusso principale}{}
+\begin{enumerate}
+  \item L'utente seleziona un'occorrenza futura di una serie e richiede la cancellazione di tutte le occorrenze future.
+  \item Il sistema individua le occorrenze future della serie.
+  \item Il sistema richiede conferma della cancellazione (UC31), indicando il numero di occorrenze che verranno cancellate (IU4.10).
+  \item Il sistema cancella le occorrenze ancora future al momento della conferma, mantenendo inalterate quelle in corso o concluse.
+  \item Il sistema salva l'archivio (UC39).
+  \item Il sistema aggiorna l'elenco delle prenotazioni.
+\end{enumerate}
+\ucfield{Flussi alternativi}{}
+\begin{itemize}
+  \item Se l'utente non conferma in UC31, il sistema mantiene inalterate tutte le occorrenze e il caso d'uso termina.
+  \item Se al momento della conferma alcune occorrenze non sono più future, il sistema cancella soltanto quelle ancora future e comunica all'utente il numero di occorrenze effettivamente cancellate.
+  \item Se il salvataggio dell'archivio non va a buon fine (UC39), il caso d'uso termina senza modificare l'archivio.
+\end{itemize}
+\ucfield{Requisiti associati}{ED3.6, FI4.23, FI5.2, IU1.3, IU3.9, IU3.10, IU4.7, IU4.10}
+
+\Needspace*{14\baselineskip}
+\subsection{Casi d'uso comuni}
+
+\casouso{UC31}{Confermare operazione}
+\ucfield{Attore principale}{Utente}
+\ucfield{Precondizioni}{}
+\begin{itemize}
+  \item L'utente ha richiesto un'operazione che prevede una conferma: eliminazione di un'aula o di un docente, cancellazione di una prenotazione o delle occorrenze future di una serie, modifica di un'aula con prenotazioni future o in corso.
+\end{itemize}
+\ucfield{Postcondizioni}{}
+\begin{itemize}
+  \item Il caso d'uso chiamante riceve la scelta dell'utente.
+\end{itemize}
+\ucfield{Flusso principale}{}
+\begin{enumerate}
+  \item Il sistema richiede all'utente di confermare o annullare l'operazione.
+  \item L'utente conferma.
+  \item Il caso d'uso chiamante prosegue con l'operazione.
+\end{enumerate}
+\ucfield{Flussi alternativi}{}
+\begin{itemize}
+  \item Se l'utente annulla, il sistema non esegue l'operazione e il caso d'uso chiamante termina senza modificare l'archivio.
+\end{itemize}
+\ucfield{Requisiti associati}{IU4.6, IU4.7, IU4.8, IU4.11}
+
+\casouso{UC32}{Confermare modifica aula con prenotazioni non concluse}
+\ucfield{Attore principale}{Utente}
+\ucfield{Precondizioni}{}
+\begin{itemize}
+  \item È in corso la modifica di un'aula (UC8) e i dati inseriti sono validi.
+  \item All'aula sono associate prenotazioni future o in corso.
+\end{itemize}
+\ucfield{Postcondizioni}{}
+\begin{itemize}
+  \item Il caso d'uso UC8 riceve l'esito della conferma; la modifica sarà completata soltanto se confermata e salvata correttamente.
+\end{itemize}
+\ucfield{Flusso principale}{}
+\begin{enumerate}
+  \item Il sistema mostra le prenotazioni future e in corso associate all'aula (IU4.9).
+  \item Il sistema richiede conferma della modifica (UC31).
+  \item Se l'utente conferma, UC8 riprende dal punto 10.
+\end{enumerate}
+\ucfield{Flussi alternativi}{}
+\begin{itemize}
+  \item Se l'utente non conferma in UC31, UC8 termina senza modifiche.
+\end{itemize}
+\ucfield{Requisiti associati}{FI1.7, IU4.8, IU4.9}
+
+\casouso{UC33}{Annullare operazione}
+\ucfield{Attore principale}{Utente}
+\ucfield{Precondizioni}{}
+\begin{itemize}
+  \item È in corso, e non ancora confermato, l'inserimento di un'aula, di un docente o di una prenotazione, oppure la modifica di un'aula o di un docente.
+\end{itemize}
+\ucfield{Postcondizioni}{}
+\begin{itemize}
+  \item L'operazione non viene completata e i dati precedentemente registrati rimangono invariati.
+\end{itemize}
+\ucfield{Flusso principale}{}
+\begin{enumerate}
+  \item L'utente richiede l'annullamento dell'operazione.
+  \item Il sistema chiude il modulo senza registrare i dati inseriti o modificati.
+  \item Il caso d'uso chiamante termina senza modificare l'archivio.
+\end{enumerate}
+\ucfield{Flussi alternativi}{nessuno.}
+\ucfield{Requisiti associati}{IU1.4, IU1.5}
+
+\casouso{UC34}{Visualizzare prenotazioni bloccanti}
+\ucfield{Attore principale}{Utente}
+\ucfield{Precondizioni}{}
+\begin{itemize}
+  \item L'utente ha richiesto l'eliminazione di un'aula (UC9) o di un docente (UC17).
+  \item Il sistema ha rilevato prenotazioni in corso o future associate all'aula o al docente.
+\end{itemize}
+\ucfield{Postcondizioni}{}
+\begin{itemize}
+  \item L'aula o il docente non viene eliminato e l'utente conosce le prenotazioni che impediscono l'operazione.
+\end{itemize}
+\ucfield{Flusso principale}{}
+\begin{enumerate}
+  \item Il sistema impedisce l'eliminazione.
+  \item Il sistema comunica il motivo per cui l'eliminazione non è possibile (IU4.2) e mostra l'elenco delle prenotazioni future e in corso che la impediscono, riportando per ciascuna data e ora di inizio e di fine, aula, docente e attività (IU4.4).
+  \item Il caso d'uso chiamante termina senza modificare l'archivio. L'utente può cancellare le prenotazioni future (UC29, UC30) e attendere la conclusione di quelle in corso prima di ripetere la richiesta.
+\end{enumerate}
+\ucfield{Flussi alternativi}{nessuno.}
+\ucfield{Requisiti associati}{FI1.9, FI1.10, FI2.8, FI2.9, IU4.2, IU4.4}
+
+\casouso{UC35}{Visualizzare conflitti di prenotazione}
+\ucfield{Attore principale}{Utente}
+\ucfield{Precondizioni}{}
+\begin{itemize}
+  \item L'utente ha richiesto la registrazione di una prenotazione singola (UC21) o ricorrente (UC22).
+  \item Il sistema ha rilevato almeno una sovrapposizione relativa all'aula o al docente.
+\end{itemize}
+\ucfield{Postcondizioni}{}
+\begin{itemize}
+  \item La prenotazione singola, o l'intera serie ricorrente, non viene registrata e l'utente conosce i conflitti rilevati.
+\end{itemize}
+\ucfield{Flusso principale}{}
+\begin{enumerate}
+  \item Il sistema impedisce la registrazione della prenotazione o dell'intera serie ricorrente.
+  \item Il sistema indica, per ciascun conflitto, se riguarda l'aula, il docente o entrambi.
+  \item Il sistema mostra le prenotazioni o le occorrenze in conflitto, con le date e gli orari di inizio e di fine (IU4.14).
+  \item L'utente può modificare i dati e confermare di nuovo l'inserimento nel caso d'uso chiamante.
+\end{enumerate}
+\ucfield{Flussi alternativi}{nessuno.}
+\ucfield{Requisiti associati}{FI4.11--FI4.14, IU4.5, IU4.14}
+
+\Needspace*{14\baselineskip}
+\subsection{Gestione dell'archivio}
+
+\casouso{UC36}{Avviare applicazione}
+\ucfield{Attore principale}{Utente}
+\ucfield{Precondizioni}{}
+\begin{itemize}
+  \item L'applicazione non è in esecuzione.
+\end{itemize}
+\ucfield{Postcondizioni}{}
+\begin{itemize}
+  \item L'applicazione è in esecuzione con l'archivio caricato oppure con un archivio vuoto.
+  \item In caso di errore di caricamento, l'applicazione è terminata e il file dell'archivio rimane invariato.
+\end{itemize}
+\ucfield{Flusso principale}{}
+\begin{enumerate}
+  \item L'utente avvia l'applicazione.
+  \item Il sistema carica l'archivio (UC37).
+  \item Il sistema visualizza l'interfaccia principale con le sezioni dedicate ad aule, docenti, ricerca delle disponibilità e prenotazioni.
+\end{enumerate}
+\ucfield{Flussi alternativi}{}
+\begin{itemize}
+  \item Se il caricamento dell'archivio non viene completato correttamente, UC37 gestisce l'errore tramite UC38 e l'applicazione termina.
+\end{itemize}
+\ucfield{Requisiti associati}{FI5.1, FI5.3, FI5.4, IU1.1, IU1.2, NF1}
+
+\casouso{UC37}{Caricare archivio}
+\ucfield{Attore principale}{nessuno. Caso d'uso incluso in UC36 (Avviare applicazione) ed eseguito automaticamente dal sistema.}
+\ucfield{Precondizioni}{}
+\begin{itemize}
+  \item L'applicazione è in fase di avvio.
+\end{itemize}
+\ucfield{Postcondizioni}{}
+\begin{itemize}
+  \item I dati dell'archivio sono disponibili nell'applicazione, oppure è disponibile un archivio vuoto se non esiste un file salvato in precedenza. In caso di errore di caricamento, l'applicazione termina e il file resta invariato.
+\end{itemize}
+\ucfield{Flusso principale}{}
+\begin{enumerate}
+  \item Il sistema verifica la presenza del file di archivio.
+  \item Il sistema carica i dati relativi ad aule, docenti, prenotazioni, serie ricorrenti e informazioni storiche.
+  \item Il sistema rende disponibili i dati all'applicazione.
+\end{enumerate}
+\ucfield{Flussi alternativi}{}
+\begin{itemize}
+  \item Se il file di archivio non esiste, il sistema inizializza un archivio vuoto.
+  \item Se il caricamento di un file esistente non viene completato correttamente, si esegue UC38.
+\end{itemize}
+\ucfield{Requisiti associati}{FI5.1, FI5.3}
+
+\casouso{UC38}{Gestire errore caricamento}
+\ucfield{Attore principale}{Utente}
+\ucfield{Precondizioni}{}
+\begin{itemize}
+  \item L'applicazione è in fase di avvio.
+  \item Il caricamento di un file di archivio esistente non è stato completato correttamente.
+\end{itemize}
+\ucfield{Postcondizioni}{}
+\begin{itemize}
+  \item L'applicazione è terminata e il file dell'archivio rimane invariato.
+\end{itemize}
+\ucfield{Flusso principale}{}
+\begin{enumerate}
+  \item Il sistema informa l'utente dell'errore di caricamento e della chiusura dell'applicazione.
+  \item Il sistema termina l'applicazione senza modificare il file dell'archivio.
+\end{enumerate}
+\ucfield{Flussi alternativi}{nessuno.}
+\ucfield{Requisiti associati}{FI5.4, IU4.12}
+
+\casouso{UC39}{Salvare archivio}
+\ucfield{Attore principale}{nessuno. Caso d'uso incluso nei casi d'uso che modificano l'archivio ed eseguito automaticamente dal sistema.}
+\ucfield{Precondizioni}{}
+\begin{itemize}
+  \item L'applicazione è avviata.
+  \item È stata eseguita un'operazione che modifica il contenuto dell'archivio.
+\end{itemize}
+\ucfield{Postcondizioni}{}
+\begin{itemize}
+  \item Se il salvataggio riesce, il file contiene i dati aggiornati; altrimenti l'operazione è annullata e l'ultima versione corretta è preservata.
+\end{itemize}
+\ucfield{Flusso principale}{}
+\begin{enumerate}
+  \item Il sistema avvia automaticamente il salvataggio dell'archivio.
+  \item Il sistema scrive su file i dati aggiornati.
+  \item Il sistema restituisce l'esito positivo al caso d'uso chiamante.
+\end{enumerate}
+\ucfield{Flussi alternativi}{}
+\begin{itemize}
+  \item Se il salvataggio non viene completato correttamente, si esegue UC40.
+\end{itemize}
+\ucfield{Requisiti associati}{FI5.2}
+
+\casouso{UC40}{Gestire errore salvataggio}
+\ucfield{Attore principale}{Utente}
+\ucfield{Precondizioni}{}
+\begin{itemize}
+  \item Il salvataggio dell'archivio non è stato completato correttamente.
+\end{itemize}
+\ucfield{Postcondizioni}{}
+\begin{itemize}
+  \item L'operazione che ha richiesto il salvataggio è annullata.
+  \item Il file dell'archivio conserva l'ultima versione salvata correttamente.
+\end{itemize}
+\ucfield{Flusso principale}{}
+\begin{enumerate}
+  \item Il sistema annulla l'operazione che ha richiesto il salvataggio, ripristinando i dati precedenti.
+  \item Il sistema informa l'utente dell'errore e dell'annullamento dell'operazione.
+  \item Il caso d'uso chiamante termina senza modificare l'archivio.
+\end{enumerate}
+\ucfield{Flussi alternativi}{nessuno.}
+\ucfield{Requisiti associati}{FI5.5, NF2, IU4.13}

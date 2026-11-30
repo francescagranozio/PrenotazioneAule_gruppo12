@@ -1,0 +1,204 @@
+% 07-tracciabilita.tex
+\section{Tracciabilità dei requisiti}\label{sec:tracciabilita}
+
+La matrice di tracciabilità consente di tenere traccia dei requisiti durante l'intero processo di sviluppo del software e di verificare che tutti siano stati sviluppati e testati. Per ciascun requisito vengono indicati i componenti software individuati durante la progettazione (Design), i file attraverso cui vengono implementati (Codice), i casi di test che ne verificano il soddisfacimento (Test) e gli eventuali requisiti correlati. La matrice viene aggiornata al termine di ogni fase del processo di sviluppo, completando progressivamente le colonne Design, Codice e Test.
+
+\Needspace*{14\baselineskip}
+\subsection{Funzionalità individuali}
+\begin{tabellatracciabilita}
+  FI1.1 & Registrazione nuova aula & BF1, ED1.1, IU1.4, IU2.2 &  &  &  \\ \hline
+  FI1.2 & Campi obbligatori dell'aula & BF1, BF2, ED1.2, ED4.1, IU4.1 &  &  &  \\ \hline
+  FI1.3 & Validazione della capienza & BF1, BF2, ED1.4, IU4.1 &  &  &  \\ \hline
+  FI1.4 & Validazione del piano & BF1, BF2, ED1.5, IU4.1 &  &  &  \\ \hline
+  FI1.5 & Unicità del codice identificativo dell'aula & BF1, BF2, ED1.3, IU4.1 &  &  &  \\ \hline
+  FI1.6 & Modifica dei dati di un'aula & BF2, ED1.1, IU1.5, IU2.3, IU4.8 &  &  &  \\ \hline
+  FI1.7 & Conservazione delle prenotazioni associate a un'aula modificata & BF2, IU4.8, IU4.9 &  &  &  \\ \hline
+  FI1.8 & Eliminazione di un'aula & BF9, ED5.1, ED5.2, IU4.6 &  &  &  \\ \hline
+  FI1.9 & Blocco dell'eliminazione di un'aula con prenotazioni in corso & BF9, IU4.2, IU4.4 &  &  &  \\ \hline
+  FI1.10 & Blocco dell'eliminazione di un'aula con prenotazioni future & BF9, IU4.2, IU4.4 &  &  &  \\ \hline
+  FI1.11 & Rimozione definitiva di un'aula senza prenotazioni & BF9, ED1.3 &  &  &  \\ \hline
+  FI1.12 & Visualizzazione dell'elenco delle aule & BF2, IU1.3, IU2.4 &  &  &  \\ \hline
+  FI1.13 & Visualizzazione dei dettagli di un'aula & BF2, ED1.1, IU2.1, IU2.4 &  &  &  \\ \hline
+  FI1.14 & Ricerca delle aule per nome & BF2, ED4.5, IU2.4, IU2.6, IU4.3 &  &  &  \\ \hline
+  FI1.15 & Ricerca delle aule per nome senza distinzione tra maiuscole e minuscole & BF2 &  &  &  \\ \hline
+  FI1.16 & Ricerca di un'aula per codice identificativo & BF2, ED4.5, IU2.4, IU2.6, IU4.3 &  &  &  \\ \hline
+  FI1.17 & Ricerca delle aule per codice senza distinzione tra maiuscole e minuscole & BF2 &  &  &  \\ \hline
+  FI1.18 & Ricerca delle aule per capienza minima & BF2, IU2.4, IU2.6, IU4.3 &  &  &  \\ \hline
+  FI1.19 & Validazione della capienza minima & BF2, ED6.2, IU4.1 &  &  &  \\ \hline
+  FI1.20 & Parametri obbligatori della ricerca per capienza & BF2, ED6.3, IU4.1 &  &  &  \\ \hline
+  FI1.21 & Esclusione delle aule eliminate & BF9 &  &  &  \\ \hline
+  FI1.22 & Validazione dei valori di ricerca testuali delle aule & ED6.4, IU4.1 &  &  &  \\ \hline
+  FI2.1 & Registrazione nuovo docente & BF1, ED2.1, IU1.4, IU2.2 &  &  &  \\ \hline
+  FI2.2 & Campi obbligatori del docente & BF1, BF3, ED2.2, ED4.1, IU4.1 &  &  &  \\ \hline
+  FI2.3 & Validazione dell'indirizzo e-mail istituzionale & BF1, BF3, ED2.3, IU4.1 &  &  &  \\ \hline
+  FI2.4 & Unicità dell'indirizzo e-mail istituzionale & BF1, BF3, ED2.4, IU4.1 &  &  &  \\ \hline
+  FI2.5 & Modifica dei dati di un docente & BF3, ED2.1, IU1.5, IU2.3 &  &  &  \\ \hline
+  FI2.6 & Conservazione delle prenotazioni associate a un docente modificato & BF3 &  &  &  \\ \hline
+  FI2.7 & Eliminazione di un docente & BF10, ED5.1, ED5.3, IU4.6 &  &  &  \\ \hline
+  FI2.8 & Blocco dell'eliminazione di un docente con prenotazioni in corso & BF10, IU4.2, IU4.4 &  &  &  \\ \hline
+  FI2.9 & Blocco dell'eliminazione di un docente con prenotazioni future & BF10, IU4.2, IU4.4 &  &  &  \\ \hline
+  FI2.10 & Rimozione definitiva di un docente senza prenotazioni & BF10, ED2.4 &  &  &  \\ \hline
+  FI2.11 & Visualizzazione dell'elenco dei docenti & BF3, IU1.3, IU2.5 &  &  &  \\ \hline
+  FI2.12 & Visualizzazione dei dettagli di un docente & BF3, ED2.1, IU2.1, IU2.5 &  &  &  \\ \hline
+  FI2.13 & Ordinamento dei docenti per cognome & BF3 &  &  &  \\ \hline
+  FI2.14 & Ordinamento dei docenti per nome & BF3 &  &  &  \\ \hline
+  FI2.15 & Ricerca dei docenti per cognome & BF3, ED4.5, IU2.5, IU2.7, IU4.3 &  &  &  \\ \hline
+  FI2.16 & Ricerca dei docenti per cognome senza distinzione tra maiuscole e minuscole & BF3 &  &  &  \\ \hline
+  FI2.17 & Ricerca di un docente per e-mail istituzionale & BF3, ED2.5, ED4.5, IU2.5, IU2.7, IU4.3 &  &  &  \\ \hline
+  FI2.18 & Ricerca dei docenti per e-mail senza distinzione tra maiuscole e minuscole & BF3 &  &  &  \\ \hline
+  FI2.19 & Esclusione dei docenti eliminati & BF10 &  &  &  \\ \hline
+  FI2.20 & Validazione dei valori di ricerca testuali dei docenti & ED6.4, IU4.1 &  &  &  \\ \hline
+  FI3.1 & Ricerca delle aule disponibili & BF4, ED6.1, IU3.1, IU3.2, IU4.3 &  &  &  \\ \hline
+  FI3.2 & Parametri obbligatori della ricerca & BF4, ED6.1, IU4.1 &  &  &  \\ \hline
+  FI3.3 & Validazione della fascia oraria & BF4, ED4.2--ED4.4, IU4.1 &  &  &  \\ \hline
+  FI3.4 & Esclusione delle aule con prenotazioni sovrapposte & BF4, IU3.2 &  &  &  \\ \hline
+  FI3.5 & Filtro delle disponibilità per capienza minima & BF4, IU3.18, IU4.3 &  &  &  \\ \hline
+  FI3.6 & Validazione della capienza minima nella ricerca delle disponibilità & BF4, ED6.2, IU4.1 &  &  &  \\ \hline
+  FI3.7 & Facoltatività del filtro per capienza minima & BF4, IU3.18 &  &  &  \\ \hline
+  FI4.1 & Registrazione di una prenotazione singola & BF4, ED3.1, ED3.3, IU1.4, IU3.3 &  &  &  \\ \hline
+  FI4.2 & Campi obbligatori della prenotazione & BF4, ED3.2, ED4.1, IU4.1 &  &  &  \\ \hline
+  FI4.3 & Validazione dell'aula associata & BF4, ED3.7, IU3.4, IU4.1 &  &  &  \\ \hline
+  FI4.4 & Validazione del docente associato & BF4, ED3.8, IU3.5, IU4.1 &  &  &  \\ \hline
+  FI4.5 & Registrazione di una prenotazione ricorrente & BF5, ED3.4, IU1.4, IU3.3, IU3.7, IU3.13 &  &  &  \\ \hline
+  FI4.6 & Obbligatorietà della data di termine della ricorrenza & BF5, ED3.4, IU3.8, IU4.1 &  &  &  \\ \hline
+  FI4.7 & Validazione della data di termine della ricorrenza & BF5, ED3.5, ED4.2, IU4.1 &  &  &  \\ \hline
+  FI4.8 & Generazione delle occorrenze settimanali & BF5, ED3.6 &  &  &  \\ \hline
+  FI4.9 & Limite della ricorrenza & BF5, ED3.4 &  &  &  \\ \hline
+  FI4.10 & Assegnazione dei dati alle occorrenze & BF5 &  &  &  \\ \hline
+  FI4.11 & Controllo delle sovrapposizioni relative all'aula & BF4, BF5, IU4.5, IU4.14 &  &  &  \\ \hline
+  FI4.12 & Controllo delle sovrapposizioni relative al docente & BF4, BF5, IU4.5, IU4.14 &  &  &  \\ \hline
+  FI4.13 & Blocco della registrazione di una serie ricorrente con conflitti & BF5, IU4.5, IU4.14 &  &  &  \\ \hline
+  FI4.14 & Prenotazioni consecutive & BF4, BF5 &  &  &  \\ \hline
+  FI4.15 & Visualizzazione dell'elenco delle prenotazioni & BF6, BF7, BF8, IU1.3, IU3.11, IU3.17 &  &  &  \\ \hline
+  FI4.16 & Ordinamento cronologico delle prenotazioni & BF6 &  &  &  \\ \hline
+  FI4.17 & Visualizzazione delle prenotazioni indipendentemente dal loro stato & BF6, BF9, BF10, ED5.1, IU3.12 &  &  &  \\ \hline
+  FI4.18 & Visualizzazione dei dettagli di una prenotazione & BF6, ED3.1, IU3.11 &  &  &  \\ \hline
+  FI4.19 & Filtro delle prenotazioni per aula & BF6, BF7, ED5.2, IU3.11, IU3.14, IU3.16, IU3.17, IU4.3 &  &  &  \\ \hline
+  FI4.20 & Filtro delle prenotazioni per docente & BF6, BF7, ED5.3, IU3.11, IU3.15--IU3.17, IU4.3 &  &  &  \\ \hline
+  FI4.21 & Cancellazione di una prenotazione singola & BF7, BF9, BF10, IU3.9, IU3.10, IU4.2, IU4.7 &  &  &  \\ \hline
+  FI4.22 & Conservazione delle altre occorrenze della serie & BF7, ED3.6 &  &  &  \\ \hline
+  FI4.23 & Cancellazione delle occorrenze future di una serie ricorrente & BF8, BF9, BF10, ED3.6, IU3.9, IU3.10, IU4.2, IU4.7, IU4.10 &  &  &  \\ \hline
+  FI4.24 & Validazione dell'intervallo temporale della prenotazione & BF4, BF5, ED4.2--ED4.4, ED4.6, IU4.1 &  &  &  \\ \hline
+  FI4.25 & Blocco delle prenotazioni con inizio nel passato & BF4, BF5, IU4.2 &  &  &  \\ \hline
+  FI5.1 & Caricamento automatico dell'archivio & NF1 &  &  &  \\ \hline
+  FI5.2 & Salvataggio automatico dell'archivio & BF1, NF1 &  &  &  \\ \hline
+  FI5.3 & Avvio con archivio vuoto & BF1 &  &  &  \\ \hline
+  FI5.4 & Errore di caricamento dell'archivio & IU4.12 &  &  &  \\ \hline
+  FI5.5 & Gestione degli errori di salvataggio & IU4.13, NF2 &  &  &  \\
+\end{tabellatracciabilita}
+
+\Needspace*{14\baselineskip}
+\subsection{Business flow}
+\begin{tabellatracciabilita}
+  BF1 & Configurazione iniziale dell'archivio & FI1.1--FI1.5, FI2.1--FI2.4, FI5.2, FI5.3 &  &  &  \\ \hline
+  BF2 & Aggiornamento dei dati di un'aula & FI1.2, FI1.3, FI1.4, FI1.5, FI1.6, FI1.7, FI1.12, FI1.13, FI1.14, FI1.15, FI1.16, FI1.17, FI1.18, FI1.19, FI1.20 &  &  &  \\ \hline
+  BF3 & Aggiornamento dei dati di un docente & FI2.2--FI2.6, FI2.11--FI2.18 &  &  &  \\ \hline
+  BF4 & Prenotazione singola di un'aula & FI3.1--FI3.7, FI4.1--FI4.4, FI4.11, FI4.12, FI4.14, FI4.24, FI4.25 &  &  &  \\ \hline
+  BF5 & Pianificazione di una serie ricorrente & FI4.5--FI4.14, FI4.24, FI4.25 &  &  &  \\ \hline
+  BF6 & Consultazione delle prenotazioni di un'aula o di un docente & FI4.15--FI4.20 &  &  &  \\ \hline
+  BF7 & Cancellazione di una prenotazione & FI4.15, FI4.19, FI4.20, FI4.21, FI4.22 &  &  &  \\ \hline
+  BF8 & Cancellazione di una serie ricorrente & FI4.15, FI4.23 &  &  &  \\ \hline
+  BF9 & Eliminazione di un'aula & FI1.8--FI1.10, FI1.11, FI1.21, FI4.17, FI4.21, FI4.23 &  &  &  \\ \hline
+  BF10 & Eliminazione di un docente & FI2.7--FI2.9, FI2.10, FI2.19, FI4.17, FI4.21, FI4.23 &  &  &  \\
+\end{tabellatracciabilita}
+
+\Needspace*{14\baselineskip}
+\subsection{Esigenze di dati e informazioni}
+\begin{tabellatracciabilita}
+  ED1.1 & Informazioni dell'aula & FI1.1, FI1.6, FI1.13 &  &  &  \\ \hline
+  ED1.2 & Obbligatorietà delle informazioni dell'aula & FI1.2, IU1.7 &  &  &  \\ \hline
+  ED1.3 & Univocità del codice identificativo & ED4.5, ED5.2, FI1.5, FI1.11 &  &  &  \\ \hline
+  ED1.4 & Validità della capienza & FI1.3 &  &  &  \\ \hline
+  ED1.5 & Validità del piano & FI1.4 &  &  &  \\ \hline
+  ED2.1 & Informazioni del docente & FI2.1, FI2.5, FI2.12 &  &  &  \\ \hline
+  ED2.2 & Obbligatorietà delle informazioni del docente & FI2.2, IU1.7 &  &  &  \\ \hline
+  ED2.3 & Validità dell'indirizzo e-mail & FI2.3 &  &  &  \\ \hline
+  ED2.4 & Univocità dell'indirizzo e-mail istituzionale & ED4.5, ED5.3, FI2.4, FI2.10 &  &  &  \\ \hline
+  ED2.5 & Identificativo del docente & FI2.17 &  &  &  \\ \hline
+  ED3.1 & Informazioni della prenotazione & FI4.1, FI4.18 &  &  &  \\ \hline
+  ED3.2 & Obbligatorietà delle informazioni della prenotazione & FI4.2, IU1.7 &  &  &  \\ \hline
+  ED3.3 & Tipo di attività & FI4.1, IU3.6 &  &  &  \\ \hline
+  ED3.4 & Data di termine della ricorrenza & FI4.5, FI4.6, FI4.9, IU3.8 &  &  &  \\ \hline
+  ED3.5 & Validità della data di termine & FI4.7 &  &  &  \\ \hline
+  ED3.6 & Associazione delle occorrenze & FI4.8, FI4.22, FI4.23, IU3.13 &  &  &  \\ \hline
+  ED3.7 & Associazione tra prenotazione e aula & FI4.3, IU3.4 &  &  &  \\ \hline
+  ED3.8 & Associazione tra prenotazione e docente & FI4.4, IU3.5 &  &  &  \\ \hline
+  ED4.1 & Campi di testo & FI1.2, FI2.2, FI4.2 &  &  &  \\ \hline
+  ED4.2 & Validità delle date & FI3.3, FI4.7, FI4.24, IU1.8 &  &  &  \\ \hline
+  ED4.3 & Validità degli orari & FI3.3, FI4.24, IU1.8 &  &  &  \\ \hline
+  ED4.4 & Validità degli intervalli temporali & FI3.3, FI4.24 &  &  &  \\ \hline
+  ED4.5 & Spazi iniziali e finali & ED1.3, ED2.4, FI1.14, FI1.16, FI2.15, FI2.17 &  &  &  \\ \hline
+  ED4.6 & Durata massima della prenotazione & FI4.24 &  &  &  \\ \hline
+  ED5.1 & Conservazione delle prenotazioni concluse & FI1.8, FI2.7, FI4.17 &  &  &  \\ \hline
+  ED5.2 & Dati delle aule nello storico & ED1.3, FI1.8, FI4.19 &  &  &  \\ \hline
+  ED5.3 & Dati dei docenti nello storico & ED2.4, FI2.7, FI4.20 &  &  &  \\ \hline
+  ED6.1 & Parametri della ricerca delle disponibilità & FI3.1, FI3.2, IU1.7, IU3.1 &  &  &  \\ \hline
+  ED6.2 & Validità della capienza minima & FI1.19, FI3.6 &  &  &  \\ \hline
+  ED6.3 & Obbligatorietà della capienza minima & FI1.20, IU1.7 &  &  &  \\ \hline
+  ED6.4 & Obbligatorietà del valore di ricerca testuale & FI1.22, FI2.20, IU4.1 &  &  &  \\
+\end{tabellatracciabilita}
+
+\Needspace*{14\baselineskip}
+\subsection{Interfacce utente}
+\begin{tabellatracciabilita}
+  IU1.1 & Interfaccia grafica & IU1.2 &  &  &  \\ \hline
+  IU1.2 & Organizzazione dell'interfaccia & IU1.1, IU2.4, IU2.5, IU3.11 &  &  &  \\ \hline
+  IU1.3 & Aggiornamento degli elenchi & FI1.12, FI2.11, FI4.15 &  &  &  \\ \hline
+  IU1.4 & Annullamento dell'inserimento & FI1.1, FI2.1, FI4.1, FI4.5 &  &  &  \\ \hline
+  IU1.5 & Annullamento della modifica & FI1.6, FI2.5 &  &  &  \\ \hline
+  IU1.6 & Identificazione dei campi & IU1.7, IU1.8 &  &  &  \\ \hline
+  IU1.7 & Identificazione dei campi obbligatori & ED1.2, ED2.2, ED3.2, ED6.1, ED6.3, IU1.6 &  &  &  \\ \hline
+  IU1.8 & Formato delle informazioni & ED4.2, ED4.3, IU1.6 &  &  &  \\ \hline
+  IU2.1 & Selezione di un'aula o di un docente & FI1.13, FI2.12 &  &  &  \\ \hline
+  IU2.2 & Moduli di inserimento & FI1.1, FI2.1 &  &  &  \\ \hline
+  IU2.3 & Moduli di modifica & FI1.6, FI2.5 &  &  &  \\ \hline
+  IU2.4 & Organizzazione della sezione delle aule & FI1.12--FI1.14, FI1.16, FI1.18, IU1.2 &  &  &  \\ \hline
+  IU2.5 & Organizzazione della sezione dei docenti & FI2.11, FI2.12, FI2.15, FI2.17, IU1.2 &  &  &  \\ \hline
+  IU2.6 & Selezione del criterio di ricerca delle aule & FI1.14, FI1.16, FI1.18 &  &  &  \\ \hline
+  IU2.7 & Selezione del criterio di ricerca dei docenti & FI2.15, FI2.17 &  &  &  \\ \hline
+  IU3.1 & Campi di ricerca delle disponibilità & ED6.1, FI3.1, IU3.18 &  &  &  \\ \hline
+  IU3.2 & Risultati della ricerca & FI3.1, FI3.4 &  &  &  \\ \hline
+  IU3.3 & Modulo di prenotazione & FI4.1, FI4.5 &  &  &  \\ \hline
+  IU3.4 & Selezione dell'aula & FI4.3, ED3.7 &  &  &  \\ \hline
+  IU3.5 & Selezione del docente & FI4.4, ED3.8 &  &  &  \\ \hline
+  IU3.6 & Selezione del tipo di attività & ED3.3 &  &  &  \\ \hline
+  IU3.7 & Attivazione della ricorrenza settimanale & FI4.5 &  &  &  \\ \hline
+  IU3.8 & Campo data di termine & FI4.6, ED3.4 &  &  &  \\ \hline
+  IU3.9 & Selezione della prenotazione da cancellare & FI4.21, FI4.23 &  &  &  \\ \hline
+  IU3.10 & Scelta della modalità di cancellazione & FI4.21, FI4.23 &  &  &  \\ \hline
+  IU3.11 & Organizzazione della sezione delle prenotazioni & FI4.15, FI4.18--FI4.20, IU1.2 &  &  &  \\ \hline
+  IU3.12 & Identificazione dello stato delle prenotazioni & FI4.17 &  &  &  \\ \hline
+  IU3.13 & Identificazione delle prenotazioni ricorrenti & FI4.5, ED3.6 &  &  &  \\ \hline
+  IU3.14 & Identificazione delle aule eliminate nei filtri & FI4.19 &  &  &  \\ \hline
+  IU3.15 & Identificazione dei docenti eliminati nei filtri & FI4.20 &  &  &  \\ \hline
+  IU3.16 & Identificazione dei filtri applicati & FI4.19, FI4.20 &  &  &  \\ \hline
+  IU3.17 & Rimozione dei filtri & FI4.15, FI4.19, FI4.20 &  &  &  \\ \hline
+  IU3.18 & Campo della capienza minima & FI3.5, FI3.7, IU3.1 &  &  &  \\ \hline
+  IU4.1 & Segnalazione degli errori nei dati & ED6.4, FI1.2, FI1.3, FI1.4, FI1.5, FI1.19, FI1.20, FI1.22, FI2.2, FI2.3, FI2.4, FI2.20, FI3.2, FI3.3, FI3.6, FI4.2, FI4.3, FI4.4, FI4.6, FI4.7, FI4.24 &  &  &  \\ \hline
+  IU4.2 & Segnalazione delle operazioni non consentite & FI1.9, FI1.10, FI2.8, FI2.9, FI4.21, FI4.23, FI4.25 &  &  &  \\ \hline
+  IU4.3 & Ricerche senza risultati & FI1.14, FI1.16, FI1.18, FI2.15, FI2.17, FI3.1, FI3.5, FI4.19, FI4.20 &  &  &  \\ \hline
+  IU4.4 & Prenotazioni che impediscono l'eliminazione & FI1.9, FI1.10, FI2.8, FI2.9 &  &  &  \\ \hline
+  IU4.5 & Segnalazione dei conflitti & FI4.11--FI4.13 &  &  &  \\ \hline
+  IU4.6 & Conferma dell'eliminazione & FI1.8, FI2.7, IU4.11 &  &  &  \\ \hline
+  IU4.7 & Conferma della cancellazione & FI4.21, FI4.23, IU4.11 &  &  &  \\ \hline
+  IU4.8 & Conferma della modifica di un'aula con prenotazioni non concluse & FI1.6, FI1.7, IU4.11 &  &  &  \\ \hline
+  IU4.9 & Prenotazioni interessate nella conferma di modifica & FI1.7 &  &  &  \\ \hline
+  IU4.10 & Numero di occorrenze nella conferma & FI4.23 &  &  &  \\ \hline
+  IU4.11 & Scelta di conferma o annullamento & IU4.6, IU4.7, IU4.8 &  &  &  \\ \hline
+  IU4.12 & Errore di caricamento dell'archivio & FI5.4 &  &  &  \\ \hline
+  IU4.13 & Errore di salvataggio dell'archivio & FI5.5, NF2 &  &  &  \\ \hline
+  IU4.14 & Prenotazioni in conflitto & FI4.11--FI4.13 &  &  &  \\
+\end{tabellatracciabilita}
+
+\Needspace*{14\baselineskip}
+\subsection{Requisiti non funzionali}
+\begin{tabellatracciabilita}
+  NF1 & Esecuzione locale & FI5.1, FI5.2 &  &  &  \\ \hline
+  NF2 & Integrità dell'archivio & FI5.5, IU4.13 &  &  &  \\ \hline
+  NF3 & Compilazione tramite Maven & NF4 &  &  &  \\ \hline
+  NF4 & Esecuzione dei test tramite Maven & NF3, NF5, NF6 &  &  &  \\ \hline
+  NF5 & Test unitari & NF4, NF6 &  &  &  \\ \hline
+  NF6 & Superamento dei test & NF4, NF5 &  &  &  \\ \hline
+  NF7 & Documentazione delle interfacce & NF8 &  &  &  \\ \hline
+  NF8 & Generazione della documentazione & NF7 &  &  &  \\
+\end{tabellatracciabilita}

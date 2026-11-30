@@ -1,0 +1,264 @@
+% 03-requisiti-funzionali.tex
+\section{Requisiti funzionali}\label{sec:requisiti-funzionali}
+
+In questa sezione sono riportati i requisiti funzionali del sistema, suddivisi secondo le categorie descritte nella sezione~\ref{sec:codifica}.
+
+\Needspace*{14\baselineskip}
+\subsection{Funzionalità individuali (FI)}\label{sec:fi}
+Le funzionalità individuali descrivono i servizi che il sistema deve offrire all'utente e il modo in cui il sistema reagisce alle operazioni richieste. Per i controlli sui dati, le funzionalità individuali stabiliscono soltanto la reazione del sistema (impedire l'operazione). Il contenuto di ciascun vincolo è definito nella sezione~\ref{sec:ed}, e la corrispondenza tra FI ed ED è riportata nella matrice di tracciabilità.
+
+
+\Needspace*{14\baselineskip}
+\subsubsection{Gestione delle aule}
+\begin{tabellarequisiti}{Caso d'uso correlato}
+  FI1.1 & \reqtitle{Registrazione nuova aula} \newline Il sistema deve consentire all'utente di registrare una nuova aula. & UC7 & Must have & Basso & \prio{2} \\ \hline
+  FI1.2 & \reqtitle{Campi obbligatori dell'aula} \newline Il sistema deve impedire la registrazione o la modifica di un'aula se uno o più campi obbligatori non sono compilati. & UC7, UC8 & Must have & Basso & \prio{2} \\ \hline
+  FI1.3 & \reqtitle{Validazione della capienza} \newline Il sistema deve impedire la registrazione o la modifica di un'aula se la capienza specificata non rispetta i vincoli di validità. & UC7, UC8 & Must have & Basso & \prio{2} \\ \hline
+  FI1.4 & \reqtitle{Validazione del piano} \newline Il sistema deve impedire la registrazione o la modifica di un'aula se il piano specificato non rispetta i vincoli di validità. & UC7, UC8 & Should have & Basso & \prio{3} \\ \hline
+  FI1.5 & \reqtitle{Unicità del codice identificativo dell'aula} \newline Il sistema deve impedire la registrazione o la modifica di un'aula se il codice identificativo specificato non rispetta il vincolo di univocità. & UC7, UC8 & Must have & Basso & \prio{2} \\ \hline
+  FI1.6 & \reqtitle{Modifica dei dati di un'aula} \newline Il sistema deve consentire all'utente di modificare i dati di un'aula registrata. & UC8 & Must have & Basso & \prio{2} \\ \hline
+  FI1.7 & \reqtitle{Conservazione delle prenotazioni associate a un'aula modificata} \newline La modifica dei dati di un'aula non deve alterare le associazioni con le prenotazioni esistenti, che continuano a riferirsi alla stessa aula con i dati aggiornati. & UC8, UC32 & Must have & Medio & \prio{1} \\ \hline
+  FI1.8 & \reqtitle{Eliminazione di un'aula} \newline Il sistema deve consentire all'utente di eliminare un'aula registrata. & UC9 & Must have & Basso & \prio{2} \\ \hline
+  FI1.9 & \reqtitle{Blocco dell'eliminazione di un'aula con prenotazioni in corso} \newline Il sistema deve impedire l'eliminazione di un'aula se a essa sono associate prenotazioni in corso. & UC9, UC34 & Must have & Medio & \prio{1} \\ \hline
+  FI1.10 & \reqtitle{Blocco dell'eliminazione di un'aula con prenotazioni future} \newline Il sistema deve impedire l'eliminazione di un'aula se a essa sono associate prenotazioni future. & UC9, UC34 & Must have & Medio & \prio{1} \\ \hline
+  FI1.11 & \reqtitle{Rimozione definitiva di un'aula senza prenotazioni} \newline Se all'aula da eliminare non sono associate prenotazioni, il sistema deve rimuoverla definitivamente dall'archivio, rendendo nuovamente disponibile il suo codice identificativo. & UC9 & Should have & Basso & \prio{3} \\ \hline
+  FI1.12 & \reqtitle{Visualizzazione dell'elenco delle aule} \newline Il sistema deve consentire la visualizzazione dell'elenco delle aule registrate. & UC1 & Must have & Basso & \prio{2} \\ \hline
+  FI1.13 & \reqtitle{Visualizzazione dei dettagli di un'aula} \newline Il sistema deve consentire all'utente di consultare tutte le informazioni relative a una singola aula. & UC2 & Should have & Basso & \prio{3} \\ \hline
+  FI1.14 & \reqtitle{Ricerca delle aule per nome} \newline Il sistema deve consentire all'utente di ricercare le aule per nome, restituendo tutte le aule il cui nome contiene la sequenza di caratteri specificata. & UC4 & Must have & Basso & \prio{2} \\ \hline
+  FI1.15 & \reqtitle{Ricerca delle aule per nome senza distinzione tra maiuscole e minuscole} \newline Il sistema deve effettuare la ricerca delle aule per nome senza distinguere tra lettere maiuscole e minuscole. & UC4 & Should have & Basso & \prio{3} \\ \hline
+  FI1.16 & \reqtitle{Ricerca di un'aula per codice identificativo} \newline Il sistema deve consentire all'utente di ricercare un'aula per codice identificativo, restituendo esclusivamente l'aula il cui codice coincide interamente con quello specificato. & UC5 & Must have & Basso & \prio{2} \\ \hline
+  FI1.17 & \reqtitle{Ricerca delle aule per codice senza distinzione tra maiuscole e minuscole} \newline Il sistema deve effettuare la ricerca delle aule per codice identificativo senza distinguere tra lettere maiuscole e minuscole. & UC5 & Should have & Basso & \prio{3} \\ \hline
+  FI1.18 & \reqtitle{Ricerca delle aule per capienza minima} \newline Il sistema deve consentire all'utente di ricercare le aule per capienza minima, restituendo esclusivamente le aule con capienza maggiore o uguale al valore specificato. & UC6 & Must have & Basso & \prio{2} \\ \hline
+  FI1.19 & \reqtitle{Validazione della capienza minima} \newline Il sistema deve impedire l'esecuzione della ricerca delle aule per capienza minima se la capienza minima specificata non rispetta i vincoli di validità. & UC6 & Should have & Basso & \prio{3} \\ \hline
+  FI1.20 & \reqtitle{Parametri obbligatori della ricerca per capienza} \newline Il sistema deve impedire l'esecuzione della ricerca delle aule per capienza minima se uno o più parametri obbligatori non sono specificati. & UC6 & Should have & Basso & \prio{3} \\ \hline
+  FI1.21 & \reqtitle{Esclusione delle aule eliminate} \newline Il sistema deve escludere le aule eliminate dall'elenco delle aule registrate, dai risultati delle ricerche per nome, codice identificativo o capienza minima e dai risultati della ricerca delle disponibilità. & UC1, UC3, UC4, UC5, UC6, UC9, UC18 & Must have & Medio & \prio{1} \\ \hline
+  FI1.22 & \reqtitle{Validazione dei valori di ricerca testuali delle aule} \newline Il sistema deve impedire l'esecuzione di una ricerca testuale delle aule se il valore richiesto non è specificato. & UC3, UC4, UC5 & Should have & Basso & \prio{3} \\
+\end{tabellarequisiti}
+
+\Needspace*{14\baselineskip}
+\subsubsection{Gestione dei docenti}
+\begin{tabellarequisiti}{Caso d'uso correlato}
+  FI2.1 & \reqtitle{Registrazione nuovo docente} \newline Il sistema deve consentire all'utente di registrare un nuovo docente. & UC15 & Must have & Basso & \prio{2} \\ \hline
+  FI2.2 & \reqtitle{Campi obbligatori del docente} \newline Il sistema deve impedire la registrazione o la modifica di un docente se uno o più campi obbligatori non sono compilati. & UC15, UC16 & Must have & Basso & \prio{2} \\ \hline
+  FI2.3 & \reqtitle{Validazione dell'indirizzo e-mail istituzionale} \newline Il sistema deve impedire la registrazione o la modifica di un docente se l'indirizzo e-mail specificato non rispetta i vincoli di validità. & UC15, UC16 & Should have & Medio & \prio{3} \\ \hline
+  FI2.4 & \reqtitle{Unicità dell'indirizzo e-mail istituzionale} \newline Il sistema deve impedire la registrazione o la modifica di un docente se l'indirizzo e-mail specificato non rispetta il vincolo di univocità. & UC15, UC16 & Must have & Basso & \prio{2} \\ \hline
+  FI2.5 & \reqtitle{Modifica dei dati di un docente} \newline Il sistema deve consentire all'utente di modificare i dati di un docente registrato. & UC16 & Must have & Basso & \prio{2} \\ \hline
+  FI2.6 & \reqtitle{Conservazione delle prenotazioni associate a un docente modificato} \newline La modifica dei dati di un docente non deve alterare le associazioni con le prenotazioni esistenti, che devono continuare a riferirsi allo stesso docente con le informazioni aggiornate. & UC16 & Must have & Medio & \prio{1} \\ \hline
+  FI2.7 & \reqtitle{Eliminazione di un docente} \newline Il sistema deve consentire all'utente di eliminare un docente registrato. & UC17 & Must have & Basso & \prio{2} \\ \hline
+  FI2.8 & \reqtitle{Blocco dell'eliminazione di un docente con prenotazioni in corso} \newline Il sistema deve impedire l'eliminazione di un docente associato a prenotazioni in corso. & UC17, UC34 & Must have & Medio & \prio{1} \\ \hline
+  FI2.9 & \reqtitle{Blocco dell'eliminazione di un docente con prenotazioni future} \newline Il sistema deve impedire l'eliminazione di un docente associato a prenotazioni future. & UC17, UC34 & Must have & Medio & \prio{1} \\ \hline
+  FI2.10 & \reqtitle{Rimozione definitiva di un docente senza prenotazioni} \newline Se al docente da eliminare non sono associate prenotazioni, il sistema deve rimuoverlo definitivamente dall'archivio, rendendo nuovamente disponibile il suo indirizzo e-mail istituzionale. & UC17 & Should have & Basso & \prio{3} \\ \hline
+  FI2.11 & \reqtitle{Visualizzazione dell'elenco dei docenti} \newline Il sistema deve consentire la visualizzazione dell'elenco dei docenti registrati. & UC10 & Must have & Basso & \prio{2} \\ \hline
+  FI2.12 & \reqtitle{Visualizzazione dei dettagli di un docente} \newline Il sistema deve consentire all'utente di consultare tutte le informazioni relative a un singolo docente. & UC11 & Should have & Basso & \prio{3} \\ \hline
+  FI2.13 & \reqtitle{Ordinamento dei docenti per cognome} \newline Il sistema deve ordinare alfabeticamente l'elenco dei docenti per cognome, senza distinzione tra maiuscole e minuscole. & UC10 & Must have & Basso & \prio{2} \\ \hline
+  FI2.14 & \reqtitle{Ordinamento dei docenti per nome} \newline A parità di cognome, il sistema deve ordinare alfabeticamente i docenti per nome, senza distinzione tra maiuscole e minuscole. & UC10 & Must have & Basso & \prio{2} \\ \hline
+  FI2.15 & \reqtitle{Ricerca dei docenti per cognome} \newline Il sistema deve consentire all'utente di ricercare i docenti per cognome, restituendo tutti i docenti il cui cognome contiene la sequenza di caratteri specificata. & UC13 & Must have & Basso & \prio{2} \\ \hline
+  FI2.16 & \reqtitle{Ricerca dei docenti per cognome senza distinzione tra maiuscole e minuscole} \newline Il sistema deve effettuare la ricerca dei docenti per cognome senza distinguere tra lettere maiuscole e minuscole. & UC13 & Should have & Basso & \prio{3} \\ \hline
+  FI2.17 & \reqtitle{Ricerca di un docente per e-mail istituzionale} \newline Il sistema deve consentire all'utente di ricercare un docente tramite l'indirizzo e-mail istituzionale, restituendo esclusivamente il docente il cui indirizzo coincide interamente con quello specificato. & UC14 & Must have & Basso & \prio{2} \\ \hline
+  FI2.18 & \reqtitle{Ricerca dei docenti per e-mail senza distinzione tra maiuscole e minuscole} \newline Il sistema deve effettuare la ricerca dei docenti per indirizzo e-mail istituzionale senza distinguere tra lettere maiuscole e minuscole. & UC14 & Should have & Basso & \prio{3} \\ \hline
+  FI2.19 & \reqtitle{Esclusione dei docenti eliminati} \newline Il sistema deve escludere i docenti eliminati dall'elenco dei docenti registrati e dai risultati delle ricerche per cognome o indirizzo e-mail istituzionale. & UC10, UC12, UC13, UC14, UC17 & Must have & Medio & \prio{1} \\ \hline
+  FI2.20 & \reqtitle{Validazione dei valori di ricerca testuali dei docenti} \newline Il sistema deve impedire l'esecuzione di una ricerca testuale dei docenti se il valore richiesto non è specificato. & UC12, UC13, UC14 & Should have & Basso & \prio{3} \\
+\end{tabellarequisiti}
+
+\Needspace*{14\baselineskip}
+\subsubsection{Ricerca delle disponibilità}
+\begin{tabellarequisiti}{Caso d'uso correlato}
+  FI3.1 & \reqtitle{Ricerca delle aule disponibili} \newline Il sistema deve consentire all'utente di ricercare le aule disponibili specificando una data, un orario di inizio e un orario di fine. & UC18 & Must have & Medio & \prio{1} \\ \hline
+  FI3.2 & \reqtitle{Parametri obbligatori della ricerca} \newline Il sistema deve impedire l'esecuzione della ricerca delle disponibilità se uno o più parametri obbligatori non sono specificati. & UC18 & Must have & Basso & \prio{2} \\ \hline
+  FI3.3 & \reqtitle{Validazione della fascia oraria} \newline Il sistema deve impedire l'esecuzione della ricerca delle disponibilità se la fascia oraria specificata non rispetta i vincoli di validità. & UC18 & Must have & Basso & \prio{2} \\ \hline
+  FI3.4 & \reqtitle{Esclusione delle aule con prenotazioni sovrapposte} \newline Il sistema deve escludere dai risultati della ricerca delle disponibilità le aule associate a prenotazioni il cui intervallo temporale si sovrappone, anche parzialmente, alla fascia oraria richiesta. & UC18 & Must have & Medio & \prio{1} \\ \hline
+  FI3.5 & \reqtitle{Filtro delle disponibilità per capienza minima} \newline Il sistema deve consentire all'utente di filtrare le aule disponibili, mostrando soltanto quelle con capienza maggiore o uguale al valore minimo specificato. & UC19 & Should have & Basso & \prio{3} \\ \hline
+  FI3.6 & \reqtitle{Validazione della capienza minima nella ricerca delle disponibilità} \newline Il sistema deve impedire l'esecuzione della ricerca delle disponibilità se la capienza minima specificata non rispetta i vincoli di validità. & UC19 & Should have & Basso & \prio{3} \\ \hline
+  FI3.7 & \reqtitle{Facoltatività del filtro per capienza minima} \newline Se l'utente non specifica una capienza minima, il sistema deve effettuare la ricerca delle aule disponibili senza applicare vincoli sulla capienza. & UC18 & Should have & Basso & \prio{3} \\
+\end{tabellarequisiti}
+
+\Needspace*{14\baselineskip}
+\subsubsection{Gestione delle prenotazioni}
+\begin{tabellarequisiti}{Caso d'uso correlato}
+  FI4.1 & \reqtitle{Registrazione di una prenotazione singola} \newline Il sistema deve consentire la registrazione di una prenotazione singola. & UC21 & Must have & Basso & \prio{2} \\ \hline
+  FI4.2 & \reqtitle{Campi obbligatori della prenotazione} \newline Il sistema deve impedire la registrazione di una prenotazione se uno o più campi obbligatori non sono compilati. & UC20, UC21, UC22 & Must have & Basso & \prio{2} \\ \hline
+  FI4.3 & \reqtitle{Validazione dell'aula associata} \newline Il sistema deve impedire la registrazione di una prenotazione se l'associazione con l'aula non rispetta i vincoli di associazione. & UC20, UC21, UC22 & Must have & Basso & \prio{2} \\ \hline
+  FI4.4 & \reqtitle{Validazione del docente associato} \newline Il sistema deve impedire la registrazione di una prenotazione se l'associazione con il docente non rispetta i vincoli di associazione. & UC20, UC21, UC22 & Must have & Basso & \prio{2} \\ \hline
+  FI4.5 & \reqtitle{Registrazione di una prenotazione ricorrente} \newline Il sistema deve consentire la registrazione di prenotazioni con ricorrenza settimanale. & UC22 & Must have & Medio & \prio{1} \\ \hline
+  FI4.6 & \reqtitle{Obbligatorietà della data di termine della ricorrenza} \newline Il sistema deve impedire la registrazione di una serie ricorrente se la data di termine della ricorrenza non è specificata. & UC22 & Must have & Basso & \prio{2} \\ \hline
+  FI4.7 & \reqtitle{Validazione della data di termine della ricorrenza} \newline Il sistema deve impedire la registrazione di una serie ricorrente se la data di termine specificata non rispetta i vincoli di validità. & UC22 & Must have & Basso & \prio{2} \\ \hline
+  FI4.8 & \reqtitle{Generazione delle occorrenze settimanali} \newline Il sistema deve generare le occorrenze della serie a partire dalla prima occorrenza indicata dall'utente, spostando ogni volta di sette giorni la data e l'ora di inizio e la data e l'ora di fine dell'occorrenza precedente. & UC22 & Must have & Medio & \prio{1} \\ \hline
+  FI4.9 & \reqtitle{Limite della ricorrenza} \newline Il sistema deve generare soltanto le occorrenze la cui data di inizio è uguale o precedente alla data di termine della ricorrenza. & UC22 & Must have & Basso & \prio{2} \\ \hline
+  FI4.10 & \reqtitle{Assegnazione dei dati alle occorrenze} \newline Il sistema deve assegnare a ogni occorrenza di una serie ricorrente la stessa aula, lo stesso docente, lo stesso tipo e la stessa denominazione dell'attività della prima occorrenza. & UC22 & Must have & Basso & \prio{2} \\ \hline
+  FI4.11 & \reqtitle{Controllo delle sovrapposizioni relative all'aula} \newline Il sistema deve impedire la registrazione di una prenotazione il cui intervallo temporale si sovrappone, anche parzialmente, a quello di un'altra prenotazione relativa alla stessa aula. & UC21, UC22, UC35 & Must have & Medio & \prio{1} \\ \hline
+  FI4.12 & \reqtitle{Controllo delle sovrapposizioni relative al docente} \newline Il sistema deve impedire la registrazione di una prenotazione il cui intervallo temporale si sovrappone, anche parzialmente, a quello di un'altra prenotazione relativa allo stesso docente, indipendentemente dall'aula associata. & UC21, UC22, UC35 & Must have & Medio & \prio{1} \\ \hline
+  FI4.13 & \reqtitle{Blocco della registrazione di una serie ricorrente con conflitti} \newline Il sistema deve rifiutare l'intera serie se almeno una delle sue occorrenze si sovrappone a un'altra prenotazione della stessa aula o dello stesso docente. & UC22, UC35 & Must have & Alto & \prio{1} \\ \hline
+  FI4.14 & \reqtitle{Prenotazioni consecutive} \newline Il sistema deve considerare non sovrapposte due prenotazioni in cui l'istante di fine (data e ora) della prima coincide con l'istante di inizio della seconda. & UC18, UC21, UC22, UC35 & Must have & Basso & \prio{2} \\ \hline
+  FI4.15 & \reqtitle{Visualizzazione dell'elenco delle prenotazioni} \newline Il sistema deve consentire la visualizzazione dell'elenco delle prenotazioni registrate. & UC23, UC28 & Must have & Basso & \prio{2} \\ \hline
+  FI4.16 & \reqtitle{Ordinamento cronologico delle prenotazioni} \newline Il sistema deve ordinare le prenotazioni in ordine cronologico crescente, in base alla data e all'ora di inizio. & UC23, UC25, UC28 & Must have & Basso & \prio{2} \\ \hline
+  FI4.17 & \reqtitle{Visualizzazione delle prenotazioni indipendentemente dal loro stato} \newline L'elenco delle prenotazioni deve comprendere tutte le prenotazioni registrate, siano esse future, in corso o concluse, comprese quelle associate ad aule o docenti successivamente eliminati. & UC23 & Must have & Basso & \prio{2} \\ \hline
+  FI4.18 & \reqtitle{Visualizzazione dei dettagli di una prenotazione} \newline Il sistema deve consentire all'utente di consultare tutte le informazioni relative a una singola prenotazione. & UC24 & Should have & Basso & \prio{3} \\ \hline
+  FI4.19 & \reqtitle{Filtro delle prenotazioni per aula} \newline Il sistema deve consentire di filtrare l'elenco mostrando tutte e sole le prenotazioni associate all'aula selezionata, anche se questa è stata eliminata. & UC26 & Must have & Medio & \prio{1} \\ \hline
+  FI4.20 & \reqtitle{Filtro delle prenotazioni per docente} \newline Il sistema deve consentire di filtrare l'elenco mostrando tutte e sole le prenotazioni associate al docente selezionato, anche se questo è stato eliminato. & UC27 & Must have & Medio & \prio{1} \\ \hline
+  FI4.21 & \reqtitle{Cancellazione di una prenotazione singola} \newline Il sistema deve consentire all'utente di cancellare una singola prenotazione, anche se appartenente a una serie ricorrente, esclusivamente quando il suo istante di inizio è successivo all'istante corrente. & UC29 & Must have & Medio & \prio{1} \\ \hline
+  FI4.22 & \reqtitle{Conservazione delle altre occorrenze della serie} \newline Il sistema deve mantenere inalterate le altre occorrenze di una serie ricorrente quando viene cancellata una singola prenotazione della serie. & UC29 & Must have & Basso & \prio{2} \\ \hline
+  FI4.23 & \reqtitle{Cancellazione delle occorrenze future di una serie ricorrente} \newline Il sistema deve consentire all'utente di cancellare tutte le occorrenze appartenenti alla medesima serie ricorrente il cui istante di inizio è successivo all'istante corrente, mantenendo inalterate le occorrenze in corso o concluse. & UC30 & Must have & Medio & \prio{1} \\ \hline
+  FI4.24 & \reqtitle{Validazione dell'intervallo temporale della prenotazione} \newline Il sistema deve impedire la registrazione di una prenotazione se l'intervallo temporale specificato non rispetta i vincoli di validità. & UC21, UC22 & Must have & Basso & \prio{2} \\ \hline
+  FI4.25 & \reqtitle{Blocco delle prenotazioni con inizio nel passato} \newline Il sistema deve impedire la registrazione di una prenotazione la cui data e ora di inizio precedono la data e l'ora correnti. & UC21, UC22 & Must have & Basso & \prio{2} \\
+\end{tabellarequisiti}
+
+\Needspace*{14\baselineskip}
+\subsubsection{Persistenza dei dati}
+\begin{tabellarequisiti}{Caso d'uso correlato}
+  FI5.1 & \reqtitle{Caricamento automatico dell'archivio} \newline Il sistema deve caricare automaticamente all'avvio dell'applicazione l'archivio precedentemente salvato, contenente i dati relativi alle aule, ai docenti e alle prenotazioni. & UC36, UC37 & Must have & Medio & \prio{1} \\ \hline
+  FI5.2 & \reqtitle{Salvataggio automatico dell'archivio} \newline Il sistema deve salvare automaticamente l'archivio dopo ogni operazione di modifica del suo contenuto eseguita con successo. & UC7, UC8, UC9, UC15, UC16, UC17, UC20, UC21, UC22, UC29, UC30, UC39 & Must have & Medio & \prio{1} \\ \hline
+  FI5.3 & \reqtitle{Avvio con archivio vuoto} \newline Il sistema deve consentire l'avvio dell'applicazione con un archivio vuoto quando non esiste un file salvato in precedenza. & UC36, UC37 & Must have & Basso & \prio{2} \\ \hline
+  FI5.4 & \reqtitle{Errore di caricamento dell'archivio} \newline Se il caricamento di un file di archivio esistente non viene completato correttamente, il sistema deve terminare l'applicazione senza modificare il file. & UC36, UC38 & Must have & Medio & \prio{1} \\ \hline
+  FI5.5 & \reqtitle{Gestione degli errori di salvataggio} \newline Se il salvataggio dell'archivio fallisce, il sistema deve annullare l'operazione che lo ha richiesto. & UC40 & Must have & Alto & \prio{1} \\
+\end{tabellarequisiti}
+
+\Needspace*{14\baselineskip}
+\subsection{Business flow}\label{sec:bf}
+\begin{tabellarequisiti}{Requisiti correlati}
+  BF1 & \reqtitle{Configurazione iniziale dell'archivio} \newline Al primo avvio, in assenza di un archivio salvato, l'applicazione parte con un archivio vuoto. L'utente registra le aule e i docenti, che da quel momento diventano utilizzabili per le prenotazioni. & FI5.3, FI1.1--FI1.5, FI2.1--FI2.4, FI5.2 & Must have & Basso & \prio{2} \\ \hline
+  BF2 & \reqtitle{Aggiornamento dei dati di un'aula} \newline L'utente individua l'aula tramite l'elenco o una ricerca e ne modifica i dati. Se all'aula sono associate prenotazioni future o in corso, il sistema chiede conferma prima di applicare la modifica. & FI1.2--FI1.7, FI1.12--FI1.20 & Must have & Medio & \prio{1} \\ \hline
+  BF3 & \reqtitle{Aggiornamento dei dati di un docente} \newline L'utente individua il docente tramite l'elenco o una ricerca e ne modifica i dati. & FI2.11--FI2.18, FI2.5, FI2.2--FI2.4, FI2.6 & Must have & Basso & \prio{2} \\ \hline
+  BF4 & \reqtitle{Prenotazione singola di un'aula} \newline L'utente ricerca le aule disponibili nella data e nella fascia oraria desiderate, eventualmente indicando una capienza minima. Sceglie un'aula tra i risultati e completa i restanti dati della prenotazione. Se il sistema segnala un conflitto, l'utente modifica i dati e ripete l'inserimento. & FI3.1--FI3.7, FI4.1--FI4.4, FI4.11, FI4.12, FI4.14, FI4.24, FI4.25 & Must have & Medio & \prio{1} \\ \hline
+  BF5 & \reqtitle{Pianificazione di una serie ricorrente} \newline L'utente inserisce la prima occorrenza di un'attività settimanale e la data di termine della serie. Se il sistema segnala date in conflitto, l'utente modifica aula, docente o orario e ripete l'inserimento finché l'intera serie non viene registrata. & FI4.5--FI4.14, FI4.24, FI4.25 & Must have & Alto & \prio{1} \\ \hline
+  BF6 & \reqtitle{Consultazione delle prenotazioni di un'aula o di un docente} \newline L'utente filtra l'elenco delle prenotazioni per aula o per docente, anche se eliminati, per conoscerne gli impegni futuri, in corso e conclusi. & FI4.15--FI4.20 & Must have & Basso & \prio{2} \\ \hline
+  BF7 & \reqtitle{Cancellazione di una prenotazione} \newline L'utente individua la prenotazione futura nell'elenco, eventualmente filtrandolo, ne richiede la cancellazione e conferma. & FI4.15, FI4.19, FI4.20, FI4.21, FI4.22 & Must have & Medio & \prio{1} \\ \hline
+  BF8 & \reqtitle{Cancellazione di una serie ricorrente} \newline L'utente seleziona un'occorrenza futura della serie, richiede la cancellazione delle occorrenze future e conferma l'operazione. & FI4.15, FI4.23 & Must have & Medio & \prio{1} \\ \hline
+  BF9 & \reqtitle{Eliminazione di un'aula} \newline L'utente richiede l'eliminazione di un'aula. Se ci sono prenotazioni che impediscono l'operazione, l'utente cancella quelle future (BF7, BF8) e attende la conclusione di quelle in corso. Poi ripete la richiesta e conferma. L'aula non è più utilizzabile, mentre le prenotazioni concluse restano consultabili. & FI1.8--FI1.10, FI1.11, FI1.21, FI4.17, FI4.21, FI4.23 & Must have & Medio & \prio{1} \\ \hline
+  BF10 & \reqtitle{Eliminazione di un docente} \newline L'utente richiede l'eliminazione di un docente. Se ci sono prenotazioni che impediscono l'operazione, l'utente cancella quelle future (BF7, BF8) e attende la conclusione di quelle in corso. Poi ripete la richiesta e conferma. Il docente non è più utilizzabile, mentre le prenotazioni concluse restano consultabili. & FI2.7--FI2.9, FI2.10, FI2.19, FI4.17, FI4.21, FI4.23 & Must have & Medio & \prio{1} \\
+\end{tabellarequisiti}
+
+\Needspace*{20\baselineskip}
+\subsection{Esigenze di dati e informazioni}\label{sec:ed}
+
+\subsubsection{Dati delle aule}
+\begin{tabellarequisiti}{Caso d'uso correlato}
+  ED1.1 & \reqtitle{Informazioni dell'aula} \newline Il sistema deve memorizzare per ogni aula il codice identificativo, il nome, l'edificio, il piano e la capienza. & UC2, UC7, UC8 & Must have & Basso & \prio{2} \\ \hline
+  ED1.2 & \reqtitle{Obbligatorietà delle informazioni dell'aula} \newline Tutte le informazioni dell'aula sono obbligatorie. & UC7, UC8 & Must have & Basso & \prio{2} \\ \hline
+  ED1.3 & \reqtitle{Univocità del codice identificativo} \newline Il codice identificativo deve essere univoco tra tutte le aule presenti nell'archivio, comprese quelle eliminate i cui dati sono conservati, senza distinzione tra maiuscole e minuscole. & UC7, UC8 & Must have & Basso & \prio{2} \\ \hline
+  ED1.4 & \reqtitle{Validità della capienza} \newline La capienza di un'aula deve essere un numero intero positivo. & UC7, UC8 & Must have & Basso & \prio{2} \\ \hline
+  ED1.5 & \reqtitle{Validità del piano} \newline Il piano di un'aula deve essere un numero intero. & UC7, UC8 & Should have & Basso & \prio{3} \\
+\end{tabellarequisiti}
+
+\Needspace*{14\baselineskip}
+\subsubsection{Dati dei docenti}
+\begin{tabellarequisiti}{Caso d'uso correlato}
+  ED2.1 & \reqtitle{Informazioni del docente} \newline Il sistema deve memorizzare per ogni docente il nome, il cognome e l'indirizzo e-mail istituzionale. & UC11, UC15, UC16 & Must have & Basso & \prio{2} \\ \hline
+  ED2.2 & \reqtitle{Obbligatorietà delle informazioni del docente} \newline Tutte le informazioni del docente sono obbligatorie. & UC15, UC16 & Must have & Basso & \prio{2} \\ \hline
+  ED2.3 & \reqtitle{Validità dell'indirizzo e-mail} \newline L'indirizzo e-mail deve avere la forma : un solo carattere \enquote{@}, nessuno spazio, almeno un carattere prima della \enquote{@}, almeno un carattere tra la \enquote{@} e l'ultimo punto, e almeno due lettere dopo l'ultimo punto. Il controllo è esclusivamente formale. & UC15, UC16 & Should have & Medio & \prio{3} \\ \hline
+  ED2.4 & \reqtitle{Univocità dell'indirizzo e-mail istituzionale} \newline L'indirizzo e-mail istituzionale deve essere univoco tra tutti i docenti presenti nell'archivio, compresi quelli eliminati i cui dati sono conservati, senza distinzione tra maiuscole e minuscole. & UC15, UC16 & Must have & Basso & \prio{2} \\ \hline
+  ED2.5 & \reqtitle{Identificativo del docente} \newline L'indirizzo e-mail istituzionale costituisce l'identificativo univoco del docente. & UC14, UC15, UC16 & Must have & Basso & \prio{2} \\
+\end{tabellarequisiti}
+
+\Needspace*{14\baselineskip}
+\subsubsection{Dati delle prenotazioni}
+\begin{tabellarequisiti}{Caso d'uso correlato}
+  ED3.1 & \reqtitle{Informazioni della prenotazione} \newline Il sistema deve memorizzare per ogni prenotazione l'aula, il docente responsabile, il tipo e la denominazione dell'attività, la data e l'ora di inizio e la data e l'ora di fine. & UC21, UC22, UC24 & Must have & Basso & \prio{2} \\ \hline
+  ED3.2 & \reqtitle{Obbligatorietà delle informazioni della prenotazione} \newline Tutte le informazioni della prenotazione sono obbligatorie. & UC21, UC22 & Must have & Basso & \prio{2} \\ \hline
+  ED3.3 & \reqtitle{Tipo di attività} \newline Il tipo di attività deve assumere uno dei seguenti valori: lezione, esame, seminario o altro. & UC21, UC22 & Must have & Basso & \prio{2} \\ \hline
+  ED3.4 & \reqtitle{Data di termine della ricorrenza} \newline Il sistema deve memorizzare per ogni serie di prenotazioni ricorrenti la relativa data di termine. & UC22, UC24 & Must have & Basso & \prio{2} \\ \hline
+  ED3.5 & \reqtitle{Validità della data di termine} \newline La data di termine della serie deve essere uguale o successiva alla data di inizio della prima occorrenza. & UC22 & Must have & Basso & \prio{2} \\ \hline
+  ED3.6 & \reqtitle{Associazione delle occorrenze} \newline Il sistema deve memorizzare per ogni prenotazione ricorrente l'appartenenza alla relativa serie. & UC22, UC29, UC30 & Must have & Medio & \prio{1} \\ \hline
+  ED3.7 & \reqtitle{Associazione tra prenotazione e aula} \newline Le prenotazioni future e quelle in corso non possono essere associate ad aule eliminate. & UC21, UC22 & Must have & Medio & \prio{1} \\ \hline
+  ED3.8 & \reqtitle{Associazione tra prenotazione e docente} \newline Le prenotazioni future e quelle in corso non possono essere associate a docenti eliminati. & UC21, UC22 & Must have & Medio & \prio{1} \\
+\end{tabellarequisiti}
+
+\Needspace*{14\baselineskip}
+\subsubsection{Vincoli comuni sui dati}
+\begin{tabellarequisiti}{Caso d'uso correlato}
+  ED4.1 & \reqtitle{Campi di testo} \newline I campi di testo obbligatori non possono essere vuoti o contenere soltanto spazi. & UC7, UC8, UC15, UC16, UC21, UC22 & Must have & Basso & \prio{2} \\ \hline
+  ED4.2 & \reqtitle{Validità delle date} \newline Le date delle prenotazioni, le date di termine delle ricorrenze e le date utilizzate nella ricerca delle disponibilità devono essere date di calendario valide. & UC18, UC21, UC22 & Must have & Basso & \prio{2} \\ \hline
+  ED4.3 & \reqtitle{Validità degli orari} \newline Gli orari devono essere espressi in ore e minuti e assumere valori compresi tra le 00:00 e le 23:59. & UC18, UC21, UC22 & Must have & Basso & \prio{2} \\ \hline
+  ED4.4 & \reqtitle{Validità degli intervalli temporali} \newline Nelle prenotazioni la data e l'ora di fine devono essere successive alla data e all'ora di inizio. Nella ricerca delle disponibilità, che riguarda una sola data, l'orario di fine deve essere successivo a quello di inizio. & UC18, UC21, UC22 & Must have & Basso & \prio{2} \\ \hline
+  ED4.5 & \reqtitle{Spazi iniziali e finali} \newline Il sistema deve ignorare gli spazi iniziali e finali dei codici identificativi, degli indirizzi e-mail e dei valori di ricerca testuali, sia nella loro validazione sia nei confronti. & UC4, UC5, UC7, UC8, UC13, UC14, UC15, UC16 & Should have & Basso & \prio{3} \\ \hline
+  ED4.6 & \reqtitle{Durata massima della prenotazione} \newline La durata di una prenotazione deve essere inferiore a sette giorni. & UC21, UC22 & Should have & Basso & \prio{3} \\
+\end{tabellarequisiti}
+
+\Needspace*{14\baselineskip}
+\subsubsection{Conservazione delle informazioni storiche}
+\begin{tabellarequisiti}{Caso d'uso correlato}
+  ED5.1 & \reqtitle{Conservazione delle prenotazioni concluse} \newline Il sistema deve conservare le prenotazioni concluse, comprese quelle associate ad aule o docenti successivamente eliminati. & UC9, UC17, UC23 & Must have & Medio & \prio{1} \\ \hline
+  ED5.2 & \reqtitle{Dati delle aule nello storico} \newline Il sistema deve conservare il codice identificativo, il nome, l'edificio, il piano e la capienza delle aule eliminate associate a prenotazioni concluse. & UC9, UC26 & Must have & Medio & \prio{1} \\ \hline
+  ED5.3 & \reqtitle{Dati dei docenti nello storico} \newline Il sistema deve conservare il nome, il cognome e l'indirizzo e-mail istituzionale dei docenti eliminati associati a prenotazioni concluse. & UC17, UC27 & Must have & Medio & \prio{1} \\
+\end{tabellarequisiti}
+
+\Needspace*{14\baselineskip}
+\subsubsection{Dati delle ricerche}
+\begin{tabellarequisiti}{Caso d'uso correlato}
+  ED6.1 & \reqtitle{Parametri della ricerca delle disponibilità} \newline La data, l'orario di inizio e l'orario di fine sono parametri obbligatori nella ricerca delle disponibilità. & UC18 & Must have & Basso & \prio{2} \\ \hline
+  ED6.2 & \reqtitle{Validità della capienza minima} \newline Il valore della capienza minima utilizzato nelle ricerche deve essere un numero intero positivo. & UC6, UC19 & Should have & Basso & \prio{3} \\ \hline
+  ED6.3 & \reqtitle{Obbligatorietà della capienza minima} \newline La capienza minima è un parametro obbligatorio nella ricerca delle aule per capienza. & UC6 & Should have & Basso & \prio{3} \\ \hline
+  ED6.4 & \reqtitle{Obbligatorietà del valore di ricerca testuale} \newline Il valore di una ricerca per nome, codice identificativo, cognome o indirizzo e-mail è obbligatorio e non può contenere soltanto spazi. & UC3, UC4, UC5, UC12, UC13, UC14 & Should have & Basso & \prio{3} \\
+\end{tabellarequisiti}
+
+\Needspace*{20\baselineskip}
+\subsection{Interfacce utente}\label{sec:iu}
+
+\subsubsection{Interfaccia generale}
+\begin{tabellarequisiti}{Caso d'uso correlato}
+  IU1.1 & \reqtitle{Interfaccia grafica} \newline Il sistema deve consentire all'utente di accedere alle funzionalità dell'applicazione attraverso un'interfaccia grafica (GUI). & UC36 & Must have & Basso & \prio{2} \\ \hline
+  IU1.2 & \reqtitle{Organizzazione dell'interfaccia} \newline L'interfaccia deve prevedere sezioni distinte per la gestione delle aule, la gestione dei docenti, la ricerca delle disponibilità e la gestione delle prenotazioni. & UC36 & Must have & Basso & \prio{2} \\ \hline
+  IU1.3 & \reqtitle{Aggiornamento degli elenchi} \newline Il sistema deve aggiornare automaticamente gli elenchi interessati dopo ogni operazione di inserimento, modifica, eliminazione o cancellazione completata correttamente. & UC7, UC8, UC9, UC15, UC16, UC17, UC21, UC22, UC29, UC30 & Must have & Basso & \prio{2} \\ \hline
+  IU1.4 & \reqtitle{Annullamento dell'inserimento} \newline L'interfaccia deve consentire all'utente di annullare l'inserimento di un'aula, di un docente o di una prenotazione prima della conferma, senza registrare i dati inseriti. & UC7, UC15, UC20, UC33 & Should have & Basso & \prio{3} \\ \hline
+  IU1.5 & \reqtitle{Annullamento della modifica} \newline L'interfaccia deve consentire all'utente di annullare la modifica di un'aula o di un docente prima della conferma, mantenendo invariati i dati precedentemente registrati. & UC8, UC16, UC33 & Should have & Basso & \prio{3} \\ \hline
+  IU1.6 & \reqtitle{Identificazione dei campi} \newline L'interfaccia deve accompagnare ogni campo di inserimento, modifica e ricerca con un'etichetta che riporti il nome del dato richiesto, con la stessa denominazione usata nella sezione~\ref{sec:ed} (ad esempio \enquote{Capienza}, \enquote{Data di inizio}, \enquote{Indirizzo e-mail istituzionale}). & UC3, UC7, UC8, UC12, UC15, UC16, UC18, UC20 & Must have & Basso & \prio{2} \\ \hline
+  IU1.7 & \reqtitle{Identificazione dei campi obbligatori} \newline L'interfaccia deve distinguere i campi obbligatori da quelli facoltativi. & UC7, UC8, UC15, UC16, UC18, UC20 & Should have & Basso & \prio{3} \\ \hline
+  IU1.8 & \reqtitle{Formato delle informazioni} \newline L'interfaccia deve indicare il formato richiesto per l'inserimento delle date e degli orari. & UC18, UC20 & Should have & Basso & \prio{3} \\
+\end{tabellarequisiti}
+
+\Needspace*{14\baselineskip}
+\subsubsection{Gestione delle aule e dei docenti}
+\begin{tabellarequisiti}{Caso d'uso correlato}
+  IU2.1 & \reqtitle{Selezione di un'aula o di un docente} \newline L'interfaccia deve consentire all'utente di selezionare un'aula o un docente dal relativo elenco, evidenziando l'elemento selezionato. & UC2, UC11 & Must have & Basso & \prio{2} \\ \hline
+  IU2.2 & \reqtitle{Moduli di inserimento} \newline L'interfaccia deve mettere a disposizione moduli attraverso i quali l'utente possa inserire i dati di nuove aule e nuovi docenti. & UC7, UC15 & Must have & Basso & \prio{2} \\ \hline
+  IU2.3 & \reqtitle{Moduli di modifica} \newline L'interfaccia deve mettere a disposizione moduli precompilati con i dati correnti dell'aula o del docente selezionato, consentendo all'utente di modificarli. & UC8, UC16 & Should have & Basso & \prio{3} \\ \hline
+  IU2.4 & \reqtitle{Organizzazione della sezione delle aule} \newline Le funzionalità relative alle aule devono essere accessibili dalla sezione dedicata alle aule. & UC1, UC2, UC3 & Should have & Basso & \prio{3} \\ \hline
+  IU2.5 & \reqtitle{Organizzazione della sezione dei docenti} \newline Le funzionalità relative ai docenti devono essere accessibili dalla sezione dedicata ai docenti. & UC10, UC11, UC12 & Should have & Basso & \prio{3} \\ \hline
+  IU2.6 & \reqtitle{Selezione del criterio di ricerca delle aule} \newline L'interfaccia deve consentire di specificare il criterio di ricerca delle aule (nome, codice identificativo o capienza minima) e il valore da ricercare. & UC3 & Must have & Basso & \prio{2} \\ \hline
+  IU2.7 & \reqtitle{Selezione del criterio di ricerca dei docenti} \newline L'interfaccia deve consentire di specificare il criterio di ricerca dei docenti (cognome o indirizzo e-mail istituzionale) e il valore da ricercare. & UC12 & Must have & Basso & \prio{2} \\
+\end{tabellarequisiti}
+
+\Needspace*{14\baselineskip}
+\subsubsection{Ricerca delle disponibilità e prenotazioni}
+\begin{tabellarequisiti}{Caso d'uso correlato}
+  IU3.1 & \reqtitle{Campi di ricerca delle disponibilità} \newline L'interfaccia deve consentire di specificare la data, l'orario di inizio e l'orario di fine della ricerca delle disponibilità. & UC18 & Must have & Basso & \prio{2} \\ \hline
+  IU3.2 & \reqtitle{Risultati della ricerca} \newline L'interfaccia deve presentare i risultati della ricerca delle disponibilità in un elenco che riporti almeno il codice identificativo, il nome e la capienza di ciascuna aula. & UC18 & Must have & Basso & \prio{2} \\ \hline
+  IU3.3 & \reqtitle{Modulo di prenotazione} \newline L'interfaccia deve mettere a disposizione un modulo per inserire i dati di una prenotazione. & UC20, UC21, UC22 & Must have & Basso & \prio{2} \\ \hline
+  IU3.4 & \reqtitle{Selezione dell'aula} \newline Il modulo di prenotazione deve consentire all'utente di selezionare un'aula tra quelle registrate e non eliminate. & UC20, UC21, UC22 & Must have & Basso & \prio{2} \\ \hline
+  IU3.5 & \reqtitle{Selezione del docente} \newline Il modulo di prenotazione deve consentire all'utente di selezionare il docente responsabile tra quelli registrati e non eliminati. & UC20, UC21, UC22 & Must have & Basso & \prio{2} \\ \hline
+  IU3.6 & \reqtitle{Selezione del tipo di attività} \newline Il modulo di prenotazione deve consentire di selezionare il tipo di attività da un elenco di valori predefiniti. & UC20, UC21, UC22 & Should have & Basso & \prio{3} \\ \hline
+  IU3.7 & \reqtitle{Attivazione della ricorrenza settimanale} \newline Il modulo di prenotazione deve consentire all'utente di attivare o disattivare la ricorrenza settimanale prima di registrare la prenotazione. & UC20, UC21, UC22 & Must have & Basso & \prio{2} \\ \hline
+  IU3.8 & \reqtitle{Campo data di termine} \newline L'interfaccia deve richiedere la data di termine soltanto per le prenotazioni ricorrenti. & UC22 & Should have & Basso & \prio{3} \\ \hline
+  IU3.9 & \reqtitle{Selezione della prenotazione da cancellare} \newline I comandi di cancellazione delle prenotazioni devono essere disponibili soltanto quando l'utente seleziona una prenotazione futura. & UC29, UC30 & Should have & Basso & \prio{3} \\ \hline
+  IU3.10 & \reqtitle{Scelta della modalità di cancellazione} \newline Quando la prenotazione selezionata appartiene a una serie ricorrente, l'interfaccia deve consentire all'utente di scegliere tra la cancellazione della singola occorrenza e quella di tutte le occorrenze future della serie. & UC29, UC30 & Must have & Medio & \prio{1} \\ \hline
+  IU3.11 & \reqtitle{Organizzazione della sezione delle prenotazioni} \newline Le funzionalità relative alle prenotazioni devono essere accessibili dalla sezione dedicata alle prenotazioni. & UC23, UC24, UC25 & Should have & Basso & \prio{3} \\ \hline
+  IU3.12 & \reqtitle{Identificazione dello stato delle prenotazioni} \newline L'interfaccia deve indicare per ciascuna prenotazione dell'elenco il relativo stato con un'etichetta: futura, in corso o conclusa. & UC23 & Should have & Medio & \prio{3} \\ \hline
+  IU3.13 & \reqtitle{Identificazione delle prenotazioni ricorrenti} \newline L'interfaccia deve contrassegnare con un'etichetta le prenotazioni appartenenti a una serie ricorrente. & UC23 & Should have & Basso & \prio{3} \\ \hline
+  IU3.14 & \reqtitle{Identificazione delle aule eliminate nei filtri} \newline Nei filtri delle prenotazioni, l'interfaccia deve contrassegnare le aule eliminate con l'indicazione \enquote{eliminata}. & UC26 & Should have & Basso & \prio{3} \\ \hline
+  IU3.15 & \reqtitle{Identificazione dei docenti eliminati nei filtri} \newline Nei filtri delle prenotazioni, l'interfaccia deve contrassegnare i docenti eliminati con l'indicazione \enquote{eliminato}. & UC27 & Should have & Basso & \prio{3} \\ \hline
+  IU3.16 & \reqtitle{Identificazione dei filtri applicati} \newline L'interfaccia deve mostrare il criterio e il valore del filtro attualmente applicato all'elenco delle prenotazioni. & UC25, UC26, UC27 & Should have & Basso & \prio{3} \\ \hline
+  IU3.17 & \reqtitle{Rimozione dei filtri} \newline L'interfaccia deve mettere a disposizione un comando per rimuovere i filtri applicati all'elenco delle prenotazioni. & UC28 & Must have & Basso & \prio{2} \\ \hline
+  IU3.18 & \reqtitle{Campo della capienza minima} \newline L'interfaccia deve consentire di specificare, facoltativamente, la capienza minima nella ricerca delle disponibilità. & UC18, UC19 & Should have & Basso & \prio{3} \\
+\end{tabellarequisiti}
+
+\Needspace*{14\baselineskip}
+\subsubsection{Messaggi e conferme}
+\begin{tabellarequisiti}{Caso d'uso correlato}
+  IU4.1 & \reqtitle{Segnalazione degli errori nei dati} \newline Quando uno o più dati inseriti non sono validi o risultano mancanti, l'interfaccia deve mostrare un messaggio che indichi i campi interessati e le condizioni da rispettare. & UC3, UC4, UC5, UC6, UC7, UC8, UC12, UC13, UC14, UC15, UC16, UC18, UC19, UC20, UC21, UC22 & Must have & Basso & \prio{2} \\ \hline
+  IU4.2 & \reqtitle{Segnalazione delle operazioni non consentite} \newline Quando un'operazione non può essere eseguita, l'interfaccia deve mostrare un messaggio che ne indichi il motivo. & UC21, UC22, UC29, UC34 & Must have & Basso & \prio{2} \\ \hline
+  IU4.3 & \reqtitle{Ricerche senza risultati} \newline L'interfaccia deve informare l'utente quando una ricerca o un filtro non restituisce alcun risultato. & UC3--UC6, UC12--UC14, UC18, UC19, UC25--UC27 & Should have & Basso & \prio{3} \\ \hline
+  IU4.4 & \reqtitle{Prenotazioni che impediscono l'eliminazione} \newline Quando non è possibile eliminare un'aula o un docente, l'interfaccia deve mostrare l'elenco delle prenotazioni future e in corso che impediscono l'operazione, riportando per ciascuna data e ora di inizio e fine, aula, docente e attività. & UC34 & Must have & Medio & \prio{1} \\ \hline
+  IU4.5 & \reqtitle{Segnalazione dei conflitti} \newline Quando la registrazione di una prenotazione viene rifiutata per una sovrapposizione, l'interfaccia deve indicare se il conflitto riguarda l'aula, il docente o entrambi. & UC35 & Should have & Medio & \prio{3} \\ \hline
+  IU4.6 & \reqtitle{Conferma dell'eliminazione} \newline L'interfaccia deve richiedere una conferma prima di procedere all'eliminazione di un'aula o di un docente. & UC9, UC17, UC31 & Must have & Basso & \prio{2} \\ \hline
+  IU4.7 & \reqtitle{Conferma della cancellazione} \newline L'interfaccia deve richiedere una conferma prima di procedere alla cancellazione di una singola prenotazione o delle occorrenze future di una serie ricorrente. & UC29, UC30, UC31 & Must have & Basso & \prio{2} \\ \hline
+  IU4.8 & \reqtitle{Conferma della modifica di un'aula con prenotazioni non concluse} \newline L'interfaccia deve richiedere una conferma prima di modificare un'aula associata a prenotazioni future o in corso. & UC31, UC32 & Must have & Basso & \prio{2} \\ \hline
+  IU4.9 & \reqtitle{Prenotazioni interessate nella conferma di modifica} \newline Nella richiesta di conferma della modifica di un'aula, l'interfaccia deve mostrare le prenotazioni future e in corso associate all'aula. & UC32 & Should have & Basso & \prio{3} \\ \hline
+  IU4.10 & \reqtitle{Numero di occorrenze nella conferma} \newline Nella richiesta di conferma della cancellazione di una serie ricorrente, l'interfaccia deve indicare il numero di occorrenze future che verranno cancellate. & UC30 & Should have & Basso & \prio{3} \\ \hline
+  IU4.11 & \reqtitle{Scelta di conferma o annullamento} \newline Nelle richieste di conferma, l'interfaccia deve consentire all'utente di confermare o annullare l'operazione richiesta. & UC31 & Must have & Basso & \prio{2} \\ \hline
+  IU4.12 & \reqtitle{Errore di caricamento dell'archivio} \newline Se il caricamento dell'archivio non viene completato correttamente, l'interfaccia deve informare l'utente dell'errore e della chiusura dell'applicazione. & UC38 & Must have & Basso & \prio{2} \\ \hline
+  IU4.13 & \reqtitle{Errore di salvataggio dell'archivio} \newline Se il salvataggio dell'archivio fallisce, l'interfaccia deve informare l'utente dell'errore e dell'annullamento dell'operazione. & UC40 & Must have & Medio & \prio{1} \\ \hline
+  IU4.14 & \reqtitle{Prenotazioni in conflitto} \newline Quando la registrazione viene rifiutata per una sovrapposizione, l'interfaccia deve mostrare le prenotazioni o le occorrenze in conflitto, con le date e gli orari di inizio e fine. & UC35 & Should have & Medio & \prio{3} \\
+\end{tabellarequisiti}
+
+\Needspace*{14\baselineskip}
+\subsection{Interfacce con sistemi esterni}
+L'applicazione non prevede interazioni con sistemi o servizi esterni. La gestione dei dati avviene attraverso un archivio locale su file, senza integrazioni con piattaforme universitarie o servizi di autenticazione. Il sistema non prevede l'invio automatico di e-mail o notifiche. Le comunicazioni ai docenti relative a modifiche o cancellazioni delle prenotazioni sono gestite direttamente dalla segreteria.

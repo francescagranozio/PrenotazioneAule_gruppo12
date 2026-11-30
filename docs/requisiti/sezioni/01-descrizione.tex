@@ -1,0 +1,41 @@
+% 01-descrizione.tex
+\section{Descrizione dell'applicazione}\label{sec:descrizione}
+
+\subsection{Scopo dell'applicazione}
+L'applicazione permette di gestire le aule, i docenti e le prenotazioni delle aule di un dipartimento universitario. Serve a organizzare l'uso degli spazi per lezioni, esami, seminari e altre attività, evitando che la stessa aula venga assegnata a più attività contemporaneamente e che lo stesso docente risulti impegnato in più aule nello stesso momento.
+
+L'applicazione è pensata per l'uso locale su un singolo computer tramite un'interfaccia grafica. Conserva i dati in un archivio su file che viene caricato all'avvio e aggiornato automaticamente dopo ogni modifica.
+
+\Needspace*{14\baselineskip}
+\subsection{Funzionalità principali}
+\begin{itemize}
+  \item \textbf{Gestione delle aule}: registrazione, modifica, eliminazione, visualizzazione dell'elenco e ricerca per nome, codice identificativo o capienza minima.
+  \item \textbf{Gestione dei docenti}: registrazione, modifica, eliminazione, visualizzazione dell'elenco ordinato per cognome e nome, ricerca per cognome o indirizzo e-mail istituzionale.
+  \item \textbf{Ricerca delle disponibilità}: ricerca delle aule libere in una determinata data e fascia oraria, con filtro sulla capienza minima.
+  \item \textbf{Gestione delle prenotazioni}: registrazione di prenotazioni singole o con ricorrenza settimanale, controllo automatico delle sovrapposizioni per aule e docenti, visualizzazione in ordine cronologico con filtri per aula o docente, cancellazione di una singola prenotazione futura o di tutte le occorrenze future di una serie.
+  \item \textbf{Conservazione dello storico}: archiviazione delle prenotazioni concluse anche quando l'aula o il docente associati sono stati eliminati.
+  \item \textbf{Persistenza dei dati}: salvataggio e caricamento automatici dell'archivio su file.
+\end{itemize}
+
+\Needspace*{14\baselineskip}
+\subsection{Attori coinvolti}
+L'unico attore del sistema è l'\textbf{utente}, cioè il segretario del dipartimento. L'utente usa tutte le funzionalità dell'applicazione: gestisce aule e docenti, ricerca le disponibilità, registra e cancella le prenotazioni.
+
+Il sistema non prevede altri attori né interazioni con sistemi esterni. Le eventuali comunicazioni ai docenti sono esterne al sistema.
+
+\Needspace*{14\baselineskip}
+\subsection{Glossario}
+\termine{Prenotazione futura}{prenotazione il cui inizio è successivo all'istante corrente.}
+\termine{Prenotazione in corso}{prenotazione già iniziata e non ancora terminata, compreso l'istante esatto di inizio.}
+\termine{Prenotazione conclusa}{prenotazione il cui l'istante di fine è uguale o precedente all'istante corrente.}
+\termine{Prenotazione singola}{prenotazione che non appartiene a una serie ricorrente.}
+\termine{Serie ricorrente}{insieme di prenotazioni con gli stessi dati, ripetute ogni sette giorni. La data di termine, inclusa, si riferisce all'inizio delle occorrenze.}
+\termine{Occorrenza}{ciascuna delle prenotazioni che compongono una serie ricorrente.}
+\termine{Aula eliminata / docente eliminato}{aula o docente eliminato dall'utente che ha prenotazioni concluse associate: i suoi dati restano conservati nell'archivio per consentirne la consultazione. Un'aula o un docente senza prenotazioni viene invece rimosso definitivamente.}
+
+\Needspace*{14\baselineskip}
+\subsection{Fonti e assunzioni}
+
+L'applicazione è usata in locale dall'addetto della segreteria. Aule e docenti non possono essere eliminati se hanno prenotazioni future o in corso; una volta eliminati, i loro dati restano nell'archivio solo se servono per consultare le prenotazioni concluse, altrimenti vengono rimossi definitivamente. I codici delle aule e le e-mail dei docenti sono univoci tra tutti i dati presenti nell'archivio: l'identificativo di un'aula o di un docente rimosso definitivamente torna disponibile. La modifica dei dati di un'aula o di un docente si applica sulle prenotazioni associate, senza conservare le versioni precedenti.
+
+Le prenotazioni non possono iniziare nel passato e possono durare anche più giorni ma meno di una settimana. Cancellare una prenotazione significa revocare un'attività futura: quelle già iniziate o concluse restano nello storico. In una serie ricorrente la data di termine è inclusa e si riferisce alla data di inizio delle occorrenze; se anche una sola occorrenza è in conflitto, l'intera serie viene rifiutata. Nelle ricerche testuali il valore non può essere vuoto e gli spazi iniziali e finali non vengono considerati; la ricerca delle disponibilità può riguardare anche date passate. Il controllo dell'e-mail è solo formale. L'archivio viene caricato all'avvio e salvato dopo ogni modifica: se il salvataggio fallisce, l'operazione viene annullata.
