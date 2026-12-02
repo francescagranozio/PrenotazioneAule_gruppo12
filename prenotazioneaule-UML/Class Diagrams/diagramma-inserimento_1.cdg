@@ -34,9 +34,19 @@
         <Method name="getOraInizio" returnType="LocalTime" visibility="public"/>
         <Method name="getOraFine" returnType="LocalTime" visibility="public"/>
         <Method name="getSerie" returnType="SerieRicorrente" visibility="public"/>
+        <Method name="setSerie" returnType="void" visibility="public">
+          <Argument type="SerieRicorrente" name="serie"/>
+        </Method>
+        <Method name="getStato" returnType="StatoPrenotazione" visibility="public">
+          <Argument type="LocalDateTime" name="adesso"/>
+        </Method>
+        <Method name="siSovrappone" returnType="boolean" visibility="public">
+          <Argument type="LocalDateTime" name="inizio"/>
+          <Argument type="LocalDateTime" name="fine"/>
+        </Method>
       </Methods>
     </Class>
-    <Class name="GestorePrenotazioni" package="" visibility="public" xPosition="1245.0" yPosition="61.0">
+    <Class name="GestorePrenotazioni" package="" visibility="private" xPosition="862.0" yPosition="31.0">
       <Fields>
         <Field name="archivio" type="Archivio" visibility="private"/>
         <Field name="persistenza" type="Persistenza" visibility="private"/>
@@ -48,7 +58,7 @@
         </Constructor>
       </Constructors>
       <Methods>
-        <Method name="inserisciSindola" returnType="Prenotazione" visibility="public">
+        <Method name="inserisciSingola" returnType="Prenotazione" visibility="public">
           <Argument type="Prenotazione" name="p"/>
         </Method>
         <Method name="inserisciRicorrente" returnType="LocalDate" visibility="public">
@@ -64,9 +74,16 @@
         <Method name="cancellaSerieFutura" returnType="Prenotazione" visibility="public">
           <Argument type="Prenotazione" name="p"/>
         </Method>
+        <Method name="generaOccorrenza" returnType="List&lt;Prenotazione&gt;" visibility="private">
+          <Argument type="Prenotazione" name="prima"/>
+          <Argument type="LocalDate" name="dataTermine"/>
+        </Method>
+        <Method name="verificaSovrapposizioni" returnType="void" visibility="private">
+          <Argument type="List&lt;Prenotazioni&gt;" name="nuove"/>
+        </Method>
       </Methods>
     </Class>
-    <Class name="SovrapposizioneException" package="" visibility="public" xPosition="1415.0" yPosition="489.0">
+    <Class name="SovrapposizioneException" package="" visibility="public" xPosition="1091.0" yPosition="367.0">
       <Fields>
         <Field name="conflittiAula" type="List&lt;Prenptazione&gt;" visibility="private"/>
         <Field name="conflittiDocente" type="List&lt;Prenotazione&gt;" visibility="private"/>
@@ -83,22 +100,7 @@
         <Method name="getConflittiDocente" returnType="List&lt;Prenotazione&gt;" visibility="public"/>
       </Methods>
     </Class>
-    <Enum name="TipoAttivita" package="" visibility="public" xPosition="131.0" yPosition="1112.0">
-      <Literals>
-        <Literal name="LEZIONE"/>
-        <Literal name="ESAME"/>
-        <Literal name="SEMINARIO"/>
-        <Literal name="ALTRO"/>
-      </Literals>
-    </Enum>
-    <Enum name="StatoPrenotazione" package="" visibility="public" xPosition="497.0" yPosition="1112.0">
-      <Literals>
-        <Literal name="FUTURA"/>
-        <Literal name="IN CORSO"/>
-        <Literal name="CONCLUSA"/>
-      </Literals>
-    </Enum>
-    <Class name="SerieRicorrente" package="" visibility="public" xPosition="961.0" yPosition="1090.0">
+    <Class name="SerieRicorrente" package="" visibility="public" xPosition="807.0" yPosition="1101.0">
       <Fields>
         <Field name="dataTermine" type="LocalDate" visibility="private"/>
       </Fields>
@@ -111,12 +113,27 @@
         <Method name="getDataTermine" returnType="LocalDate" visibility="public"/>
       </Methods>
     </Class>
+    <Enum name="TipoAttivita" package="" visibility="public" xPosition="131.0" yPosition="1112.0">
+      <Literals>
+        <Literal name="LEZIONE"/>
+        <Literal name="ESAME"/>
+        <Literal name="SEMINARIO"/>
+        <Literal name="ALTRO"/>
+      </Literals>
+    </Enum>
+    <Enum name="StatoPrenotazione" package="" visibility="public" xPosition="472.0" yPosition="1112.0">
+      <Literals>
+        <Literal name="FUTURA"/>
+        <Literal name="IN CORSO"/>
+        <Literal name="CONCLUSA"/>
+      </Literals>
+    </Enum>
   </ClassDiagramComponents>
   <ClassDiagramRelations>
-    <UseRelation name="" source="GestorePrenotazioni" target="Prenotazione" sourceCardinality="1..1" targetCardinality="1..1"/>
     <HasRelation name="" source="Prenotazione" target="TipoAttivita" type="Default" sourceCardinality="0..1" targetCardinality="1..*" collectionType="List"/>
-    <HasRelation name="" source="Prenotazione" target="SerieRicorrente" type="Default" sourceCardinality="0..1" targetCardinality="0..1"/>
+    <UseRelation name="" source="GestorePrenotazioni" target="Prenotazione" sourceCardinality="1..1" targetCardinality="1..1"/>
     <UseRelation name="" source="Prenotazione" target="StatoPrenotazione" sourceCardinality="1..1" targetCardinality="1..1"/>
     <HasRelation name="" source="SovrapposizioneException" target="Prenotazione" type="Default" sourceCardinality="0..1" targetCardinality="0..*" collectionType="List"/>
+    <HasRelation name="" source="Prenotazione" target="SerieRicorrente" type="Default" sourceCardinality="0..1" targetCardinality="0..1"/>
   </ClassDiagramRelations>
 </ClassDiagram>
