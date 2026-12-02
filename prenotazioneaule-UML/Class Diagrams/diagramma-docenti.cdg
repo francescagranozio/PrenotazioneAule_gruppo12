@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<ClassDiagram name="diagramma-aule">
+  <ClassDiagramComponents>
+    <Class name="Docente" package="model" visibility="public" xPosition="866.0" yPosition="495.0">
+      <Fields>
+        <Field name="email" type="String" visibility="private"/>
+        <Field name="nome" type="String" visibility="private"/>
+        <Field name="cognome" type="String" visibility="private"/>
+        <Field name="eliminato" type="boolean" visibility="private"/>
+      </Fields>
+      <Constructors/>
+      <Methods>
+        <Method name="Docente" returnType="void" visibility="public">
+          <Argument type="String" name="email"/>
+          <Argument type="String" name="nome"/>
+          <Argument type="String" name="cognome"/>
+        </Method>
+        <Method name="getEmail" returnType="String" visibility="public"/>
+        <Method name="setEmail" returnType="void" visibility="public">
+          <Argument type="String" name="email"/>
+        </Method>
+        <Method name="getNome" returnType="String" visibility="public"/>
+        <Method name="setNome" returnType="void" visibility="public">
+          <Argument type="String" name="nome"/>
+        </Method>
+        <Method name="getCognome" returnType="String" visibility="public"/>
+        <Method name="setCognome" returnType="void" visibility="public">
+          <Argument type="String" name="cognome"/>
+        </Method>
+        <Method name="isEliminato" returnType="boolean" visibility="public"/>
+        <Method name="setEliminato" returnType="void" visibility="public">
+          <Argument type="boolean" name="eliminato"/>
+        </Method>
+        <Method name="compareTo" returnType="int" visibility="public">
+          <Argument type="Docente" name="altro"/>
+        </Method>
+      </Methods>
+    </Class>
+    <Class name="GestoreDocenti" package="service" visibility="public" xPosition="62.0" yPosition="302.0">
+      <Fields>
+        <Field name="archivio" type="Archivio" visibility="private"/>
+        <Field name="persistenza" type="Persistenza" visibility="private"/>
+        <Field name="consultazione" type="ConsultazionePrenotazioni" visibility="private"/>
+      </Fields>
+      <Constructors/>
+      <Methods>
+        <Method name="GestoreDocenti" returnType="void" visibility="public">
+          <Argument type="Archivio" name="archivio"/>
+          <Argument type="Persistenza" name="persistenza"/>
+          <Argument type="ConsultazionePrenotazioni" name="consultazione"/>
+        </Method>
+        <Method name="modifica" returnType="void" visibility="public">
+          <Argument type="Docente" name="docente"/>
+          <Argument type="Docente" name="nuoviDati"/>
+        </Method>
+        <Method name="elimina" returnType="void" visibility="public">
+          <Argument type="Docente" name="docente"/>
+        </Method>
+        <Method name="getDocentiOrdinati" returnType="List&lt;Docente&gt;" visibility="public"/>
+        <Method name="cercaPerCognome" returnType="List&lt;Docente&gt;" visibility="public">
+          <Argument type="String" name="cognome"/>
+        </Method>
+        <Method name="cercaPerEmail" returnType="Docente" visibility="public">
+          <Argument type="String" name="email"/>
+        </Method>
+        <Method name="verificaUnicitaEmail" returnType="void" visibility="private">
+          <Argument type="String" name="email"/>
+          <Argument type="Docente" name="escluso"/>
+        </Method>
+        <Method name="aggiungi" returnType="void" visibility="public">
+          <Argument type="Docente" name="docente"/>
+        </Method>
+      </Methods>
+    </Class>
+    <Class name="App" package="" visibility="public" xPosition="725.0" yPosition="39.0">
+      <Fields/>
+      <Constructors/>
+      <Methods>
+        <Method name="main" returnType="void" visibility="public" isStatic="true">
+          <Argument type="String[]" name="args"/>
+        </Method>
+      </Methods>
+    </Class>
+  </ClassDiagramComponents>
+  <ClassDiagramRelations>
+    <UseRelation name="" source="service.GestoreDocenti" target="model.Docente" sourceCardinality="1..1" targetCardinality="1..1"/>
+  </ClassDiagramRelations>
+</ClassDiagram>
