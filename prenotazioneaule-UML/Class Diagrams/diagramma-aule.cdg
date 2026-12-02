@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<ClassDiagram name="diagramma-aule">
+  <ClassDiagramComponents>
+    <Class name="Aula" package="" visibility="public" xPosition="823.0" yPosition="718.0">
+      <Fields>
+        <Field name="codice" type="String" visibility="private"/>
+        <Field name="nome" type="String" visibility="private"/>
+        <Field name="edificio" type="String" visibility="private"/>
+        <Field name="piano" type="int" visibility="private"/>
+        <Field name="capienza" type="int" visibility="private"/>
+        <Field name="eliminata" type="boolean" visibility="private"/>
+      </Fields>
+      <Constructors>
+        <Constructor visibility="public">
+          <Argument type="String" name="codice"/>
+          <Argument type="String" name="nome"/>
+          <Argument type="String" name="edificio"/>
+          <Argument type="int" name="piano"/>
+          <Argument type="int" name="capienza"/>
+          <Argument type="boolean" name="eliminata"/>
+        </Constructor>
+      </Constructors>
+      <Methods>
+        <Method name="getCodice" returnType="String" visibility="public"/>
+        <Method name="setCodice" returnType="String" visibility="public">
+          <Argument type="String" name="codice"/>
+        </Method>
+        <Method name="getNome" returnType="String" visibility="public"/>
+        <Method name="setNome" returnType="String" visibility="public">
+          <Argument type="String" name="nome"/>
+        </Method>
+        <Method name="getPiano" returnType="int" visibility="public"/>
+        <Method name="setPiano" returnType="int" visibility="public">
+          <Argument type="int" name="piano"/>
+        </Method>
+        <Method name="getCapienza" returnType="int" visibility="public"/>
+        <Method name="setCapienza" returnType="int" visibility="public">
+          <Argument type="int" name="capienza"/>
+        </Method>
+        <Method name="isEliminata" returnType="boolean" visibility="public"/>
+        <Method name="setEliminata" returnType="boolean" visibility="public">
+          <Argument type="boolean" name="eliminata"/>
+        </Method>
+      </Methods>
+    </Class>
+    <Class name="Archivio" package="" visibility="public" xPosition="794.0" yPosition="382.0">
+      <Fields>
+        <Field name="aule" type="List&lt;Aula&gt;" visibility="private"/>
+        <Field name="docenti" type="List&lt;Docente&gt;" visibility="private"/>
+        <Field name="prenotazioni" type="List&lt;Prenotazione&gt;" visibility="private"/>
+      </Fields>
+      <Constructors>
+        <Constructor visibility="public"/>
+      </Constructors>
+      <Methods>
+        <Method name="getAule" returnType="List&lt;Aula&gt;" visibility="public"/>
+        <Method name="getDocenti" returnType="List&lt;Docente&gt;" visibility="public"/>
+        <Method name="getPrenotazioni" returnType="List&lt;Prenotazione&gt;" visibility="public"/>
+      </Methods>
+    </Class>
+    <Interface name="Persistenza" package="" visibility="public" xPosition="27.0" yPosition="657.0">
+      <Methods>
+        <Method name="salva" returnType="Archivio" visibility="public">
+          <Argument type="Archivio" name="archivio"/>
+        </Method>
+        <Method name="carica" returnType="Archivio" visibility="public"/>
+      </Methods>
+    </Interface>
+    <Class name="PersistenzaSuFile" package="" visibility="public" xPosition="27.0" yPosition="301.0">
+      <Fields>
+        <Field name="percorsoFile" type="String" visibility="private"/>
+      </Fields>
+      <Constructors>
+        <Constructor visibility="public">
+          <Argument type="String" name="percorsoFile"/>
+        </Constructor>
+      </Constructors>
+      <Methods>
+        <Method name="salva" returnType="Archivio" visibility="public">
+          <Argument type="Archivio" name="archivio"/>
+        </Method>
+        <Method name="carica" returnType="Archivio" visibility="public"/>
+      </Methods>
+    </Class>
+    <Class name="GestoreAule" package="" visibility="public" xPosition="392.0" yPosition="39.0">
+      <Fields>
+        <Field name="archivio" type="Archivio" visibility="private"/>
+        <Field name="persistenza" type="Persistenza" visibility="private"/>
+      </Fields>
+      <Constructors>
+        <Constructor visibility="public">
+          <Argument type="Archivio" name="archivio"/>
+          <Argument type="Persistenza" name="persistenza"/>
+        </Constructor>
+      </Constructors>
+      <Methods>
+        <Method name="aggiungi" returnType="Aula" visibility="public">
+          <Argument type="Aula" name="aula"/>
+        </Method>
+        <Method name="modifica" returnType="Aula" visibility="public">
+          <Argument type="Aula" name="aula"/>
+          <Argument type="Aula" name="nuoviDati"/>
+        </Method>
+        <Method name="elimina" returnType="Aula" visibility="public">
+          <Argument type="Aula" name="aula"/>
+        </Method>
+        <Method name="getAule" returnType="List&lt;Aula&gt;" visibility="public"/>
+        <Method name="cercaPerNome" returnType="String" visibility="public">
+          <Argument type="String" name="nome"/>
+        </Method>
+        <Method name="cercaPerNome" returnType="String" visibility="public">
+          <Argument type="String" name="codice"/>
+        </Method>
+        <Method name="cercaPerCapienzaMinima" returnType="int" visibility="public">
+          <Argument type="int" name="capienza"/>
+        </Method>
+      </Methods>
+    </Class>
+    <Class name="PersistenzaException" package="" visibility="public" xPosition="-86.0" yPosition="948.0">
+      <Fields/>
+      <Constructors>
+        <Constructor visibility="public">
+          <Argument type="String" name="messaggio"/>
+          <Argument type="Throwable" name="causa"/>
+        </Constructor>
+      </Constructors>
+      <Methods>
+        <Method name="untitledMethod" returnType="void" visibility="public"/>
+      </Methods>
+    </Class>
+  </ClassDiagramComponents>
+  <ClassDiagramRelations>
+    <ImplementsRelation name="&lt;&lt;implements&gt;&gt;" source="PersistenzaSuFile" target="Persistenza"/>
+    <HasRelation name="" source="GestoreAule" target="Persistenza" type="Default" sourceCardinality="0..1" targetCardinality="1..*" collectionType="List"/>
+    <HasRelation name="" source="GestoreAule" target="Archivio" type="Default" sourceCardinality="0..1" targetCardinality="1..*" collectionType="List"/>
+    <HasRelation name="" source="Archivio" target="Aula" type="Composition" sourceCardinality="0..1" targetCardinality="0..*" collectionType="List"/>
+  </ClassDiagramRelations>
+</ClassDiagram>
