@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<ClassDiagram name="diagramma-inserimento.cdg">
+  <ClassDiagramComponents>
+    <Class name="Prenotazione" package="" visibility="public" xPosition="96.0" yPosition="545.0">
+      <Fields>
+        <Field name="aula" type="Aula" visibility="private"/>
+        <Field name="docente" type="Docente" visibility="private"/>
+        <Field name="tipo" type="TipoAttivita" visibility="private"/>
+        <Field name="denominazione" type="String" visibility="private"/>
+        <Field name="data" type="LocalDate" visibility="private"/>
+        <Field name="oraFine" type="LocalTime" visibility="private"/>
+        <Field name="oraInizio" type="LocalTime" visibility="private"/>
+        <Field name="serie" type="SerieRicorrente" visibility="private"/>
+      </Fields>
+      <Constructors>
+        <Constructor visibility="public">
+          <Argument type="Aula" name="aula"/>
+          <Argument type="Docente" name="docente"/>
+          <Argument type="TipoAttivita" name="tipo"/>
+          <Argument type="String" name="denominazione"/>
+          <Argument type="LocalDate" name="data"/>
+          <Argument type="LocalTime" name="oraFine"/>
+          <Argument type="LocalTime" name="oraInizio"/>
+          <Argument type="SerieRicorrente" name="serie"/>
+        </Constructor>
+      </Constructors>
+      <Methods>
+        <Method name="getAula" returnType="Aula" visibility="public"/>
+        <Method name="getDocente" returnType="Docente" visibility="public"/>
+        <Method name="getTipo" returnType="TipoAttivita" visibility="public"/>
+        <Method name="getDenominazione" returnType="String" visibility="public"/>
+        <Method name="getData" returnType="LocalDate" visibility="public"/>
+        <Method name="getOraInizio" returnType="LocalTime" visibility="public"/>
+        <Method name="getOraFine" returnType="LocalTime" visibility="public"/>
+        <Method name="getSerie" returnType="SerieRicorrente" visibility="public"/>
+      </Methods>
+    </Class>
+    <Class name="GestorePrenotazioni" package="" visibility="public" xPosition="1245.0" yPosition="61.0">
+      <Fields>
+        <Field name="archivio" type="Archivio" visibility="private"/>
+        <Field name="persistenza" type="Persistenza" visibility="private"/>
+      </Fields>
+      <Constructors>
+        <Constructor visibility="public">
+          <Argument type="Archivio" name="archivio"/>
+          <Argument type="Persistenza" name="persistenza"/>
+        </Constructor>
+      </Constructors>
+      <Methods>
+        <Method name="inserisciSindola" returnType="Prenotazione" visibility="public">
+          <Argument type="Prenotazione" name="p"/>
+        </Method>
+        <Method name="inserisciRicorrente" returnType="LocalDate" visibility="public">
+          <Argument type="Prenotazione" name="p"/>
+          <Argument type="LocalDate" name="dataTermine"/>
+        </Method>
+        <Method name="trovaConflitto" returnType="Prenotazione" visibility="public">
+          <Argument type="Prenotazione" name="p"/>
+        </Method>
+        <Method name="cancella" returnType="Prenotazione" visibility="public">
+          <Argument type="Prenotazione" name="p"/>
+        </Method>
+        <Method name="cancellaSerieFutura" returnType="Prenotazione" visibility="public">
+          <Argument type="Prenotazione" name="p"/>
+        </Method>
+      </Methods>
+    </Class>
+    <Class name="SovrapposizioneException" package="" visibility="public" xPosition="1415.0" yPosition="489.0">
+      <Fields>
+        <Field name="conflittiAula" type="List&lt;Prenptazione&gt;" visibility="private"/>
+        <Field name="conflittiDocente" type="List&lt;Prenotazione&gt;" visibility="private"/>
+      </Fields>
+      <Constructors>
+        <Constructor visibility="public">
+          <Argument type="String" name="messaggio"/>
+          <Argument type="List&lt;Prenotazione&gt;" name="conflittiAula"/>
+          <Argument type="List&lt;Prenotazione&gt;" name="conflittiDocente"/>
+        </Constructor>
+      </Constructors>
+      <Methods>
+        <Method name="getConflittiAula" returnType="List&lt;Prenotazione&gt;" visibility="public"/>
+        <Method name="getConflittiDocente" returnType="List&lt;Prenotazione&gt;" visibility="public"/>
+      </Methods>
+    </Class>
+    <Enum name="TipoAttivita" package="" visibility="public" xPosition="131.0" yPosition="1112.0">
+      <Literals>
+        <Literal name="LEZIONE"/>
+        <Literal name="ESAME"/>
+        <Literal name="SEMINARIO"/>
+        <Literal name="ALTRO"/>
+      </Literals>
+    </Enum>
+    <Enum name="StatoPrenotazione" package="" visibility="public" xPosition="497.0" yPosition="1112.0">
+      <Literals>
+        <Literal name="FUTURA"/>
+        <Literal name="IN CORSO"/>
+        <Literal name="CONCLUSA"/>
+      </Literals>
+    </Enum>
+    <Class name="SerieRicorrente" package="" visibility="public" xPosition="961.0" yPosition="1090.0">
+      <Fields>
+        <Field name="dataTermine" type="LocalDate" visibility="private"/>
+      </Fields>
+      <Constructors>
+        <Constructor visibility="public">
+          <Argument type="LocalDate" name="dataTermine"/>
+        </Constructor>
+      </Constructors>
+      <Methods>
+        <Method name="getDataTermine" returnType="LocalDate" visibility="public"/>
+      </Methods>
+    </Class>
+  </ClassDiagramComponents>
+  <ClassDiagramRelations>
+    <UseRelation name="" source="GestorePrenotazioni" target="Prenotazione" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="" source="Prenotazione" target="TipoAttivita" type="Default" sourceCardinality="0..1" targetCardinality="1..*" collectionType="List"/>
+    <HasRelation name="" source="Prenotazione" target="SerieRicorrente" type="Default" sourceCardinality="0..1" targetCardinality="0..1"/>
+    <UseRelation name="" source="Prenotazione" target="StatoPrenotazione" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="" source="SovrapposizioneException" target="Prenotazione" type="Default" sourceCardinality="0..1" targetCardinality="0..*" collectionType="List"/>
+  </ClassDiagramRelations>
+</ClassDiagram>
