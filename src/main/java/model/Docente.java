@@ -1,6 +1,6 @@
 package model;
 
-public class Docente {
+public class Docente implements Comparable<Docente>{
 
     private String email;
 
@@ -14,7 +14,9 @@ public class Docente {
     }
 
     public String getEmail() {
-        throw new UnsupportedOperationException("Not supported yet.");
+
+        return null;
+
     }
 
     public void setEmail(String email) {
@@ -40,7 +42,10 @@ public class Docente {
 
     public void setEliminato(boolean eliminato) {
     }
+    
+    
 
+    @Override
     public int compareTo(Docente altro) {
         throw new UnsupportedOperationException("Not supported yet.");
     }

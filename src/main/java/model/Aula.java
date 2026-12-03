@@ -49,6 +49,15 @@ public class Aula {
         throw new UnsupportedOperationException("Not supported yet.");
     }
 
+    public String getEdificio() {
+        return edificio;
+    }
+
+    public void setEdificio(String edificio) {
+        this.edificio = edificio;
+    }
+    
+    
     public void setEliminata(boolean eliminata) {
     }
 }
