@@ -134,9 +134,9 @@
     </Interface>
   </ClassDiagramComponents>
   <ClassDiagramRelations>
-    <HasRelation name="" source="service.GestoreAule" target="persistence.Persistenza" type="Default" sourceCardinality="0..1" targetCardinality="1..*" collectionType="List"/>
-    <ImplementsRelation name="&lt;&lt;implements&gt;&gt;" source="persistence.PersistenzaSuFile" target="persistence.Persistenza"/>
-    <HasRelation name="" source="service.GestoreAule" target="model.Archivio" type="Default" sourceCardinality="0..1" targetCardinality="1..*" collectionType="List"/>
     <HasRelation name="" source="model.Archivio" target="model.Aula" type="Composition" sourceCardinality="0..1" targetCardinality="0..*" collectionType="List"/>
+    <ImplementsRelation name="&lt;&lt;implements&gt;&gt;" source="persistence.PersistenzaSuFile" target="persistence.Persistenza"/>
+    <HasRelation name="archivio" source="service.GestoreAule" target="model.Archivio" type="Default" sourceCardinality="0..1" targetCardinality="1..1"/>
+    <HasRelation name="persistenza" source="service.GestoreAule" target="persistence.Persistenza" type="Default" sourceCardinality="0..1" targetCardinality="1..1"/>
   </ClassDiagramRelations>
 </ClassDiagram>
