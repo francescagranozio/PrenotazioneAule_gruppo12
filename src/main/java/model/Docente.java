@@ -41,11 +41,6 @@ public class Docente implements Comparable<Docente>, Serializable{
 
     public void setEliminato(boolean eliminato) {
     }
-    private void verificaDatiDocente(Docente docente) {
-        throw new UnsupportedOperationException("Not supported yet.");
-    }
-    
-
     @Override
     public int compareTo(Docente altro) {
         throw new UnsupportedOperationException("Not supported yet.");

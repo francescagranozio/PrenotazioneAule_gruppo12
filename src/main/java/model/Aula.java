@@ -2,14 +2,14 @@ package model;
 
 import java.io.Serializable;
 
-    public class Aula implements Serializable {
+public class Aula implements Serializable {
 
-        private String codice;
-        private String nome;
-        private String edificio;
-        private int piano;
-        private int capienza;
-        private boolean eliminata;
+    private String codice;
+    private String nome;
+    private String edificio;
+    private int piano;
+    private int capienza;
+    private boolean eliminata;
 
     public Aula(String codice, String nome, String edificio, int piano, int capienza) {
     }
@@ -52,7 +52,7 @@ import java.io.Serializable;
 
     public void setEdificio(String edificio) {
     }
-    
+
     public void setEliminata(boolean eliminata) {
     }
 }

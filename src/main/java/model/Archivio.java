@@ -3,11 +3,11 @@ package model;
 import java.util.List;
 import java.io.Serializable;
 
-    public class Archivio implements Serializable {
-        
-        private List<Aula> aule;
-        private List<Docente> docenti;
-        private List<Prenotazione> prenotazioni;
+public class Archivio implements Serializable {
+
+    private List<Aula> aule;
+    private List<Docente> docenti;
+    private List<Prenotazione> prenotazioni;
 
     public Archivio() {
     }

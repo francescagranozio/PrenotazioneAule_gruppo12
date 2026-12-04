@@ -35,7 +35,9 @@ public class GestoreDocenti {
 
     private void verificaUnicitaEmail(String email, Docente escluso) {
     }
-
+    private void verificaDatiDocente(Docente docente) {
+        throw new UnsupportedOperationException("Not supported yet.");
+    }
     public void aggiungi(Docente docente) {
     }
 }
