@@ -11,6 +11,7 @@ public class SovrapposizioneException extends Exception{
     private List<Prenotazione> conflittiDocente;
 
     public SovrapposizioneException(String messaggio, List<Prenotazione> conflittiAula, List<Prenotazione> conflittiDocente) {
+        super(messaggio);
     }
 
     public List<Prenotazione> getConflittiAula() {

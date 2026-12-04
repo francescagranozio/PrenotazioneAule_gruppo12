@@ -21,10 +21,7 @@ public class GestorePrenotazioni {
     public void inserisciRicorrente(Prenotazione prima, LocalDate dataTermine)  {
     }
 
-    public Prenotazione trovaConflitto(Prenotazione p) {
-        throw new UnsupportedOperationException("Not supported yet.");
-    }
-
+   
     public void cancella(Prenotazione p)  {
     }
     
