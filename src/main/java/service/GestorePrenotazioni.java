@@ -15,27 +15,31 @@ public class GestorePrenotazioni {
     public GestorePrenotazioni(Archivio archivio, Persistenza persistenza) {
     }
 
-    public Prenotazione inserisciSingola(Prenotazione p) {
-        throw new UnsupportedOperationException("Not supported yet.");
+    public void inserisciSingola(Prenotazione p) {
     }
 
-    public LocalDate inserisciRicorrente(Prenotazione p, LocalDate dataTermine) {
-        throw new UnsupportedOperationException("Not supported yet.");
+    public void inserisciRicorrente(Prenotazione prima, LocalDate dataTermine)  {
     }
 
     public Prenotazione trovaConflitto(Prenotazione p) {
         throw new UnsupportedOperationException("Not supported yet.");
     }
 
-    public Prenotazione cancella(Prenotazione p) {
+    public void cancella(Prenotazione p)  {
+    }
+    
+    public List<Prenotazione> getOccorrenzeFuture(Prenotazione p) {
         throw new UnsupportedOperationException("Not supported yet.");
     }
-
-    public Prenotazione cancellaSerieFutura(Prenotazione p) {
-        throw new UnsupportedOperationException("Not supported yet.");
+    
+    private void verificaDatiPrenotazione(Prenotazione p)  {
     }
 
-    private List<Prenotazione> generaOccorrenza(Prenotazione prima, LocalDate dataTermine) {
+
+    public void cancellaSerieFutura(Prenotazione p) {
+    }
+
+    private List<Prenotazione> generaOccorrenze(Prenotazione prima, LocalDate dataTermine) {
         throw new UnsupportedOperationException("Not supported yet.");
     }
 

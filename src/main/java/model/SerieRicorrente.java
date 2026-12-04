@@ -1,8 +1,9 @@
 package model;
 
+import java.io.Serializable;
 import java.time.LocalDate;
 
-public class SerieRicorrente {
+public class SerieRicorrente implements Serializable{
 
     private LocalDate dataTermine;
 

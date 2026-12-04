@@ -4,7 +4,7 @@ package service;
 import java.util.List;
 import model.Prenotazione;
 
-public class SovrapposizioneException {
+public class SovrapposizioneException extends Exception{
 
     private List<Prenotazione> conflittiAula;
 

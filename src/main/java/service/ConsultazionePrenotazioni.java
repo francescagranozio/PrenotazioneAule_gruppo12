@@ -15,27 +15,27 @@ public class ConsultazionePrenotazioni {
         throw new UnsupportedOperationException("Not supported yet.");
     }
 
-    public Aula filtraPerAula(Aula aula) {
+    public List<Prenotazione> filtraPerAula(Aula aula) {
         throw new UnsupportedOperationException("Not supported yet.");
     }
 
-    public Docente filtraPerDocente(Docente docente) {
+    public List<Prenotazione> filtraPerDocente(Docente docente) {
         throw new UnsupportedOperationException("Not supported yet.");
     }
 
-    public int cercaAuleDisponibili(LocalDate data, LocalTime oraInizio, LocalTime oraFine, int capienzaMinima) {
+    public List<Aula> cercaAuleDisponibili(LocalDate data, LocalTime oraInizio, LocalTime oraFine, int capienzaMinima) {
         throw new UnsupportedOperationException("Not supported yet.");
     }
 
-    public Aula getPrenotazioniNonConcluse(Aula aula) {
+    public  List<Prenotazione> getPrenotazioniNonConcluse(Aula aula) {
         throw new UnsupportedOperationException("Not supported yet.");
     }
 
-    public Docente getPrenotazioniNonConcluse(Docente docente) {
+    public  List<Prenotazione> getPrenotazioniNonConcluse(Docente docente) {
         throw new UnsupportedOperationException("Not supported yet.");
     }
 
-    public LocalTime cercaAuleDisponibili(LocalDate data, LocalTime oraInizio, LocalTime oraFine) {
+    public List<Aula> cercaAuleDisponibili(LocalDate data, LocalTime oraInizio, LocalTime oraFine) {
         throw new UnsupportedOperationException("Not supported yet.");
     }
 

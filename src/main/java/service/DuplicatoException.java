@@ -1,7 +1,8 @@
 package service;
 
-public class DuplicatoException {
+public class DuplicatoException extends Exception{
 
     public DuplicatoException(String messaggio) {
+        super(messaggio);
     }
 }

@@ -1,10 +1,11 @@
 package model;
 
+import java.io.Serializable;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 
-public class Prenotazione {
+public class Prenotazione implements Serializable {
 
     private Aula aula;
 
@@ -14,15 +15,13 @@ public class Prenotazione {
 
     private String denominazione;
 
-    private LocalDate data;
+    private LocalDateTime inizio;
 
-    private LocalTime oraFine;
-
-    private LocalTime oraInizio;
+    private LocalDateTime fine;
 
     private SerieRicorrente serie;
 
-    public Prenotazione(Aula aula, Docente docente, TipoAttivita tipo, String denominazione, LocalDate data, LocalTime oraFine, LocalTime oraInizio, SerieRicorrente serie) {
+    public Prenotazione(Aula aula, Docente docente, TipoAttivita tipo, String denominazione, LocalDateTime inizio, LocalDateTime fine) {
     }
 
     public Aula getAula() {
@@ -41,15 +40,11 @@ public class Prenotazione {
         throw new UnsupportedOperationException("Not supported yet.");
     }
 
-    public LocalDate getData() {
+    public LocalDateTime getInizio() {
         throw new UnsupportedOperationException("Not supported yet.");
     }
-
-    public LocalTime getOraInizio() {
-        throw new UnsupportedOperationException("Not supported yet.");
-    }
-
-    public LocalTime getOraFine() {
+    
+    public LocalDateTime getFine() {
         throw new UnsupportedOperationException("Not supported yet.");
     }
 
