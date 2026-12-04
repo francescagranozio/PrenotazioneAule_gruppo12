@@ -1,32 +1,92 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<ClassDiagram name="Multi-package class diagram">
+<ClassDiagram name="Multi-file class diagram">
   <ClassDiagramComponents>
     <Class name="App" package="" visibility="public" xPosition="20.0" yPosition="20.0">
       <Fields/>
       <Constructors/>
       <Methods>
-        <Method name="main" returnType="String[]" visibility="public" isStatic="true">
+        <Method name="main" returnType="void" visibility="public" isStatic="true">
           <Argument type="String[]" name="args"/>
         </Method>
       </Methods>
     </Class>
     <Class name="Archivio" package="model" visibility="public" xPosition="320.0" yPosition="20.0">
       <Fields>
-        <Field name="aule" type="List&lt;Aula1&gt;" visibility="private"/>
-        <Field name="docenti" type="List&lt;Docente1&gt;" visibility="private"/>
-        <Field name="prenotazioni" type="List&lt;Prenotazione1&gt;" visibility="private"/>
+        <Field name="aule" type="List&lt;Aula&gt;" visibility="private"/>
+        <Field name="docenti" type="List&lt;Docente&gt;" visibility="private"/>
+        <Field name="prenotazioni" type="List&lt;Prenotazione&gt;" visibility="private"/>
       </Fields>
       <Constructors>
         <Constructor visibility="public"/>
       </Constructors>
       <Methods>
-        <Method name="getAule" returnType="List&lt;Aula1&gt;" visibility="public"/>
-        <Method name="getDocenti" returnType="List&lt;Docente1&gt;" visibility="public"/>
-        <Method name="getPrenotazioni" returnType="List&lt;Prenotazione1&gt;" visibility="public"/>
+        <Method name="getAule" returnType="List&lt;Aula&gt;" visibility="public"/>
+        <Method name="getDocenti" returnType="List&lt;Docente&gt;" visibility="public"/>
+        <Method name="getPrenotazioni" returnType="List&lt;Prenotazione&gt;" visibility="public"/>
+        <Method name="aggiungiAula" returnType="void" visibility="public">
+          <Argument type="Aula" name="aula"/>
+        </Method>
+        <Method name="rimuoviAula" returnType="void" visibility="public">
+          <Argument type="Aula" name="aula"/>
+        </Method>
+        <Method name="aggiungiDocente" returnType="void" visibility="public">
+          <Argument type="Docente" name="docente"/>
+        </Method>
+        <Method name="rimuoviDocente" returnType="void" visibility="public">
+          <Argument type="Docente" name="docente"/>
+        </Method>
+        <Method name="aggiungiPrenotazione" returnType="void" visibility="public">
+          <Argument type="Prenotazione" name="p"/>
+        </Method>
+        <Method name="rimuoviPrenotazione" returnType="void" visibility="public">
+          <Argument type="Prenotazione" name="p"/>
+        </Method>
+        <Method name="aggiungiPrenotazioni" returnType="void" visibility="public">
+          <Argument type="List&lt;Prenotazione&gt;" name="prenotazioni"/>
+        </Method>
+        <Method name="rimuoviPrenotazioni" returnType="void" visibility="public">
+          <Argument type="List&lt;Prenotazione&gt;" name="prenotazioni"/>
+        </Method>
       </Methods>
     </Class>
-    <Class name="Aula" package="model" visibility="public" xPosition="620.0" yPosition="20.0">
+    <Class name="Docente" package="model" visibility="public" xPosition="620.0" yPosition="20.0">
+      <Fields>
+        <Field name="email" type="String" visibility="private"/>
+        <Field name="nome" type="String" visibility="private"/>
+        <Field name="cognome" type="String" visibility="private"/>
+        <Field name="eliminato" type="boolean" visibility="private"/>
+      </Fields>
+      <Constructors>
+        <Constructor visibility="public">
+          <Argument type="String" name="email"/>
+          <Argument type="String" name="nome"/>
+          <Argument type="String" name="cognome"/>
+        </Constructor>
+      </Constructors>
+      <Methods>
+        <Method name="getEmail" returnType="String" visibility="public"/>
+        <Method name="setEmail" returnType="void" visibility="public">
+          <Argument type="String" name="email"/>
+        </Method>
+        <Method name="getNome" returnType="String" visibility="public"/>
+        <Method name="setNome" returnType="void" visibility="public">
+          <Argument type="String" name="nome"/>
+        </Method>
+        <Method name="getCognome" returnType="String" visibility="public"/>
+        <Method name="setCognome" returnType="void" visibility="public">
+          <Argument type="String" name="cognome"/>
+        </Method>
+        <Method name="isEliminato" returnType="boolean" visibility="public"/>
+        <Method name="setEliminato" returnType="void" visibility="public">
+          <Argument type="boolean" name="eliminato"/>
+        </Method>
+        <Method name="compareTo" returnType="int" visibility="public">
+          <Argument type="Docente" name="altro"/>
+        </Method>
+      </Methods>
+    </Class>
+    <Class name="Aula" package="model" visibility="public" xPosition="920.0" yPosition="20.0">
       <Fields>
         <Field name="codice" type="String" visibility="private"/>
         <Field name="nome" type="String" visibility="private"/>
@@ -46,72 +106,40 @@
       </Constructors>
       <Methods>
         <Method name="getCodice" returnType="String" visibility="public"/>
-        <Method name="setCodice" returnType="String" visibility="public">
+        <Method name="setCodice" returnType="void" visibility="public">
           <Argument type="String" name="codice"/>
         </Method>
         <Method name="getNome" returnType="String" visibility="public"/>
-        <Method name="setNome" returnType="String" visibility="public">
+        <Method name="setNome" returnType="void" visibility="public">
           <Argument type="String" name="nome"/>
         </Method>
         <Method name="getPiano" returnType="int" visibility="public"/>
-        <Method name="setPiano" returnType="int" visibility="public">
+        <Method name="setPiano" returnType="void" visibility="public">
           <Argument type="int" name="piano"/>
         </Method>
         <Method name="getCapienza" returnType="int" visibility="public"/>
-        <Method name="setCapienza" returnType="int" visibility="public">
+        <Method name="setCapienza" returnType="void" visibility="public">
           <Argument type="int" name="capienza"/>
         </Method>
         <Method name="isEliminata" returnType="boolean" visibility="public"/>
-        <Method name="setEliminata" returnType="boolean" visibility="public">
+        <Method name="getEdificio" returnType="String" visibility="public"/>
+        <Method name="setEdificio" returnType="void" visibility="public">
+          <Argument type="String" name="edificio"/>
+        </Method>
+        <Method name="setEliminata" returnType="void" visibility="public">
           <Argument type="boolean" name="eliminata"/>
-        </Method>
-      </Methods>
-    </Class>
-    <Class name="Docente" package="model" visibility="public" xPosition="920.0" yPosition="20.0">
-      <Fields>
-        <Field name="email" type="String" visibility="private"/>
-        <Field name="nome" type="String" visibility="private"/>
-        <Field name="cognome" type="String" visibility="private"/>
-        <Field name="eliminato" type="boolean" visibility="private"/>
-      </Fields>
-      <Constructors/>
-      <Methods>
-        <Method name="Docente" returnType="String" visibility="public">
-          <Argument type="String" name="email"/>
-          <Argument type="String" name="nome"/>
-          <Argument type="String" name="cognome"/>
-        </Method>
-        <Method name="getEmail" returnType="String" visibility="public"/>
-        <Method name="setEmail" returnType="String" visibility="public">
-          <Argument type="String" name="email"/>
-        </Method>
-        <Method name="getNome" returnType="String" visibility="public"/>
-        <Method name="setNome" returnType="String" visibility="public">
-          <Argument type="String" name="nome"/>
-        </Method>
-        <Method name="getCognome" returnType="String" visibility="public"/>
-        <Method name="setCognome" returnType="String" visibility="public">
-          <Argument type="String" name="cognome"/>
-        </Method>
-        <Method name="isEliminato" returnType="boolean" visibility="public"/>
-        <Method name="setEliminato" returnType="boolean" visibility="public">
-          <Argument type="boolean" name="eliminato"/>
-        </Method>
-        <Method name="compareTo" returnType="Docente" visibility="public">
-          <Argument type="Docente" name="altro"/>
         </Method>
       </Methods>
     </Class>
     <Class name="Prenotazione" package="model" visibility="public" xPosition="1220.0" yPosition="20.0">
       <Fields>
-        <Field name="aula" type="Aula1" visibility="private"/>
-        <Field name="docente" type="Docente1" visibility="private"/>
-        <Field name="tipo" type="TipoAttivita1" visibility="private"/>
+        <Field name="aula" type="Aula" visibility="private"/>
+        <Field name="docente" type="Docente" visibility="private"/>
+        <Field name="tipo" type="TipoAttivita" visibility="private"/>
         <Field name="denominazione" type="String" visibility="private"/>
-        <Field name="data" type="LocalDate" visibility="private"/>
-        <Field name="oraFine" type="LocalTime" visibility="private"/>
-        <Field name="oraInizio" type="LocalTime" visibility="private"/>
-        <Field name="serie" type="SerieRicorrente1" visibility="private"/>
+        <Field name="inizio" type="LocalDateTime" visibility="private"/>
+        <Field name="fine" type="LocalDateTime" visibility="private"/>
+        <Field name="serie" type="SerieRicorrente" visibility="private"/>
       </Fields>
       <Constructors>
         <Constructor visibility="public">
@@ -119,28 +147,25 @@
           <Argument type="Docente" name="docente"/>
           <Argument type="TipoAttivita" name="tipo"/>
           <Argument type="String" name="denominazione"/>
-          <Argument type="LocalDate" name="data"/>
-          <Argument type="LocalTime" name="oraFine"/>
-          <Argument type="LocalTime" name="oraInizio"/>
-          <Argument type="SerieRicorrente" name="serie"/>
+          <Argument type="LocalDateTime" name="inizio"/>
+          <Argument type="LocalDateTime" name="fine"/>
         </Constructor>
       </Constructors>
       <Methods>
-        <Method name="getAula" returnType="Aula1" visibility="public"/>
-        <Method name="getDocente" returnType="Docente1" visibility="public"/>
-        <Method name="getTipo" returnType="TipoAttivita1" visibility="public"/>
+        <Method name="getAula" returnType="Aula" visibility="public"/>
+        <Method name="getDocente" returnType="Docente" visibility="public"/>
+        <Method name="getTipo" returnType="TipoAttivita" visibility="public"/>
         <Method name="getDenominazione" returnType="String" visibility="public"/>
-        <Method name="getData" returnType="LocalDate" visibility="public"/>
-        <Method name="getOraInizio" returnType="LocalTime" visibility="public"/>
-        <Method name="getOraFine" returnType="LocalTime" visibility="public"/>
-        <Method name="getSerie" returnType="SerieRicorrente1" visibility="public"/>
-        <Method name="setSerie" returnType="SerieRicorrente" visibility="public">
+        <Method name="getInizio" returnType="LocalDateTime" visibility="public"/>
+        <Method name="getFine" returnType="LocalDateTime" visibility="public"/>
+        <Method name="getSerie" returnType="SerieRicorrente" visibility="public"/>
+        <Method name="setSerie" returnType="void" visibility="public">
           <Argument type="SerieRicorrente" name="serie"/>
         </Method>
-        <Method name="getStato" returnType="LocalDateTime" visibility="public">
+        <Method name="getStato" returnType="StatoPrenotazione" visibility="public">
           <Argument type="LocalDateTime" name="adesso"/>
         </Method>
-        <Method name="siSovrappone" returnType="LocalDateTime" visibility="public">
+        <Method name="siSovrappone" returnType="boolean" visibility="public">
           <Argument type="LocalDateTime" name="inizio"/>
           <Argument type="LocalDateTime" name="fine"/>
         </Method>
@@ -159,6 +184,29 @@
         <Method name="getDataTermine" returnType="LocalDate" visibility="public"/>
       </Methods>
     </Class>
+    <Enum name="StatoPrenotazione" package="model" visibility="public" xPosition="1820.0" yPosition="20.0">
+      <Literals>
+        <Literal name="FUTURA"/>
+        <Literal name="IN_CORSO"/>
+        <Literal name="CONCLUSA"/>
+      </Literals>
+    </Enum>
+    <Enum name="TipoAttivita" package="model" visibility="public" xPosition="2120.0" yPosition="20.0">
+      <Literals>
+        <Literal name="LEZIONE"/>
+        <Literal name="ESAME"/>
+        <Literal name="SEMINARIO"/>
+        <Literal name="ALTRO"/>
+      </Literals>
+    </Enum>
+    <Interface name="Persistenza" package="persistence" visibility="public" xPosition="20.0" yPosition="420.0">
+      <Methods>
+        <Method name="salva" returnType="void" visibility="public">
+          <Argument type="Archivio" name="archivio"/>
+        </Method>
+        <Method name="carica" returnType="Archivio" visibility="public"/>
+      </Methods>
+    </Interface>
     <Class name="PersistenzaException" package="persistence" visibility="public" xPosition="320.0" yPosition="420.0">
       <Fields/>
       <Constructors>
@@ -179,15 +227,15 @@
         </Constructor>
       </Constructors>
       <Methods>
-        <Method name="salva" returnType="Archivio" visibility="public">
+        <Method name="salva" returnType="void" visibility="public">
           <Argument type="Archivio" name="archivio"/>
         </Method>
-        <Method name="carica" returnType="Archivio1" visibility="public"/>
+        <Method name="carica" returnType="Archivio" visibility="public"/>
       </Methods>
     </Class>
     <Class name="ConsultazionePrenotazioni" package="service" visibility="public" xPosition="920.0" yPosition="420.0">
       <Fields>
-        <Field name="archivio" type="Archivio1" visibility="private"/>
+        <Field name="archivio" type="Archivio" visibility="private"/>
       </Fields>
       <Constructors>
         <Constructor visibility="public">
@@ -195,32 +243,32 @@
         </Constructor>
       </Constructors>
       <Methods>
-        <Method name="getPrenotazioniOrdinate" returnType="List&lt;Prenotazione1&gt;" visibility="public"/>
-        <Method name="filtraPerAula" returnType="Aula" visibility="public">
+        <Method name="getPrenotazioniOrdinate" returnType="List&lt;Prenotazione&gt;" visibility="public"/>
+        <Method name="filtraPerAula" returnType="List&lt;Prenotazione&gt;" visibility="public">
           <Argument type="Aula" name="aula"/>
         </Method>
-        <Method name="filtraPerDocente" returnType="Docente" visibility="public">
+        <Method name="filtraPerDocente" returnType="List&lt;Prenotazione&gt;" visibility="public">
           <Argument type="Docente" name="docente"/>
         </Method>
-        <Method name="cercaAuleDisponibili" returnType="int" visibility="public">
+        <Method name="cercaAuleDisponibili" returnType="List&lt;Aula&gt;" visibility="public">
           <Argument type="LocalDate" name="data"/>
           <Argument type="LocalTime" name="oraInizio"/>
           <Argument type="LocalTime" name="oraFine"/>
           <Argument type="int" name="capienzaMinima"/>
         </Method>
-        <Method name="getPrenotazioniNonConcluse" returnType="Aula" visibility="public">
+        <Method name="getPrenotazioniNonConcluse" returnType="List&lt;Prenotazione&gt;" visibility="public">
           <Argument type="Aula" name="aula"/>
         </Method>
-        <Method name="getPrenotazioniNonConcluse" returnType="Docente" visibility="public">
+        <Method name="getPrenotazioniNonConcluse" returnType="List&lt;Prenotazione&gt;" visibility="public">
           <Argument type="Docente" name="docente"/>
         </Method>
-        <Method name="cercaAuleDisponibili" returnType="LocalTime" visibility="public">
+        <Method name="cercaAuleDisponibili" returnType="List&lt;Aula&gt;" visibility="public">
           <Argument type="LocalDate" name="data"/>
           <Argument type="LocalTime" name="oraInizio"/>
           <Argument type="LocalTime" name="oraFine"/>
         </Method>
-        <Method name="getAulePerFiltro" returnType="List&lt;Aula1&gt;" visibility="public"/>
-        <Method name="getDocentiPerFiltro" returnType="List&lt;Docente1&gt;" visibility="public"/>
+        <Method name="getAulePerFiltro" returnType="List&lt;Aula&gt;" visibility="public"/>
+        <Method name="getDocentiPerFiltro" returnType="List&lt;Docente&gt;" visibility="public"/>
       </Methods>
     </Class>
     <Class name="DatiNonValidiException" package="service" visibility="public" xPosition="1220.0" yPosition="420.0">
@@ -243,9 +291,9 @@
     </Class>
     <Class name="GestoreAule" package="service" visibility="public" xPosition="1820.0" yPosition="420.0">
       <Fields>
-        <Field name="archivio" type="Archivio1" visibility="private"/>
-        <Field name="persistenza" type="Persistenza1" visibility="private"/>
-        <Field name="consultazione" type="ConsultazionePrenotazioni1" visibility="private"/>
+        <Field name="archivio" type="Archivio" visibility="private"/>
+        <Field name="persistenza" type="Persistenza" visibility="private"/>
+        <Field name="consultazione" type="ConsultazionePrenotazioni" visibility="private"/>
       </Fields>
       <Constructors>
         <Constructor visibility="public">
@@ -255,72 +303,79 @@
         </Constructor>
       </Constructors>
       <Methods>
-        <Method name="aggiungi" returnType="Aula" visibility="public">
+        <Method name="aggiungi" returnType="void" visibility="public">
           <Argument type="Aula" name="aula"/>
         </Method>
-        <Method name="modifica" returnType="Aula" visibility="public">
+        <Method name="modifica" returnType="void" visibility="public">
           <Argument type="Aula" name="aula"/>
           <Argument type="Aula" name="nuoviDati"/>
         </Method>
-        <Method name="elimina" returnType="Aula" visibility="public">
+        <Method name="elimina" returnType="void" visibility="public">
           <Argument type="Aula" name="aula"/>
         </Method>
-        <Method name="getAule" returnType="List&lt;Aula1&gt;" visibility="public"/>
-        <Method name="cercaPerNome" returnType="String" visibility="public">
+        <Method name="getAule" returnType="List&lt;Aula&gt;" visibility="public"/>
+        <Method name="cercaPerNome" returnType="List&lt;Aula&gt;" visibility="public">
           <Argument type="String" name="nome"/>
         </Method>
-        <Method name="cercaPerCapienzaMinima" returnType="int" visibility="public">
+        <Method name="cercaPerCapienzaMinima" returnType="List&lt;Aula&gt;" visibility="public">
           <Argument type="int" name="capienzaMinima"/>
         </Method>
-        <Method name="cercaPerCodice" returnType="String" visibility="public">
+        <Method name="cercaPerCodice" returnType="Aula" visibility="public">
           <Argument type="String" name="codice"/>
         </Method>
-        <Method name="verificaUnicitaCodice" returnType="Aula" visibility="private">
+        <Method name="verificaUnicitaCodice" returnType="void" visibility="private">
           <Argument type="String" name="codice"/>
           <Argument type="Aula" name="esclusa"/>
+        </Method>
+        <Method name="verificaDatiAula" returnType="void" visibility="private">
+          <Argument type="Aula" name="aula"/>
         </Method>
       </Methods>
     </Class>
     <Class name="GestoreDocenti" package="service" visibility="public" xPosition="2120.0" yPosition="420.0">
       <Fields>
-        <Field name="archivio" type="Archivio1" visibility="private"/>
-        <Field name="persistenza" type="Persistenza1" visibility="private"/>
-        <Field name="consultazione" type="ConsultazionePrenotazioni1" visibility="private"/>
+        <Field name="archivio" type="Archivio" visibility="private"/>
+        <Field name="persistenza" type="Persistenza" visibility="private"/>
+        <Field name="consultazione" type="ConsultazionePrenotazioni" visibility="private"/>
       </Fields>
-      <Constructors/>
-      <Methods>
-        <Method name="GestoreDocenti" returnType="ConsultazionePrenotazioni" visibility="public">
+      <Constructors>
+        <Constructor visibility="public">
           <Argument type="Archivio" name="archivio"/>
           <Argument type="Persistenza" name="persistenza"/>
           <Argument type="ConsultazionePrenotazioni" name="consultazione"/>
-        </Method>
-        <Method name="modifica" returnType="Docente" visibility="public">
+        </Constructor>
+      </Constructors>
+      <Methods>
+        <Method name="modifica" returnType="void" visibility="public">
           <Argument type="Docente" name="docente"/>
           <Argument type="Docente" name="nuoviDati"/>
         </Method>
-        <Method name="elimina" returnType="Docente" visibility="public">
+        <Method name="elimina" returnType="void" visibility="public">
           <Argument type="Docente" name="docente"/>
         </Method>
-        <Method name="getDocentiOrdinati" returnType="List&lt;Docente1&gt;" visibility="public"/>
-        <Method name="cercaPerCognome" returnType="String" visibility="public">
+        <Method name="getDocentiOrdinati" returnType="List&lt;Docente&gt;" visibility="public"/>
+        <Method name="cercaPerCognome" returnType="List&lt;Docente&gt;" visibility="public">
           <Argument type="String" name="cognome"/>
         </Method>
-        <Method name="cercaPerEmail" returnType="String" visibility="public">
+        <Method name="cercaPerEmail" returnType="Docente" visibility="public">
           <Argument type="String" name="email"/>
         </Method>
-        <Method name="verificaUnicitaEmail" returnType="Docente" visibility="private">
+        <Method name="verificaUnicitaEmail" returnType="void" visibility="private">
           <Argument type="String" name="email"/>
           <Argument type="Docente" name="escluso"/>
         </Method>
-        <Method name="aggiungi" returnType="Docente" visibility="public">
+        <Method name="verificaDatiDocente" returnType="void" visibility="private">
+          <Argument type="Docente" name="docente"/>
+        </Method>
+        <Method name="aggiungi" returnType="void" visibility="public">
           <Argument type="Docente" name="docente"/>
         </Method>
       </Methods>
     </Class>
     <Class name="GestorePrenotazioni" package="service" visibility="public" xPosition="20.0" yPosition="820.0">
       <Fields>
-        <Field name="archivio" type="Archivio1" visibility="private"/>
-        <Field name="persistenza" type="Persistenza1" visibility="private"/>
+        <Field name="archivio" type="Archivio" visibility="private"/>
+        <Field name="persistenza" type="Persistenza" visibility="private"/>
       </Fields>
       <Constructors>
         <Constructor visibility="public">
@@ -329,409 +384,35 @@
         </Constructor>
       </Constructors>
       <Methods>
-        <Method name="inserisciSingola" returnType="Prenotazione" visibility="public">
+        <Method name="inserisciSingola" returnType="void" visibility="public">
           <Argument type="Prenotazione" name="p"/>
         </Method>
-        <Method name="inserisciRicorrente" returnType="LocalDate" visibility="public">
-          <Argument type="Prenotazione" name="p"/>
-          <Argument type="LocalDate" name="dataTermine"/>
-        </Method>
-        <Method name="trovaConflitto" returnType="Prenotazione" visibility="public">
-          <Argument type="Prenotazione" name="p"/>
-        </Method>
-        <Method name="cancella" returnType="Prenotazione" visibility="public">
-          <Argument type="Prenotazione" name="p"/>
-        </Method>
-        <Method name="cancellaSerieFutura" returnType="Prenotazione" visibility="public">
-          <Argument type="Prenotazione" name="p"/>
-        </Method>
-        <Method name="generaOccorrenza" returnType="LocalDate" visibility="private">
+        <Method name="inserisciRicorrente" returnType="void" visibility="public">
           <Argument type="Prenotazione" name="prima"/>
           <Argument type="LocalDate" name="dataTermine"/>
         </Method>
-        <Method name="verificaSovrapposizioni" returnType="List&lt;Prenotazione&gt;" visibility="private">
+        <Method name="cancella" returnType="void" visibility="public">
+          <Argument type="Prenotazione" name="p"/>
+        </Method>
+        <Method name="getOccorrenzeFuture" returnType="List&lt;Prenotazione&gt;" visibility="public">
+          <Argument type="Prenotazione" name="p"/>
+        </Method>
+        <Method name="verificaDatiPrenotazione" returnType="void" visibility="private">
+          <Argument type="Prenotazione" name="p"/>
+        </Method>
+        <Method name="cancellaSerieFutura" returnType="void" visibility="public">
+          <Argument type="Prenotazione" name="p"/>
+        </Method>
+        <Method name="generaOccorrenze" returnType="List&lt;Prenotazione&gt;" visibility="private">
+          <Argument type="Prenotazione" name="prima"/>
+          <Argument type="LocalDate" name="dataTermine"/>
+        </Method>
+        <Method name="verificaSovrapposizioni" returnType="void" visibility="private">
           <Argument type="List&lt;Prenotazione&gt;" name="nuove"/>
         </Method>
       </Methods>
     </Class>
-    <Class name="OperazioneNonConsentitaException" package="service" visibility="public" xPosition="519.0" yPosition="1036.0">
-      <Fields>
-        <Field name="prenotazioniCoinvolte" type="List&lt;Prenotazione1&gt;" visibility="private"/>
-      </Fields>
-      <Constructors>
-        <Constructor visibility="public">
-          <Argument type="String" name="messaggio"/>
-        </Constructor>
-        <Constructor visibility="public">
-          <Argument type="String" name="messaggio"/>
-          <Argument type="List&lt;Prenotazione&gt;" name="prenotazioniCoinvolte"/>
-        </Constructor>
-      </Constructors>
-      <Methods>
-        <Method name="getPrenotazioniCoinvolte" returnType="List&lt;Prenotazione1&gt;" visibility="public"/>
-      </Methods>
-    </Class>
-    <Class name="SovrapposizioneException" package="service" visibility="public" xPosition="620.0" yPosition="820.0">
-      <Fields>
-        <Field name="conflittiAula" type="List&lt;Prenotazione1&gt;" visibility="private"/>
-        <Field name="conflittiDocente" type="List&lt;Prenotazione1&gt;" visibility="private"/>
-      </Fields>
-      <Constructors>
-        <Constructor visibility="public">
-          <Argument type="String" name="messaggio"/>
-          <Argument type="List&lt;Prenotazione&gt;" name="conflittiAula"/>
-          <Argument type="List&lt;Prenotazione&gt;" name="conflittiDocente"/>
-        </Constructor>
-      </Constructors>
-      <Methods>
-        <Method name="getConflittiAula" returnType="List&lt;Prenotazione1&gt;" visibility="public"/>
-        <Method name="getConflittiDocente" returnType="List&lt;Prenotazione1&gt;" visibility="public"/>
-      </Methods>
-    </Class>
-    <Class name="Archivio1" package="model" visibility="public" xPosition="920.0" yPosition="820.0">
-      <Fields>
-        <Field name="aule" type="List&lt;Aula1&gt;" visibility="private"/>
-        <Field name="docenti" type="List&lt;Docente1&gt;" visibility="private"/>
-        <Field name="prenotazioni" type="List&lt;Prenotazione1&gt;" visibility="private"/>
-      </Fields>
-      <Constructors>
-        <Constructor visibility="public"/>
-      </Constructors>
-      <Methods>
-        <Method name="getAule" returnType="List&lt;Aula1&gt;" visibility="public"/>
-        <Method name="getDocenti" returnType="List&lt;Docente1&gt;" visibility="public"/>
-        <Method name="getPrenotazioni" returnType="List&lt;Prenotazione1&gt;" visibility="public"/>
-      </Methods>
-    </Class>
-    <Class name="Aula1" package="model" visibility="public" xPosition="1220.0" yPosition="820.0">
-      <Fields>
-        <Field name="codice" type="String" visibility="private"/>
-        <Field name="nome" type="String" visibility="private"/>
-        <Field name="edificio" type="String" visibility="private"/>
-        <Field name="piano" type="int" visibility="private"/>
-        <Field name="capienza" type="int" visibility="private"/>
-        <Field name="eliminata" type="boolean" visibility="private"/>
-      </Fields>
-      <Constructors>
-        <Constructor visibility="public">
-          <Argument type="String" name="codice"/>
-          <Argument type="String" name="nome"/>
-          <Argument type="String" name="edificio"/>
-          <Argument type="int" name="piano"/>
-          <Argument type="int" name="capienza"/>
-        </Constructor>
-      </Constructors>
-      <Methods>
-        <Method name="getCodice" returnType="String" visibility="public"/>
-        <Method name="setCodice" returnType="String" visibility="public">
-          <Argument type="String" name="codice"/>
-        </Method>
-        <Method name="getNome" returnType="String" visibility="public"/>
-        <Method name="setNome" returnType="String" visibility="public">
-          <Argument type="String" name="nome"/>
-        </Method>
-        <Method name="getPiano" returnType="int" visibility="public"/>
-        <Method name="setPiano" returnType="int" visibility="public">
-          <Argument type="int" name="piano"/>
-        </Method>
-        <Method name="getCapienza" returnType="int" visibility="public"/>
-        <Method name="setCapienza" returnType="int" visibility="public">
-          <Argument type="int" name="capienza"/>
-        </Method>
-        <Method name="isEliminata" returnType="boolean" visibility="public"/>
-        <Method name="setEliminata" returnType="boolean" visibility="public">
-          <Argument type="boolean" name="eliminata"/>
-        </Method>
-      </Methods>
-    </Class>
-    <Class name="Docente1" package="model" visibility="public" xPosition="1520.0" yPosition="820.0">
-      <Fields>
-        <Field name="email" type="String" visibility="private"/>
-        <Field name="nome" type="String" visibility="private"/>
-        <Field name="cognome" type="String" visibility="private"/>
-        <Field name="eliminato" type="boolean" visibility="private"/>
-      </Fields>
-      <Constructors/>
-      <Methods>
-        <Method name="Docente" returnType="String" visibility="public">
-          <Argument type="String" name="email"/>
-          <Argument type="String" name="nome"/>
-          <Argument type="String" name="cognome"/>
-        </Method>
-        <Method name="getEmail" returnType="String" visibility="public"/>
-        <Method name="setEmail" returnType="String" visibility="public">
-          <Argument type="String" name="email"/>
-        </Method>
-        <Method name="getNome" returnType="String" visibility="public"/>
-        <Method name="setNome" returnType="String" visibility="public">
-          <Argument type="String" name="nome"/>
-        </Method>
-        <Method name="getCognome" returnType="String" visibility="public"/>
-        <Method name="setCognome" returnType="String" visibility="public">
-          <Argument type="String" name="cognome"/>
-        </Method>
-        <Method name="isEliminato" returnType="boolean" visibility="public"/>
-        <Method name="setEliminato" returnType="boolean" visibility="public">
-          <Argument type="boolean" name="eliminato"/>
-        </Method>
-        <Method name="compareTo" returnType="Docente" visibility="public">
-          <Argument type="Docente" name="altro"/>
-        </Method>
-      </Methods>
-    </Class>
-    <Class name="Prenotazione1" package="model" visibility="public" xPosition="1820.0" yPosition="820.0">
-      <Fields>
-        <Field name="aula" type="Aula" visibility="private"/>
-        <Field name="docente" type="Docente" visibility="private"/>
-        <Field name="tipo" type="TipoAttivita1" visibility="private"/>
-        <Field name="denominazione" type="String" visibility="private"/>
-        <Field name="data" type="LocalDate" visibility="private"/>
-        <Field name="oraFine" type="LocalTime" visibility="private"/>
-        <Field name="oraInizio" type="LocalTime" visibility="private"/>
-        <Field name="serie" type="SerieRicorrente1" visibility="private"/>
-      </Fields>
-      <Constructors>
-        <Constructor visibility="public">
-          <Argument type="Aula" name="aula"/>
-          <Argument type="Docente" name="docente"/>
-          <Argument type="TipoAttivita" name="tipo"/>
-          <Argument type="String" name="denominazione"/>
-          <Argument type="LocalDate" name="data"/>
-          <Argument type="LocalTime" name="oraFine"/>
-          <Argument type="LocalTime" name="oraInizio"/>
-          <Argument type="SerieRicorrente" name="serie"/>
-        </Constructor>
-      </Constructors>
-      <Methods>
-        <Method name="getAula" returnType="Aula" visibility="public"/>
-        <Method name="getDocente" returnType="Docente" visibility="public"/>
-        <Method name="getTipo" returnType="TipoAttivita1" visibility="public"/>
-        <Method name="getDenominazione" returnType="String" visibility="public"/>
-        <Method name="getData" returnType="LocalDate" visibility="public"/>
-        <Method name="getOraInizio" returnType="LocalTime" visibility="public"/>
-        <Method name="getOraFine" returnType="LocalTime" visibility="public"/>
-        <Method name="getSerie" returnType="SerieRicorrente1" visibility="public"/>
-        <Method name="setSerie" returnType="SerieRicorrente" visibility="public">
-          <Argument type="SerieRicorrente" name="serie"/>
-        </Method>
-        <Method name="getStato" returnType="LocalDateTime" visibility="public">
-          <Argument type="LocalDateTime" name="adesso"/>
-        </Method>
-        <Method name="siSovrappone" returnType="LocalDateTime" visibility="public">
-          <Argument type="LocalDateTime" name="inizio"/>
-          <Argument type="LocalDateTime" name="fine"/>
-        </Method>
-      </Methods>
-    </Class>
-    <Class name="SerieRicorrente1" package="model" visibility="public" xPosition="2120.0" yPosition="820.0">
-      <Fields>
-        <Field name="dataTermine" type="LocalDate" visibility="private"/>
-      </Fields>
-      <Constructors>
-        <Constructor visibility="public">
-          <Argument type="LocalDate" name="dataTermine"/>
-        </Constructor>
-      </Constructors>
-      <Methods>
-        <Method name="getDataTermine" returnType="LocalDate" visibility="public"/>
-      </Methods>
-    </Class>
-    <Class name="PersistenzaException1" package="persistence" visibility="public" xPosition="920.0" yPosition="1220.0">
-      <Fields/>
-      <Constructors>
-        <Constructor visibility="public">
-          <Argument type="String" name="messaggio"/>
-          <Argument type="Throwable" name="causa"/>
-        </Constructor>
-      </Constructors>
-      <Methods/>
-    </Class>
-    <Class name="PersistenzaSuFile1" package="persistence" visibility="public" xPosition="1220.0" yPosition="1220.0">
-      <Fields>
-        <Field name="percorsoFile" type="String" visibility="private"/>
-      </Fields>
-      <Constructors>
-        <Constructor visibility="public">
-          <Argument type="String" name="percorsoFile"/>
-        </Constructor>
-      </Constructors>
-      <Methods>
-        <Method name="salva" returnType="Archivio" visibility="public">
-          <Argument type="Archivio" name="archivio"/>
-        </Method>
-        <Method name="carica" returnType="Archivio" visibility="public"/>
-      </Methods>
-    </Class>
-    <Class name="ConsultazionePrenotazioni1" package="service" visibility="public" xPosition="1520.0" yPosition="1220.0">
-      <Fields>
-        <Field name="archivio" type="Archivio" visibility="private"/>
-      </Fields>
-      <Constructors>
-        <Constructor visibility="public">
-          <Argument type="Archivio" name="archivio"/>
-        </Constructor>
-      </Constructors>
-      <Methods>
-        <Method name="getPrenotazioniOrdinate" returnType="List&lt;Prenotazione&gt;" visibility="public"/>
-        <Method name="filtraPerAula" returnType="Aula" visibility="public">
-          <Argument type="Aula" name="aula"/>
-        </Method>
-        <Method name="filtraPerDocente" returnType="Docente" visibility="public">
-          <Argument type="Docente" name="docente"/>
-        </Method>
-        <Method name="cercaAuleDisponibili" returnType="int" visibility="public">
-          <Argument type="LocalDate" name="data"/>
-          <Argument type="LocalTime" name="oraInizio"/>
-          <Argument type="LocalTime" name="oraFine"/>
-          <Argument type="int" name="capienzaMinima"/>
-        </Method>
-        <Method name="getPrenotazioniNonConcluse" returnType="Aula" visibility="public">
-          <Argument type="Aula" name="aula"/>
-        </Method>
-        <Method name="getPrenotazioniNonConcluse" returnType="Docente" visibility="public">
-          <Argument type="Docente" name="docente"/>
-        </Method>
-        <Method name="cercaAuleDisponibili" returnType="LocalTime" visibility="public">
-          <Argument type="LocalDate" name="data"/>
-          <Argument type="LocalTime" name="oraInizio"/>
-          <Argument type="LocalTime" name="oraFine"/>
-        </Method>
-        <Method name="getAulePerFiltro" returnType="List&lt;Aula&gt;" visibility="public"/>
-        <Method name="getDocentiPerFiltro" returnType="List&lt;Docente&gt;" visibility="public"/>
-      </Methods>
-    </Class>
-    <Class name="DatiNonValidiException1" package="service" visibility="public" xPosition="1820.0" yPosition="1220.0">
-      <Fields/>
-      <Constructors>
-        <Constructor visibility="public">
-          <Argument type="String" name="messaggio"/>
-        </Constructor>
-      </Constructors>
-      <Methods/>
-    </Class>
-    <Class name="DuplicatoException1" package="service" visibility="public" xPosition="2120.0" yPosition="1220.0">
-      <Fields/>
-      <Constructors>
-        <Constructor visibility="public">
-          <Argument type="String" name="messaggio"/>
-        </Constructor>
-      </Constructors>
-      <Methods/>
-    </Class>
-    <Class name="GestoreAule1" package="service" visibility="public" xPosition="20.0" yPosition="1620.0">
-      <Fields>
-        <Field name="archivio" type="Archivio" visibility="private"/>
-        <Field name="persistenza" type="Persistenza" visibility="private"/>
-        <Field name="consultazione" type="ConsultazionePrenotazioni" visibility="private"/>
-      </Fields>
-      <Constructors>
-        <Constructor visibility="public">
-          <Argument type="Archivio" name="archivio"/>
-          <Argument type="Persistenza" name="persistenza"/>
-          <Argument type="ConsultazionePrenotazioni" name="consultazione"/>
-        </Constructor>
-      </Constructors>
-      <Methods>
-        <Method name="aggiungi" returnType="Aula" visibility="public">
-          <Argument type="Aula" name="aula"/>
-        </Method>
-        <Method name="modifica" returnType="Aula" visibility="public">
-          <Argument type="Aula" name="aula"/>
-          <Argument type="Aula" name="nuoviDati"/>
-        </Method>
-        <Method name="elimina" returnType="Aula" visibility="public">
-          <Argument type="Aula" name="aula"/>
-        </Method>
-        <Method name="getAule" returnType="List&lt;Aula&gt;" visibility="public"/>
-        <Method name="cercaPerNome" returnType="String" visibility="public">
-          <Argument type="String" name="nome"/>
-        </Method>
-        <Method name="cercaPerCapienzaMinima" returnType="int" visibility="public">
-          <Argument type="int" name="capienzaMinima"/>
-        </Method>
-        <Method name="cercaPerCodice" returnType="String" visibility="public">
-          <Argument type="String" name="codice"/>
-        </Method>
-        <Method name="verificaUnicitaCodice" returnType="Aula" visibility="private">
-          <Argument type="String" name="codice"/>
-          <Argument type="Aula" name="esclusa"/>
-        </Method>
-      </Methods>
-    </Class>
-    <Class name="GestoreDocenti1" package="service" visibility="public" xPosition="320.0" yPosition="1620.0">
-      <Fields>
-        <Field name="archivio" type="Archivio" visibility="private"/>
-        <Field name="persistenza" type="Persistenza" visibility="private"/>
-        <Field name="consultazione" type="ConsultazionePrenotazioni" visibility="private"/>
-      </Fields>
-      <Constructors/>
-      <Methods>
-        <Method name="GestoreDocenti" returnType="ConsultazionePrenotazioni" visibility="public">
-          <Argument type="Archivio" name="archivio"/>
-          <Argument type="Persistenza" name="persistenza"/>
-          <Argument type="ConsultazionePrenotazioni" name="consultazione"/>
-        </Method>
-        <Method name="modifica" returnType="Docente" visibility="public">
-          <Argument type="Docente" name="docente"/>
-          <Argument type="Docente" name="nuoviDati"/>
-        </Method>
-        <Method name="elimina" returnType="Docente" visibility="public">
-          <Argument type="Docente" name="docente"/>
-        </Method>
-        <Method name="getDocentiOrdinati" returnType="List&lt;Docente&gt;" visibility="public"/>
-        <Method name="cercaPerCognome" returnType="String" visibility="public">
-          <Argument type="String" name="cognome"/>
-        </Method>
-        <Method name="cercaPerEmail" returnType="String" visibility="public">
-          <Argument type="String" name="email"/>
-        </Method>
-        <Method name="verificaUnicitaEmail" returnType="Docente" visibility="private">
-          <Argument type="String" name="email"/>
-          <Argument type="Docente" name="escluso"/>
-        </Method>
-        <Method name="aggiungi" returnType="Docente" visibility="public">
-          <Argument type="Docente" name="docente"/>
-        </Method>
-      </Methods>
-    </Class>
-    <Class name="GestorePrenotazioni1" package="service" visibility="public" xPosition="620.0" yPosition="1620.0">
-      <Fields>
-        <Field name="archivio" type="Archivio" visibility="private"/>
-        <Field name="persistenza" type="Persistenza" visibility="private"/>
-      </Fields>
-      <Constructors>
-        <Constructor visibility="public">
-          <Argument type="Archivio" name="archivio"/>
-          <Argument type="Persistenza" name="persistenza"/>
-        </Constructor>
-      </Constructors>
-      <Methods>
-        <Method name="inserisciSingola" returnType="Prenotazione" visibility="public">
-          <Argument type="Prenotazione" name="p"/>
-        </Method>
-        <Method name="inserisciRicorrente" returnType="LocalDate" visibility="public">
-          <Argument type="Prenotazione" name="p"/>
-          <Argument type="LocalDate" name="dataTermine"/>
-        </Method>
-        <Method name="trovaConflitto" returnType="Prenotazione" visibility="public">
-          <Argument type="Prenotazione" name="p"/>
-        </Method>
-        <Method name="cancella" returnType="Prenotazione" visibility="public">
-          <Argument type="Prenotazione" name="p"/>
-        </Method>
-        <Method name="cancellaSerieFutura" returnType="Prenotazione" visibility="public">
-          <Argument type="Prenotazione" name="p"/>
-        </Method>
-        <Method name="generaOccorrenza" returnType="LocalDate" visibility="private">
-          <Argument type="Prenotazione" name="prima"/>
-          <Argument type="LocalDate" name="dataTermine"/>
-        </Method>
-        <Method name="verificaSovrapposizioni" returnType="List&lt;Prenotazione&gt;" visibility="private">
-          <Argument type="List&lt;Prenotazione&gt;" name="nuove"/>
-        </Method>
-      </Methods>
-    </Class>
-    <Class name="OperazioneNonConsentitaException1" package="service" visibility="public" xPosition="920.0" yPosition="1620.0">
+    <Class name="OperazioneNonConsentitaException" package="service" visibility="public" xPosition="320.0" yPosition="820.0">
       <Fields>
         <Field name="prenotazioniCoinvolte" type="List&lt;Prenotazione&gt;" visibility="private"/>
       </Fields>
@@ -748,7 +429,7 @@
         <Method name="getPrenotazioniCoinvolte" returnType="List&lt;Prenotazione&gt;" visibility="public"/>
       </Methods>
     </Class>
-    <Class name="SovrapposizioneException1" package="service" visibility="public" xPosition="1220.0" yPosition="1620.0">
+    <Class name="SovrapposizioneException" package="service" visibility="public" xPosition="620.0" yPosition="820.0">
       <Fields>
         <Field name="conflittiAula" type="List&lt;Prenotazione&gt;" visibility="private"/>
         <Field name="conflittiDocente" type="List&lt;Prenotazione&gt;" visibility="private"/>
@@ -765,93 +446,46 @@
         <Method name="getConflittiDocente" returnType="List&lt;Prenotazione&gt;" visibility="public"/>
       </Methods>
     </Class>
-    <Interface name="Persistenza" package="persistence" visibility="public" xPosition="20.0" yPosition="420.0">
-      <Methods>
-        <Method name="salva" returnType="Archivio" visibility="public">
-          <Argument type="Archivio" name="archivio"/>
-        </Method>
-        <Method name="carica" returnType="Archivio1" visibility="public"/>
-      </Methods>
-    </Interface>
-    <Interface name="Persistenza1" package="persistence" visibility="public" xPosition="620.0" yPosition="1220.0">
-      <Methods>
-        <Method name="salva" returnType="Archivio" visibility="public">
-          <Argument type="Archivio" name="archivio"/>
-        </Method>
-        <Method name="carica" returnType="Archivio" visibility="public"/>
-      </Methods>
-    </Interface>
-    <Enum name="StatoPrenotazione" package="model" visibility="public" xPosition="1820.0" yPosition="20.0">
-      <Literals>
-        <Literal name="FUTURA"/>
-        <Literal name="IN_CORSO"/>
-        <Literal name="CONCLUSA"/>
-      </Literals>
-    </Enum>
-    <Enum name="TipoAttivita" package="model" visibility="public" xPosition="2120.0" yPosition="20.0">
-      <Literals>
-        <Literal name="LEZIONE"/>
-        <Literal name="ESAME"/>
-        <Literal name="SEMINARIO"/>
-        <Literal name="ALTRO"/>
-      </Literals>
-    </Enum>
-    <Enum name="StatoPrenotazione1" package="model" visibility="public" xPosition="20.0" yPosition="1220.0">
-      <Literals>
-        <Literal name="FUTURA"/>
-        <Literal name="IN_CORSO"/>
-        <Literal name="CONCLUSA"/>
-      </Literals>
-    </Enum>
-    <Enum name="TipoAttivita1" package="model" visibility="public" xPosition="320.0" yPosition="1220.0">
-      <Literals>
-        <Literal name="LEZIONE"/>
-        <Literal name="ESAME"/>
-        <Literal name="SEMINARIO"/>
-        <Literal name="ALTRO"/>
-      </Literals>
-    </Enum>
   </ClassDiagramComponents>
   <ClassDiagramRelations>
-    <HasRelation name="archivio" source="service.ConsultazionePrenotazioni" target="model.Archivio" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <UseRelation source="service.GestoreAule" target="model.Aula" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <HasRelation name="aule" source="model.Archivio" target="model.Aula" type="Aggregation" sourceCardinality="1..1" targetCardinality="0..*" collectionType="List&lt;Aula&gt;"/>
-    <HasRelation name="conflittiAula" source="service.SovrapposizioneException" target="model.Prenotazione" type="Aggregation" sourceCardinality="1..1" targetCardinality="0..*" collectionType="List&lt;Prenotazione&gt;"/>
-    <HasRelation name="archivio" source="service.GestoreAule" target="model.Archivio" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <HasRelation name="docenti" source="model.Archivio" target="model.Docente" type="Aggregation" sourceCardinality="1..1" targetCardinality="0..*" collectionType="List&lt;Docente&gt;"/>
-    <UseRelation source="model.Archivio" target="model.Aula" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <UseRelation source="service.OperazioneNonConsentitaException" target="model.Prenotazione" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <UseRelation source="persistence.Persistenza" target="model.Archivio" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <UseRelation source="model.Prenotazione" target="model.Docente" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <HasRelation name="consultazione" source="service.GestoreAule" target="service.ConsultazionePrenotazioni" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <UseRelation source="service.GestoreDocenti" target="service.ConsultazionePrenotazioni" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <UseRelation source="service.SovrapposizioneException" target="model.Prenotazione" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <ImplementsRelation name="&lt;&lt;implements&gt;&gt;" source="persistence.PersistenzaSuFile" target="persistence.Persistenza"/>
-    <UseRelation source="service.ConsultazionePrenotazioni" target="model.Aula" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <HasRelation name="conflittiDocente" source="service.SovrapposizioneException" target="model.Prenotazione" type="Aggregation" sourceCardinality="1..1" targetCardinality="0..*" collectionType="List&lt;Prenotazione&gt;"/>
-    <UseRelation source="model.Docente" target="model.Docente" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <HasRelation name="persistenza" source="service.GestorePrenotazioni" target="persistence.Persistenza" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <HasRelation name="persistenza" source="service.GestoreAule" target="persistence.Persistenza" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <HasRelation name="archivio" source="service.GestoreDocenti" target="model.Archivio" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <HasRelation name="aula" source="model.Prenotazione" target="model.Aula" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <UseRelation source="service.GestorePrenotazioni" target="model.Prenotazione" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <UseRelation source="model.Archivio" target="model.Prenotazione" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <UseRelation source="model.Prenotazione" target="model.TipoAttivita" sourceCardinality="1..1" targetCardinality="1..1"/>
     <HasRelation name="docente" source="model.Prenotazione" target="model.Docente" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
     <HasRelation name="serie" source="model.Prenotazione" target="model.SerieRicorrente" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
     <UseRelation source="model.Prenotazione" target="model.StatoPrenotazione" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <HasRelation name="prenotazioni" source="model.Archivio" target="model.Prenotazione" type="Aggregation" sourceCardinality="1..1" targetCardinality="0..*" collectionType="List&lt;Prenotazione&gt;"/>
-    <HasRelation name="persistenza" source="service.GestoreDocenti" target="persistence.Persistenza" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <UseRelation source="model.Prenotazione" target="model.TipoAttivita" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <UseRelation source="persistence.PersistenzaSuFile" target="model.Archivio" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <UseRelation source="persistence.Persistenza" target="model.Archivio" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="archivio" source="service.GestoreDocenti" target="model.Archivio" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
     <HasRelation name="prenotazioniCoinvolte" source="service.OperazioneNonConsentitaException" target="model.Prenotazione" type="Aggregation" sourceCardinality="1..1" targetCardinality="0..*" collectionType="List&lt;Prenotazione&gt;"/>
-    <HasRelation name="consultazione" source="service.GestoreDocenti" target="service.ConsultazionePrenotazioni" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <UseRelation source="service.ConsultazionePrenotazioni" target="model.Prenotazione" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <UseRelation source="model.Prenotazione" target="model.Aula" sourceCardinality="1..1" targetCardinality="1..1"/>
     <UseRelation source="service.GestoreDocenti" target="model.Docente" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <UseRelation source="service.GestorePrenotazioni" target="model.Prenotazione" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <UseRelation source="model.Docente" target="model.Docente" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <UseRelation source="model.Archivio" target="model.Aula" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="conflittiDocente" source="service.SovrapposizioneException" target="model.Prenotazione" type="Aggregation" sourceCardinality="1..1" targetCardinality="0..*" collectionType="List&lt;Prenotazione&gt;"/>
+    <UseRelation source="model.Prenotazione" target="model.Aula" sourceCardinality="1..1" targetCardinality="1..1"/>
     <UseRelation source="service.ConsultazionePrenotazioni" target="model.Docente" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <UseRelation source="model.Prenotazione" target="model.SerieRicorrente" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <HasRelation name="archivio" source="service.GestorePrenotazioni" target="model.Archivio" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <HasRelation name="tipo" source="model.Prenotazione" target="model.TipoAttivita" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="archivio" source="service.GestoreAule" target="model.Archivio" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="persistenza" source="service.GestorePrenotazioni" target="persistence.Persistenza" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
     <UseRelation source="model.Archivio" target="model.Docente" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="prenotazioni" source="model.Archivio" target="model.Prenotazione" type="Aggregation" sourceCardinality="1..1" targetCardinality="0..*" collectionType="List&lt;Prenotazione&gt;"/>
+    <UseRelation source="model.Prenotazione" target="model.Docente" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="consultazione" source="service.GestoreDocenti" target="service.ConsultazionePrenotazioni" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="persistenza" source="service.GestoreAule" target="persistence.Persistenza" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="docenti" source="model.Archivio" target="model.Docente" type="Aggregation" sourceCardinality="1..1" targetCardinality="0..*" collectionType="List&lt;Docente&gt;"/>
+    <UseRelation source="model.Prenotazione" target="model.SerieRicorrente" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="archivio" source="service.ConsultazionePrenotazioni" target="model.Archivio" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <UseRelation source="service.OperazioneNonConsentitaException" target="model.Prenotazione" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <UseRelation source="service.SovrapposizioneException" target="model.Prenotazione" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <UseRelation source="service.ConsultazionePrenotazioni" target="model.Aula" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="consultazione" source="service.GestoreAule" target="service.ConsultazionePrenotazioni" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <UseRelation source="model.Archivio" target="model.Prenotazione" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="aula" source="model.Prenotazione" target="model.Aula" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <ImplementsRelation name="&lt;&lt;implements&gt;&gt;" source="persistence.PersistenzaSuFile" target="persistence.Persistenza"/>
+    <HasRelation name="tipo" source="model.Prenotazione" target="model.TipoAttivita" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <UseRelation source="service.ConsultazionePrenotazioni" target="model.Prenotazione" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="aule" source="model.Archivio" target="model.Aula" type="Aggregation" sourceCardinality="1..1" targetCardinality="0..*" collectionType="List&lt;Aula&gt;"/>
+    <HasRelation name="persistenza" source="service.GestoreDocenti" target="persistence.Persistenza" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <UseRelation source="persistence.PersistenzaSuFile" target="model.Archivio" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="archivio" source="service.GestorePrenotazioni" target="model.Archivio" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <UseRelation source="service.GestoreAule" target="model.Aula" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="conflittiAula" source="service.SovrapposizioneException" target="model.Prenotazione" type="Aggregation" sourceCardinality="1..1" targetCardinality="0..*" collectionType="List&lt;Prenotazione&gt;"/>
   </ClassDiagramRelations>
 </ClassDiagram>
