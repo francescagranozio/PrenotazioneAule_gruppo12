@@ -1,23 +1,59 @@
+/**
+ * @file SovrapposizioneException.java
+ * @brief Eccezione per le prenotazioni in conflitto.
+ */
 package service;
 
 
 import java.util.List;
 import model.Prenotazione;
+/**
+ * @brief Segnala che una o più prenotazioni da registrare si sovrappongono a
+ * prenotazioni già presenti.
+ *
+ * I conflitti sono separati tra quelli relativi all'aula e quelli relativi al
+ * docente, così l'interfaccia può indicare all'utente se il conflitto riguarda
+ * l'aula, il docente o entrambi.
+ */
 
 public class SovrapposizioneException extends Exception{
 
-    private List<Prenotazione> conflittiAula;
+    private List<Prenotazione> conflittiAula; ///< Prenotazioni esistenti in conflitto per l'aula.
 
-    private List<Prenotazione> conflittiDocente;
+
+    private List<Prenotazione> conflittiDocente; ///< Prenotazioni esistenti in conflitto per il docente.
+    /**
+     * @brief Crea l'eccezione con il messaggio e le prenotazioni in conflitto.
+     *
+     * @param[in] messaggio Descrizione del conflitto.
+     * @param[in] conflittiAula Prenotazioni esistenti nella stessa aula che si
+     * sovrappongono.
+     * @param[in] conflittiDocente Prenotazioni esistenti dello stesso docente
+     * che si sovrappongono.
+     *
+     * @pre conflittiAula != null, conflittiDocente != null e almeno una delle
+     * due liste non è vuota
+     */
 
     public SovrapposizioneException(String messaggio, List<Prenotazione> conflittiAula, List<Prenotazione> conflittiDocente) {
         super(messaggio);
     }
 
+    /**
+     * @brief Restituisce le prenotazioni in conflitto per l'aula.
+     *
+     * @return Una lista non modificabile, eventualmente vuota.
+     */
+
     public List<Prenotazione> getConflittiAula() {
         throw new UnsupportedOperationException("Not supported yet.");
     }
 
+   /**
+     * @brief Restituisce le prenotazioni in conflitto per il docente.
+     *
+     * @return Una lista non modificabile, eventualmente vuota.
+     */
     public List<Prenotazione> getConflittiDocente() {
         throw new UnsupportedOperationException("Not supported yet.");
     }
