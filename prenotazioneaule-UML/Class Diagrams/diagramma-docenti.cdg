@@ -2,20 +2,21 @@
 
 <ClassDiagram name="diagramma-aule">
   <ClassDiagramComponents>
-    <Class name="Docente" package="model" visibility="public" xPosition="866.0" yPosition="495.0">
+    <Class name="Docente" package="model" visibility="public" xPosition="1092.0" yPosition="494.0">
       <Fields>
         <Field name="email" type="String" visibility="private"/>
         <Field name="nome" type="String" visibility="private"/>
         <Field name="cognome" type="String" visibility="private"/>
         <Field name="eliminato" type="boolean" visibility="private"/>
       </Fields>
-      <Constructors/>
-      <Methods>
-        <Method name="Docente" returnType="void" visibility="public">
+      <Constructors>
+        <Constructor visibility="public">
           <Argument type="String" name="email"/>
           <Argument type="String" name="nome"/>
           <Argument type="String" name="cognome"/>
-        </Method>
+        </Constructor>
+      </Constructors>
+      <Methods>
         <Method name="getEmail" returnType="String" visibility="public"/>
         <Method name="setEmail" returnType="void" visibility="public">
           <Argument type="String" name="email"/>
@@ -37,19 +38,20 @@
         </Method>
       </Methods>
     </Class>
-    <Class name="GestoreDocenti" package="service" visibility="public" xPosition="62.0" yPosition="302.0">
+    <Class name="GestoreDocenti" package="service" visibility="public" xPosition="115.0" yPosition="423.0">
       <Fields>
         <Field name="archivio" type="Archivio" visibility="private"/>
         <Field name="persistenza" type="Persistenza" visibility="private"/>
         <Field name="consultazione" type="ConsultazionePrenotazioni" visibility="private"/>
       </Fields>
-      <Constructors/>
-      <Methods>
-        <Method name="GestoreDocenti" returnType="void" visibility="public">
+      <Constructors>
+        <Constructor visibility="public">
           <Argument type="Archivio" name="archivio"/>
           <Argument type="Persistenza" name="persistenza"/>
           <Argument type="ConsultazionePrenotazioni" name="consultazione"/>
-        </Method>
+        </Constructor>
+      </Constructors>
+      <Methods>
         <Method name="modifica" returnType="void" visibility="public">
           <Argument type="Docente" name="docente"/>
           <Argument type="Docente" name="nuoviDati"/>

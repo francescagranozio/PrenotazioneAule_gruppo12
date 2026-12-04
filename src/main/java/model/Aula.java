@@ -1,18 +1,15 @@
 package model;
 
-public class Aula {
+import java.io.Serializable;
 
-    private String codice;
+    public class Aula implements Serializable {
 
-    private String nome;
-
-    private String edificio;
-
-    private int piano;
-
-    private int capienza;
-
-    private boolean eliminata;
+        private String codice;
+        private String nome;
+        private String edificio;
+        private int piano;
+        private int capienza;
+        private boolean eliminata;
 
     public Aula(String codice, String nome, String edificio, int piano, int capienza) {
     }
@@ -50,13 +47,11 @@ public class Aula {
     }
 
     public String getEdificio() {
-        return edificio;
+        throw new UnsupportedOperationException("Not supported yet.");
     }
 
     public void setEdificio(String edificio) {
-        this.edificio = edificio;
     }
-    
     
     public void setEliminata(boolean eliminata) {
     }

@@ -9,9 +9,12 @@ public class PersistenzaSuFile implements Persistenza {
     public PersistenzaSuFile(String percorsoFile) {
     }
 
+    @Override
     public void salva(Archivio archivio) {
+        throw new UnsupportedOperationException("Not supported yet.");
     }
 
+    @Override
     public Archivio carica() {
         throw new UnsupportedOperationException("Not supported yet.");
     }

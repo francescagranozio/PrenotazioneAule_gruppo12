@@ -1,6 +1,7 @@
 package model;
+import java.io.Serializable;
 
-public class Docente implements Comparable<Docente>{
+public class Docente implements Comparable<Docente>, Serializable{
 
     private String email;
 
@@ -10,13 +11,11 @@ public class Docente implements Comparable<Docente>{
 
     private boolean eliminato;
 
-    public void Docente(String email, String nome, String cognome) {
+    public Docente(String email, String nome, String cognome) {
     }
 
     public String getEmail() {
-
-        return null;
-
+        throw new UnsupportedOperationException("Not supported yet.");
     }
 
     public void setEmail(String email) {
@@ -42,7 +41,9 @@ public class Docente implements Comparable<Docente>{
 
     public void setEliminato(boolean eliminato) {
     }
-    
+    private void verificaDatiDocente(Docente docente) {
+        throw new UnsupportedOperationException("Not supported yet.");
+    }
     
 
     @Override

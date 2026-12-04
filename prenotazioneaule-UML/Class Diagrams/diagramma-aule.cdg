@@ -56,6 +56,30 @@
         <Method name="getAule" returnType="List&lt;Aula&gt;" visibility="public"/>
         <Method name="getDocenti" returnType="List&lt;Docente&gt;" visibility="public"/>
         <Method name="getPrenotazioni" returnType="List&lt;Prenotazione&gt;" visibility="public"/>
+        <Method name="aggiungiAula" returnType="void" visibility="public">
+          <Argument type="Aula" name="aula"/>
+        </Method>
+        <Method name="rimuoviAula" returnType="void" visibility="public">
+          <Argument type="Aula" name="aula"/>
+        </Method>
+        <Method name="aggiungiDocente" returnType="void" visibility="public">
+          <Argument type="Docente" name="docente"/>
+        </Method>
+        <Method name="rimuoviDocente" returnType="void" visibility="public">
+          <Argument type="Docente" name="docente"/>
+        </Method>
+        <Method name="aggiungiPrenotazione" returnType="void" visibility="public">
+          <Argument type="Prenotazione" name="p"/>
+        </Method>
+        <Method name="rimuoviPrenotazione" returnType="void" visibility="public">
+          <Argument type="Prenotazione" name="p"/>
+        </Method>
+        <Method name="aggiungiPrenotazioni" returnType="void" visibility="public">
+          <Argument type="List&lt;Prenotazione&gt;" name="prenotazioni"/>
+        </Method>
+        <Method name="rimuoviPrenotazioni" returnType="void" visibility="public">
+          <Argument type="List&lt;Prenotazione&gt;" name="prenotazioni"/>
+        </Method>
       </Methods>
     </Class>
     <Class name="PersistenzaSuFile" package="persistence" visibility="public" xPosition="449.0" yPosition="197.0">
@@ -111,6 +135,9 @@
         <Method name="verificaUnicitaCodice" returnType="void" visibility="private">
           <Argument type="String" name="codice"/>
           <Argument type="Aula" name="esclusa"/>
+        </Method>
+        <Method name="verificaDatiAula" returnType="void" visibility="private">
+          <Argument type="Aula" name="aula"/>
         </Method>
       </Methods>
     </Class>

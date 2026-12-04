@@ -12,7 +12,7 @@ public class GestoreDocenti {
 
     private ConsultazionePrenotazioni consultazione;
 
-    public void GestoreDocenti(Archivio archivio, Persistenza persistenza, ConsultazionePrenotazioni consultazione) {
+    public GestoreDocenti(Archivio archivio, Persistenza persistenza, ConsultazionePrenotazioni consultazione) {
     }
 
     public void modifica(Docente docente, Docente nuoviDati) {

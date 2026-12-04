@@ -42,4 +42,7 @@ public class GestoreAule {
 
     private void verificaUnicitaCodice(String codice, Aula esclusa) {
     }
+    private void verificaDatiAula(Aula aula) {
+        throw new UnsupportedOperationException("Not supported yet.");
+    }
 }
