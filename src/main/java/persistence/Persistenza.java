@@ -14,8 +14,6 @@ import model.Archivio;
  * un'implementazione concreta: il formato e il supporto di memorizzazione
  * possono cambiare senza modificare i gestori.
  */
-
-
 public interface Persistenza {
     
     /**
@@ -32,8 +30,6 @@ public interface Persistenza {
      * @post Se il metodo termina normalmente, i dati salvati corrispondono
      * al contenuto dell'archivio.
      */
-
-
     public void salva(Archivio archivio) throws PersistenzaException;
 
     /**
@@ -48,7 +44,5 @@ public interface Persistenza {
      * @post I dati memorizzati non vengono modificati, anche in caso
      * di errore durante il caricamento.
      */
-
-
     public Archivio carica() throws PersistenzaException;
 }
