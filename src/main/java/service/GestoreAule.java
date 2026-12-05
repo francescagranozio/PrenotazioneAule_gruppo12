@@ -16,6 +16,9 @@ import persistence.*;
  *
  * Gli spazi iniziali e finali dei codici e dei valori di ricerca non vengono
  * considerati, né nella validazione né nei confronti.
+ * 
+ * I metodi che restituiscono liste restituiscono una lista vuota
+ * in assenza di risultati, mai null.
  */
 
 public class GestoreAule {
@@ -46,16 +49,17 @@ public class GestoreAule {
      *
      * @param[in] aula L'aula da registrare.
      *
-     * @throws DatiNonValidiException Se un campo obbligatorio è vuoto o la
-     * capienza non è un intero positivo.
+     * @throws DatiNonValidiException Se codice, nome o edificio sono
+     * null, vuoti o contengono soltanto spazi, oppure se la capienza
+     * è minore o uguale a zero.
      * @throws DuplicatoException Se il codice è già usato da un'altra aula,
      * anche eliminata, senza distinzione tra maiuscole e minuscole.
      * @throws PersistenzaException Se il salvataggio fallisce; in questo caso
      * l'aula non viene registrata.
      *
      * @pre aula != null
-     * @post Se il metodo termina normalmente, l'aula è presente nell'archivio
-     * e l'archivio è stato salvato.
+     * @pre L'aula non è già registrata e non è marcata come eliminata.
+     * @post L'aula è presente nell'archivio e l'archivio è stato salvato.
      */
 
 
@@ -82,9 +86,39 @@ public class GestoreAule {
      * @post Se il metodo termina normalmente, aula ha i valori di nuoviDati e
      * l'archivio è stato salvato.
      */
-
     public void modifica(Aula aula, Aula nuoviDati) throws DatiNonValidiException, DuplicatoException, PersistenzaException {
     }
+    
+    
+        /**
+     * @brief Verifica la validità dei nuovi dati di un'aula registrata.
+     *
+     * Controlla la validità dei dati e l'unicità del nuovo codice
+     * identificativo, senza modificare l'aula o l'archivio.
+     *
+     * È utilizzato prima dell'eventuale richiesta di conferma della
+     * modifica di un'aula con prenotazioni future o in corso.
+     *
+     * @param[in] aula L'aula da modificare.
+     * @param[in] nuoviDati Oggetto che contiene i nuovi valori dei campi.
+     *
+     * @throws DatiNonValidiException Se codice, nome o edificio sono
+     * null, vuoti o contengono soltanto spazi, oppure se la capienza
+     * è minore o uguale a zero.
+     * @throws DuplicatoException Se il nuovo codice è già utilizzato
+     * da un'altra aula, anche eliminata, senza distinzione tra
+     * maiuscole e minuscole.
+     *
+     * @pre aula != null e nuoviDati != null
+     * @pre L'aula è registrata e non eliminata.
+     *
+     * @post L'aula, i nuovi dati e l'archivio rimangono invariati,
+     * anche in caso di eccezione.
+     */
+    public void verificaModifica(Aula aula, Aula nuoviDati) throws DatiNonValidiException, DuplicatoException {
+    }
+    
+    
         /**
      * @brief Elimina un'aula e salva l'archivio.
      *
@@ -103,19 +137,21 @@ public class GestoreAule {
      * @post Se il metodo termina normalmente, l'aula non compare più tra le
      * aule restituite da getAule().
      */
-
     public void elimina(Aula aula)throws OperazioneNonConsentitaException, PersistenzaException{
     }
+    
+    
+    
      /**
      * @brief Restituisce le aule registrate.
      *
      * @return Le aule non eliminate.
      */
-
-
     public List<Aula> getAule() {
         throw new UnsupportedOperationException("Not supported yet.");
     }
+    
+    
     /**
      * @brief Cerca le aule il cui nome contiene una sequenza di caratteri.
      *
@@ -129,11 +165,11 @@ public class GestoreAule {
      * @throws DatiNonValidiException Se nome è null, vuoto o contiene solo
      * spazi.
      */
-
-
     public List<Aula> cercaPerNome(String nome)  throws DatiNonValidiException  {
         throw new UnsupportedOperationException("Not supported yet.");
     }
+    
+    
      /**
      * @brief Cerca le aule con capienza almeno pari a un valore minimo.
      *
@@ -147,11 +183,11 @@ public class GestoreAule {
      * @throws DatiNonValidiException Se capienzaMinima non è un intero
      * positivo.
      */
-
-
     public List<Aula> cercaPerCapienzaMinima(int capienzaMinima)throws DatiNonValidiException{
         throw new UnsupportedOperationException("Not supported yet.");
     }
+    
+    
         /**
      * @brief Cerca l'aula con un dato codice identificativo.
      *
@@ -166,11 +202,12 @@ public class GestoreAule {
      * @throws DatiNonValidiException Se codice è null, vuoto o contiene solo
      * spazi.
      */
-
-
     public Aula cercaPerCodice(String codice) throws DatiNonValidiException {
         throw new UnsupportedOperationException("Not supported yet.");
     }
+    
+    
+    
      /**
      * @brief Verifica che un codice non sia già usato da un'altra aula.
      *
@@ -184,11 +221,11 @@ public class GestoreAule {
      * @throws DuplicatoException Se un'aula diversa da esclusa ha già quel
      * codice.
      */
-
- 
-
     private void verificaUnicitaCodice(String codice, Aula esclusa) {
     }
+    
+    
+    
       /**
      * @brief Verifica la validità dei dati di un'aula.
      *
@@ -200,7 +237,6 @@ public class GestoreAule {
      *
      * @throws DatiNonValidiException Se uno dei dati non è valido.
      */
-
     private void verificaDatiAula(Aula aula) throws DatiNonValidiException  {
         throw new UnsupportedOperationException("Not supported yet.");
     }

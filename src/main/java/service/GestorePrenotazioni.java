@@ -197,6 +197,8 @@ public class GestorePrenotazioni {
     private List<Prenotazione> generaOccorrenze(Prenotazione prima, LocalDate dataTermine) {
         throw new UnsupportedOperationException("Not supported yet.");
     }
+    
+    
         /**
      * @brief Verifica che le nuove prenotazioni non si sovrappongano a quelle
      * presenti nell'archivio.
@@ -211,7 +213,6 @@ public class GestorePrenotazioni {
      * @throws SovrapposizioneException Se c'è almeno un conflitto; l'eccezione
      * riporta tutti i conflitti, separati per aula e per docente.
      */
-
-    private void verificaSovrapposizioni(List<Prenotazione> nuove) {
+    private void verificaSovrapposizioni(List<Prenotazione> nuove) throws SovrapposizioneException {
     }
 }
