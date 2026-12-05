@@ -25,19 +25,13 @@ import java.time.LocalDateTime;
  */
 public class Prenotazione implements Serializable {
 
-    private Aula aula;                  ///< Aula prenotata.
-
-    private Docente docente;            ///< Docente responsabile dell'attività.
-
-    private TipoAttivita tipo;          ///< Tipo di attività.
-
-    private String denominazione;       ///< Denominazione dell'attività (nome del corso, titolo del seminario...).
-
-    private LocalDateTime inizio;       ///< Data e ora di inizio.
-
-    private LocalDateTime fine;         ///< Data e ora di fine.
-
-    private SerieRicorrente serie;      ///< Serie di appartenenza, null per una prenotazione singola.
+    private Aula aula;                  
+    private Docente docente;            
+    private TipoAttivita tipo;          
+    private String denominazione;       
+    private LocalDateTime inizio;       
+    private LocalDateTime fine;         
+    private SerieRicorrente serie;      
 
     /**
      * @brief Crea una prenotazione inizialmente non associata a una serie.
@@ -61,6 +55,8 @@ public class Prenotazione implements Serializable {
     }
 
     /**
+     * @brief Restituisce l'aula prenotata
+     * 
      * @return L'oggetto Aula associato alla prenotazione.
      */
     public Aula getAula() {
@@ -68,6 +64,8 @@ public class Prenotazione implements Serializable {
     }
 
     /**
+     * @brief Restituisce il docente responsabile dell'attività.
+     * 
      * @return L'oggetto Docente responsabile dell'attività prenotata.
      */
     public Docente getDocente() {
@@ -75,6 +73,8 @@ public class Prenotazione implements Serializable {
     }
 
     /**
+     * @brief Restituisce il tipo di attività.
+     * 
      * @return Il tipo di attività per cui è stata effettuata la prenotazione.
      */
     public TipoAttivita getTipo() {
@@ -82,6 +82,8 @@ public class Prenotazione implements Serializable {
     }
 
     /**
+     * @brief Restituisce la denominazione dell'attività.
+     * 
      * @return La denominazione dell'attività prenotata.
      */
     public String getDenominazione() {
@@ -89,22 +91,28 @@ public class Prenotazione implements Serializable {
     }
 
     /**
-     * @return La data e l'ora di inizio della prenotazione, incluse
-     * nell'intervallo temporale.
+     * @brief Restituisce la data e l'ora di inizio.
+     * 
+     * @return L'istante di inizio della prenotazione,
+     * incluso nell'intervallo temporale.
      */
     public LocalDateTime getInizio() {
         throw new UnsupportedOperationException("Not supported yet.");
     }
 
     /**
-     * @return La data e l'ora di fine della prenotazione, escluse
-     * dall'intervallo temporale.
+     * @brief Restituisce la data e l'ora di fine.
+     * 
+     * @return L'istante di fine della prenotazione,
+     * escluso dall'intervallo temporale.
      */
     public LocalDateTime getFine() {
         throw new UnsupportedOperationException("Not supported yet.");
     }
 
     /**
+     * @brief Restituisce la serie ricorrente di appartenenza.
+     * 
      * @return La serie ricorrente di appartenenza, oppure null se la
      * prenotazione non è associata ad alcuna serie.
      */

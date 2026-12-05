@@ -17,23 +17,22 @@ import java.io.Serializable;
  * persistence::Persistenza.
  *
  * I getter restituiscono liste non modificabili: per aggiungere o rimuovere
- * elementi si utilizzano i metodi di aggiunta e rimozione dell'archivio. Gli
- * oggetti contenuti nelle liste rimangono modificabili, ma le modifiche ai dati
- * registrati devono essere coordinate dai gestori.
+ * elementi si utilizzano i metodi di aggiungi e rimuovi. Gli
+ * oggetti contenuti nelle liste possono essere modificabili.
+ * Le modifiche agli oggetti registrati devono essere coordinate dai gestori del package service.
  *
  * @invariant Le liste di aule, docenti e prenotazioni non sono mai null.
  */
 public class Archivio implements Serializable {
 
-    private List<Aula> aule; ///< Aule registrate, comprese quelle eliminate conservate nello storico.
-    private List<Docente> docenti; ///< Docenti registrati, compresi quelli eliminati conservati nello storico.
-    private List<Prenotazione> prenotazioni;///< Tutte le prenotazioni: future, in corso e concluse.
+    private List<Aula> aule; 
+    private List<Docente> docenti; 
+    private List<Prenotazione> prenotazioni;
 
     /**
      * @brief Crea un archivio vuoto.
      *
-     * @post Le liste di aule, docenti e prenotazioni sono inizializzate e
-     * vuote.
+     * @post Le liste di aule, docenti e prenotazioni sono inizializzate e vuote.
      */
     public Archivio() {
     }
@@ -41,9 +40,9 @@ public class Archivio implements Serializable {
     /**
      * @brief Restituisce tutte le aule presenti nell'archivio.
      *
-     * @return Una lista non modificabile di tutte le aule, comprese quelle
-     * eliminate. La lista è vuota se non sono presenti aule.
-     */
+     * @return Una lista non modificabile delle aule registrate, comprese quelle eliminate conservate nello storico.
+     * La lista è vuota se non sono presenti aule.
+     * */
     public List<Aula> getAule() {
         throw new UnsupportedOperationException("Not supported yet.");
     }
@@ -51,8 +50,8 @@ public class Archivio implements Serializable {
     /**
      * @brief Restituisce tutti i docenti presenti nell'archivio.
      *
-     * @return Una lista non modificabile di tutti i docenti, compresi quelli
-     * eliminati. La lista è vuota se non sono presenti docenti.
+     * @return Una lista non modificabile dei docenti registrati, compresi quelli eliminati conservati nello storico.
+     * La lista è vuota se non presenti docenti.
      */
     public List<Docente> getDocenti() {
         throw new UnsupportedOperationException("Not supported yet.");
@@ -96,7 +95,7 @@ public class Archivio implements Serializable {
      *
      * @pre aula != null
      * @pre L'aula è presente nell'archivio.
-     * @pre Nessuna prenotazione presente nell'archivio è associata all'aula.
+     * @pre All'aula non è associata alcuna prenotazione
      *
      * @post L'aula non è più presente nell'archivio.
      */
@@ -124,15 +123,13 @@ public class Archivio implements Serializable {
     /**
      * @brief Rimuove definitivamente un docente dall'archivio.
      *
-     * Va usato solo per i docenti senza prenotazioni associate. Un docente con
-     * prenotazioni concluse non va rimosso ma marcato come eliminato con
-     * Docente::setEliminato, in modo da conservarne i dati nello storico.
+     * Un docente con prenotazioni concluse non deve essere rimosso,ma marcato come eliminato mediante Docente: :setEliminato.
      *
      * @param[in] docente Il docente da rimuovere.
      *
      * @pre docente != null
      * @pre Il docente è presente nell'archivio.
-     * @pre Nessuna prenotazione presente nell'archivio è associata al docente.
+     * @pre Al docente non è associata alcuna prenotazione
      *
      * @post Il docente non è più presente nell'archivio.
      */
@@ -148,8 +145,8 @@ public class Archivio implements Serializable {
      *
      * @param[in] p La prenotazione da aggiungere.
      *
-     * * @pre p != null
-     * @pre L'oggetto p non è già presente nell'archivio.
+     * @pre p != null
+     * @pre La prenotazione non è già presente nell'archivio.
      *
      * @post La prenotazione è presente nell'archivio.
      */
@@ -159,9 +156,6 @@ public class Archivio implements Serializable {
 
     /**
      * @brief Rimuove una prenotazione dall'archivio.
-     *
-     * Il controllo delle condizioni che consentono la cancellazione è
-     * responsabilità di service::GestorePrenotazioni.
      *
      * @param[in] p La prenotazione da rimuovere.
      *
@@ -183,7 +177,8 @@ public class Archivio implements Serializable {
      * @param[in] prenotazioni Le prenotazioni da aggiungere.
      *
      * @pre prenotazioni != null
-     * @pre La lista non contiene elementi null né oggetti duplicati.
+     * @pre La lista non contiene elementi null.
+     * @pre La lista non contiene riferimenti duplicati alla stessa prenotazione.
      * @pre Nessuna delle prenotazioni indicate è già presente nell'archivio.
      *
      * @post Tutte le prenotazioni indicate sono presenti nell'archivio.
