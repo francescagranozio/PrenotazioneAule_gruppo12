@@ -19,7 +19,7 @@ import java.time.LocalDate;
  */
 public class SerieRicorrente implements Serializable {
 
-    private LocalDate dataTermine; ///< Ultima data in cui può iniziare un'occorrenza (inclusa).
+    private LocalDate dataTermine;
 
     /**
      * @brief Crea una serie ricorrente.
@@ -34,6 +34,8 @@ public class SerieRicorrente implements Serializable {
     }
 
     /**
+     * @brief Restituisce la data di termine della ricorrenza.
+     *
      * @return La data di termine della ricorrenza, inclusa, entro la quale
      * possono iniziare le occorrenze settimanali della serie.
      */

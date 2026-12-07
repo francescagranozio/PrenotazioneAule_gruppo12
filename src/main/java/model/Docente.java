@@ -25,10 +25,11 @@ import java.io.Serializable;
  */
 public class Docente implements Comparable<Docente>, Serializable {
 
-    private String email;       
-    private String nome;       
-    private String cognome;     
-    private boolean eliminato;  
+    private String email;
+    private String nome;
+    private String cognome;
+    private boolean eliminato;
+
     /**
      * @brief Crea un nuovo docente non eliminato.
      *
@@ -44,7 +45,7 @@ public class Docente implements Comparable<Docente>, Serializable {
 
     /**
      * @brief Restituisce l'indirizzo e-mail istituzionale del docente.
-     * 
+     *
      * @return L'indirizzo e-mail istituzionale del docente.
      */
     public String getEmail() {
@@ -61,7 +62,7 @@ public class Docente implements Comparable<Docente>, Serializable {
 
     /**
      * @brief Restituisce il nome del docente.
-     * 
+     *
      * @return Il nome del docente.
      */
     public String getNome() {
@@ -78,7 +79,7 @@ public class Docente implements Comparable<Docente>, Serializable {
 
     /**
      * @brief Restituisce il cognome del docente.
-     * 
+     *
      * @return Il cognome del docente.
      */
     public String getCognome() {
@@ -95,7 +96,7 @@ public class Docente implements Comparable<Docente>, Serializable {
 
     /**
      * @brief Indica lo stato di eliminazione logica del docente.
-     * 
+     *
      * @return true se il docente è marcato come eliminato logicamente, false
      * altrimenti.
      */

@@ -21,12 +21,12 @@ import java.io.Serializable;
  */
 public class Aula implements Serializable {
 
-    private String codice;      
-    private String nome;        
-    private String edificio;    
-    private int piano;          
-    private int capienza;       
-    private boolean eliminata;  
+    private String codice;
+    private String nome;
+    private String edificio;
+    private int piano;
+    private int capienza;
+    private boolean eliminata;
 
     /**
      * @brief Crea una nuova aula non eliminata.
@@ -62,7 +62,7 @@ public class Aula implements Serializable {
 
     /**
      * @brief Restituisce il nome dell'aula.
-     * 
+     *
      * @return Il nome dell'aula.
      */
     public String getNome() {
@@ -79,7 +79,7 @@ public class Aula implements Serializable {
 
     /**
      * @brief Restituisce il piano in cui si trova l'aula.
-     * 
+     *
      * @return Il piano dell'edificio in cui si trova l'aula.
      */
     public int getPiano() {
@@ -96,7 +96,7 @@ public class Aula implements Serializable {
 
     /**
      * @brief Restituisce la capienza dell'aula.
-     * 
+     *
      * @return Il numero massimo di posti dell'aula.
      */
     public int getCapienza() {
@@ -113,7 +113,7 @@ public class Aula implements Serializable {
 
     /**
      * @brief Indica lo stato di eliminazione logica dell'aula.
-     * 
+     *
      * @return true se l'aula è marcata come eliminata logicamente, false
      * altrimenti.
      */
@@ -123,7 +123,7 @@ public class Aula implements Serializable {
 
     /**
      * @brief Restituisce l'edificio in cui si trova l'aula.
-     * 
+     *
      * @return Il nome dell'edificio.
      */
     public String getEdificio() {

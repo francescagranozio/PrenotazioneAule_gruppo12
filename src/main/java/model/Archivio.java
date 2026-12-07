@@ -17,22 +17,23 @@ import java.io.Serializable;
  * persistence::Persistenza.
  *
  * I getter restituiscono liste non modificabili: per aggiungere o rimuovere
- * elementi si utilizzano i metodi di aggiungi e rimuovi. Gli
- * oggetti contenuti nelle liste possono essere modificabili.
- * Le modifiche agli oggetti registrati devono essere coordinate dai gestori del package service.
+ * elementi si utilizzano i metodi di aggiungi e rimuovi. Gli oggetti contenuti
+ * nelle liste possono essere modificabili. Le modifiche agli oggetti registrati
+ * devono essere coordinate dai gestori del package service.
  *
  * @invariant Le liste di aule, docenti e prenotazioni non sono mai null.
  */
 public class Archivio implements Serializable {
 
-    private List<Aula> aule; 
-    private List<Docente> docenti; 
+    private List<Aula> aule;
+    private List<Docente> docenti;
     private List<Prenotazione> prenotazioni;
 
     /**
      * @brief Crea un archivio vuoto.
      *
-     * @post Le liste di aule, docenti e prenotazioni sono inizializzate e vuote.
+     * @post Le liste di aule, docenti e prenotazioni sono inizializzate e
+     * vuote.
      */
     public Archivio() {
     }
@@ -40,9 +41,11 @@ public class Archivio implements Serializable {
     /**
      * @brief Restituisce tutte le aule presenti nell'archivio.
      *
-     * @return Una lista non modificabile delle aule registrate, comprese quelle eliminate conservate nello storico.
-     * La lista è vuota se non sono presenti aule.
-     * */
+     * @return Una lista non modificabile delle aule registrate, comprese quelle
+     * eliminate conservate nello storico. La lista è vuota se non sono presenti
+     * aule.
+     *
+     */
     public List<Aula> getAule() {
         throw new UnsupportedOperationException("Not supported yet.");
     }
@@ -50,8 +53,9 @@ public class Archivio implements Serializable {
     /**
      * @brief Restituisce tutti i docenti presenti nell'archivio.
      *
-     * @return Una lista non modificabile dei docenti registrati, compresi quelli eliminati conservati nello storico.
-     * La lista è vuota se non presenti docenti.
+     * @return Una lista non modificabile dei docenti registrati, compresi
+     * quelli eliminati conservati nello storico. La lista è vuota se non
+     * presenti docenti.
      */
     public List<Docente> getDocenti() {
         throw new UnsupportedOperationException("Not supported yet.");
@@ -123,7 +127,8 @@ public class Archivio implements Serializable {
     /**
      * @brief Rimuove definitivamente un docente dall'archivio.
      *
-     * Un docente con prenotazioni concluse non deve essere rimosso,ma marcato come eliminato mediante Docente: :setEliminato.
+     * Un docente con prenotazioni concluse non deve essere rimosso,ma marcato
+     * come eliminato mediante Docente::setEliminato.
      *
      * @param[in] docente Il docente da rimuovere.
      *
@@ -178,7 +183,8 @@ public class Archivio implements Serializable {
      *
      * @pre prenotazioni != null
      * @pre La lista non contiene elementi null.
-     * @pre La lista non contiene riferimenti duplicati alla stessa prenotazione.
+     * @pre La lista non contiene riferimenti duplicati alla stessa
+     * prenotazione.
      * @pre Nessuna delle prenotazioni indicate è già presente nell'archivio.
      *
      * @post Tutte le prenotazioni indicate sono presenti nell'archivio.
