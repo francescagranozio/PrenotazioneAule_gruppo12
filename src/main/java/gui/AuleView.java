@@ -3,6 +3,7 @@
  * @brief Vista per la gestione delle aule.
  */
 package gui;
+
 import java.util.List;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
@@ -17,18 +18,17 @@ import model.Aula;
 /**
  * @brief Vista per la gestione delle aule.
  *
- * Mostra la lista delle aule, permette di cercarle scegliendo il
- * criterio (nome, codice o capienza minima) e contiene il form per
- * inserire, modificare ed eliminare un'aula.
+ * Mostra la lista delle aule, permette di cercarle scegliendo il criterio
+ * (nome, codice o capienza minima) e contiene il form per inserire, modificare
+ * ed eliminare un'aula.
  *
- * I controlli sono privati: AuleController legge e scrive i dati solo
- * tramite i metodi pubblici e registra le azioni con i metodi setOn...
- * La vista gestisce da sola gli aspetti di presentazione: copia nel
- * form l'aula selezionata e abilita Modifica ed Elimina solo quando
- * c'è una selezione.
+ * I controlli sono privati: AuleController legge e scrive i dati solo tramite i
+ * metodi pubblici e registra le azioni con i metodi setOn... La vista gestisce
+ * da sola gli aspetti di presentazione: copia nel form l'aula selezionata e
+ * abilita Modifica ed Elimina solo quando c'è una selezione.
  */
-
 public class AuleView {
+
     /**
      * @brief Criteri di ricerca delle aule.
      */
@@ -38,13 +38,11 @@ public class AuleView {
 
     private VBox root;
 
-    
     private ComboBox<Criterio> cmbCriterio;
     private TextField tfdValoreRicerca;
     private Button btnCerca;
     private Button btnMostraTutte;
 
-    
     private TableView<Aula> tblAule;
     private TableColumn<Aula, String> clmCodice;
     private TableColumn<Aula, String> clmNome;
@@ -52,7 +50,6 @@ public class AuleView {
     private TableColumn<Aula, String> clmPiano;
     private TableColumn<Aula, Integer> clmCapienza;
 
-    
     private TextField tfdCodice;
     private TextField tfdNome;
     private TextField tfdEdificio;
@@ -67,7 +64,7 @@ public class AuleView {
      * @brief Crea i controlli della vista e li dispone nel layout.
      */
     public AuleView() {
-        
+
     }
 
     /**
@@ -77,7 +74,6 @@ public class AuleView {
     public VBox getRoot() {
         return root;
     }
-
 
     /**
      * @brief Restituisce il criterio di ricerca scelto.
@@ -99,16 +95,15 @@ public class AuleView {
      * @brief Svuota il campo di ricerca.
      */
     public void svuotaRicerca() {
-        
-    }
 
+    }
 
     /**
      * @brief Mostra nella tabella le aule indicate.
      * @param[in] aule le aule da mostrare
      */
     public void mostraAule(List<Aula> aule) {
-        
+
     }
 
     /**
@@ -118,8 +113,6 @@ public class AuleView {
     public Aula getAulaSelezionata() {
         throw new UnsupportedOperationException("Not supported yet.");
     }
-
-    
 
     /**
      * @brief Restituisce il codice scritto nel form.
@@ -146,7 +139,8 @@ public class AuleView {
     }
 
     /**
-     * @brief Restituisce il piano scritto nel form, da convertire nel controller.
+     * @brief Restituisce il piano scritto nel form, da convertire nel
+     * controller.
      * @return il testo del campo
      */
     public String getPiano() {
@@ -154,7 +148,8 @@ public class AuleView {
     }
 
     /**
-     * @brief Restituisce la capienza scritta nel form, da convertire nel controller.
+     * @brief Restituisce la capienza scritta nel form, da convertire nel
+     * controller.
      * @return il testo del campo
      */
     public String getCapienza() {
@@ -165,7 +160,7 @@ public class AuleView {
      * @brief Svuota il form e toglie la selezione dalla tabella.
      */
     public void svuotaForm() {
-        
+
     }
 
     /**
@@ -173,7 +168,7 @@ public class AuleView {
      * @param[in] azione l'azione da eseguire
      */
     public void setOnCerca(EventHandler<ActionEvent> azione) {
-        
+
     }
 
     /**
@@ -181,7 +176,7 @@ public class AuleView {
      * @param[in] azione l'azione da eseguire
      */
     public void setOnMostraTutte(EventHandler<ActionEvent> azione) {
-        
+
     }
 
     /**
@@ -189,7 +184,7 @@ public class AuleView {
      * @param[in] azione l'azione da eseguire
      */
     public void setOnInserisci(EventHandler<ActionEvent> azione) {
-        
+
     }
 
     /**
@@ -197,7 +192,7 @@ public class AuleView {
      * @param[in] azione l'azione da eseguire
      */
     public void setOnModifica(EventHandler<ActionEvent> azione) {
-        
+
     }
 
     /**
@@ -205,7 +200,7 @@ public class AuleView {
      * @param[in] azione l'azione da eseguire
      */
     public void setOnElimina(EventHandler<ActionEvent> azione) {
-        
+
     }
 
     /**
@@ -213,7 +208,7 @@ public class AuleView {
      * @param[in] azione l'azione da eseguire
      */
     public void setOnAnnulla(EventHandler<ActionEvent> azione) {
-        
+
     }
-    
+
 }
