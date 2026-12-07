@@ -1,3 +1,5 @@
+package app;
+
 /**
  * @file App.java
  * @brief Punto di avvio dell'applicazione.
