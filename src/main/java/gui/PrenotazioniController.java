@@ -92,7 +92,7 @@ public class PrenotazioniController {
      *
      * Prima chiede conferma indicando quante occorrenze verranno
      * cancellate (getOccorrenzeFuture), poi mostra quante sono state
-     * cancellate veramente(valore restituito da cancellaOccorenzeFuture).
+     * cancellate veramente(valore restituito da cancellaOccorrenzeFuture).
      */
     private void cancellaSerie() {
     }

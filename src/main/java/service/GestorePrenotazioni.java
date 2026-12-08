@@ -194,7 +194,7 @@ public class GestorePrenotazioni {
      * @post Se non vi sono occorrenze future, il metodo restituisce zero e
      * l'archivio non viene modificato né salvato.
      */
-    public int cancellaOccorenzeFuture(Prenotazione p) throws OperazioneNonConsentitaException, PersistenzaException {
+    public int cancellaOccorrenzeFuture(Prenotazione p) throws OperazioneNonConsentitaException, PersistenzaException {
         throw new UnsupportedOperationException("Not supported yet.");
     }
 
