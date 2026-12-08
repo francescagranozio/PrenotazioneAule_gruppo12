@@ -1,0 +1,249 @@
+% 02-modello-statico.tex
+\section{Modello statico}\label{sec:statico}
+
+\subsection{Diagramma delle classi}\label{sec:classi}
+
+Abbiamo diviso il diagramma delle classi in due diagrammi distinti. Le classi della GUI sono tante e quasi tutte collegate ai service nello stesso modo: messe insieme alle altre, avrebbero reso il diagramma illeggibile. Per questo il primo diagramma riguarda il fulcro del sistema (model, service e persistence), il secondo l'interfaccia grafica e l'avvio (gui e app).
+
+La Figura\textasciitilde{}\ref{fig:cd01} riporta le classi dei package model, service e persistence, con i loro attributi, i costruttori, i metodi pubblici e le relazioni tra di esse. I metodi privati di validazione sono omessi. Quando un attributo è un riferimento a un'altra classe del diagramma, lo abbiamo rappresentato come associazione e non anche come attributo, per non riportarlo due volte.
+
+La Figura\textasciitilde{}\ref{fig:cd02} riporta i package gui e app. I file FXML sono indicati con lo stereotipo «fxml»: non sono classi Java e quindi non hanno attributi né metodi. Ognuno è collegato al proprio controller con una dipendenza etichettata fx:controller. Nei controller i campi e i metodi annotati con @FXML sono indicati con «FXML»; dei componenti iniettati abbiamo riportato solo i più significativi. I service compaiono senza dettagli, perché sono già descritti nella Figura\textasciitilde{}\ref{fig:cd01}.
+
+\begin{landscape}
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=\linewidth,height=0.8\textheight,keepaspectratio]{figure/CD01-model-service-persistence.pdf}
+  \caption{Diagramma delle classi dei package model, service e persistence}\label{fig:cd01}
+\linkdiagramma{https://github.com/francescagranozio/PrenotazioneAule_gruppo12/blob/master/docs/progettazione/diagrammi/CD01-model-service-persistence.svg}
+\end{figure}
+\end{landscape}
+
+\begin{landscape}
+\begin{figure}[p]
+  \centering
+  \includegraphics[width=\linewidth,height=0.8\textheight,keepaspectratio]{figure/CD02-gui-app.pdf}
+  \caption{Diagramma delle classi dei package gui e app}\label{fig:cd02}
+\linkdiagramma{https://github.com/francescagranozio/PrenotazioneAule_gruppo12/blob/master/docs/progettazione/diagrammi/CD02-gui-app.svg}
+\end{figure}
+\end{landscape}
+
+Le classi sono state individuate partendo dai requisiti. I sostantivi principali (aula, docente, prenotazione, ricorrenza) sono diventati le classi del dominio. Le operazioni richieste dall'utente sono state raggruppate in classi di servizio, una per ciascun tipo di dato da gestire. Per le prenotazioni le classi sono due: GestorePrenotazioni per le operazioni che le modificano e ConsultazionePrenotazioni per quelle di sola lettura, come spiegato nella sezione\textasciitilde{}\ref{sec:scelte}.
+
+\subsection{Descrizione delle classi}\label{sec:descrizione-classi}
+
+\sottotitolo{Package model}
+
+\textbf{Aula} rappresenta un'aula del dipartimento. Contiene codice, nome, edificio, piano e capienza, con i relativi metodi get e set, e il flag eliminata, di cui parliamo nella sezione\textasciitilde{}\ref{sec:scelte}. Non contiene controlli sui dati: la validità della capienza o l'unicità del codice sono verificate dal service, perché per controllare l'unicità bisogna conoscere tutte le altre aule.
+
+\textbf{Docente} rappresenta un docente responsabile delle attività prenotate, con e-mail istituzionale, nome, cognome e il flag eliminato. Implementa Comparable\textless Docente\textgreater: il metodo compareTo confronta i docenti per cognome e, a parità di cognome, per nome, senza distinguere tra maiuscole e minuscole. È questo il criterio usato per mostrare l'elenco dei docenti in ordine alfabetico.
+
+\textbf{Prenotazione} collega un'aula e un docente a un'attività. Gli attributi sono l'aula, il docente, il tipo di attività, la denominazione, la data e ora di inizio e di fine e l'eventuale serie ricorrente. Oltre ai metodi get offre due operazioni che dipendono solo dal suo intervallo di tempo:
+
+\begin{itemize}
+\item
+  getStato(LocalDateTime adesso), che restituisce FUTURA, IN\_CORSO o CONCLUSA a seconda dell'istante ricevuto;
+\item
+  siSovrappone(LocalDateTime inizio, LocalDateTime fine), che indica se la prenotazione si sovrappone, anche solo in parte, a un altro intervallo.
+\end{itemize}
+
+L'unico metodo che modifica una prenotazione dopo la creazione è setSerie, usato quando la si associa a una serie ricorrente.
+
+\textbf{SerieRicorrente} rappresenta una serie di prenotazioni settimanali e contiene soltanto la data di termine della ricorrenza. Tutte le occorrenze della stessa serie fanno riferimento allo stesso oggetto SerieRicorrente.
+
+\textbf{Archivio} contiene in memoria tre liste: aule, docenti e prenotazioni. Ha metodi per aggiungere e rimuovere ogni tipo di elemento, più aggiungiPrenotazioni e rimuoviPrenotazioni, che lavorano su più prenotazioni insieme e servono per le serie ricorrenti. I metodi getAule, getDocenti e getPrenotazioni restituiscono liste non modificabili: chi le riceve può leggerle, ma per cambiarle deve passare dai metodi dell'archivio. È l'oggetto che viene salvato su file.
+
+\textbf{TipoAttivita} e \textbf{StatoPrenotazione} sono due enumerazioni. La prima elenca i tipi di attività (LEZIONE, ESAME, SEMINARIO, ALTRO), la seconda i possibili stati di una prenotazione.
+
+Per quanto riguarda le relazioni, Prenotazione ha un'associazione verso Aula e una verso Docente, entrambe con molteplicità 1. Sono unidirezionali: la prenotazione conosce la propria aula e il proprio docente, ma un'aula non tiene l'elenco delle sue prenotazioni. Le prenotazioni di un'aula si ottengono filtrando l'archivio. Così non bisogna tenere allineati due elenchi. Prenotazione ha poi un'associazione 0..1 verso SerieRicorrente, mentre una serie può essere condivisa da più prenotazioni. Archivio ha un'associazione uno-a-molti con ciascuna delle tre entità.
+
+\sottotitolo{Package persistence}
+
+\textbf{Persistenza} è un'interfaccia con due metodi: salva(Archivio) e carica(). Entrambi possono lanciare PersistenzaException.
+
+\textbf{PersistenzaSuFile} implementa l'interfaccia usando la serializzazione Java. Riceve nel costruttore il percorso del file. Se al caricamento il file non esiste, restituisce un archivio vuoto. Al salvataggio scrive prima su un file temporaneo e poi lo sostituisce a quello dell'archivio.
+
+\textbf{PersistenzaException} rappresenta un errore di lettura o scrittura e conserva l'eccezione che l'ha causato.
+
+\sottotitolo{Package service}
+
+Le classi di questo package ricevono nel costruttore l'Archivio e gli altri oggetti che usano. Hanno tutte la stessa impostazione. I metodi che modificano l'archivio prima controllano i dati, poi applicano la modifica e salvano. Se il salvataggio fallisce, riportano l'archivio allo stato precedente. I metodi che restituiscono un elenco non restituiscono mai null: in assenza di risultati restituiscono una lista vuota.
+
+\textbf{GestoreAule} si occupa di inserimento, modifica, eliminazione e ricerca delle aule. I metodi pubblici sono aggiungi, modifica, verificaModifica, elimina, getAule, cercaPerNome, cercaPerCodice e cercaPerCapienzaMinima. I controlli sui campi e sull'unicità del codice sono nei metodi privati verificaDatiAula e verificaUnicitaCodice, usati sia dall'inserimento sia dalla modifica.
+
+\textbf{GestoreDocenti} ha lo stesso ruolo per i docenti, con i metodi aggiungi, modifica, elimina, getDocentiOrdinati, cercaPerCognome e cercaPerEmail. L'unicità riguarda l'indirizzo e-mail.
+
+\textbf{GestorePrenotazioni} gestisce l'inserimento e la cancellazione delle prenotazioni:
+
+\begin{itemize}
+\item
+  inserisciSingola registra una prenotazione singola;
+\item
+  inserisciRicorrente riceve la prima occorrenza e la data di termine, genera le occorrenze settimanali e le registra solo se nessuna è in conflitto;
+\item
+  cancella elimina una singola prenotazione futura;
+\item
+  getOccorrenzeFuture restituisce le occorrenze future della serie di una prenotazione;
+\item
+  cancellaOccorrenzeFuture le cancella e restituisce quante ne ha cancellate.
+\end{itemize}
+
+Riceve un Clock da cui legge l'istante corrente.
+
+\textbf{ConsultazionePrenotazioni} raccoglie le operazioni di sola lettura sulle prenotazioni:
+
+\begin{itemize}
+\item
+  l'elenco ordinato per data (getPrenotazioniOrdinate);
+\item
+  i filtri per aula e per docente;
+\item
+  la ricerca delle aule libere in una fascia oraria (cercaAuleDisponibili, in due versioni, con e senza capienza minima);
+\item
+  le prenotazioni non ancora concluse di un'aula o di un docente, che servono a decidere se si può eliminarli;
+\item
+  gli elenchi di aule e docenti da mostrare nei filtri, compresi quelli eliminati.
+\end{itemize}
+
+Anche questa classe riceve il Clock.
+
+Le \textbf{eccezioni} del package sono quattro:
+
+\begin{itemize}
+\item
+  DatiNonValidiException, per i dati mancanti o non validi;
+\item
+  DuplicatoException, per un codice o un'e-mail già usati;
+\item
+  OperazioneNonConsentitaException, per un'operazione vietata, come eliminare un'aula con prenotazioni future;
+\item
+  SovrapposizioneException, per una prenotazione in conflitto con altre.
+\end{itemize}
+
+Le ultime due contengono anche le prenotazioni che hanno causato il problema.
+
+Tra i service c'è una sola relazione: GestoreAule e GestoreDocenti usano ConsultazionePrenotazioni per sapere se un'aula o un docente ha prenotazioni non concluse.
+
+\sottotitolo{Package gui e app}
+
+Nel package gui ogni schermata è formata da un file FXML (la view) e da un controller.
+
+La \textbf{view} è un file FXML che descrive i componenti JavaFX della schermata e la loro disposizione. Ogni componente che il controller deve leggere o modificare ha un fx:id, e ogni pulsante indica con onAction il metodo del controller da chiamare. Il controller è indicato con fx:controller: quando il file viene caricato, FXMLLoader lo crea con il costruttore senza argomenti e inietta i componenti nei suoi campi annotati con @FXML. Ogni controller ha:
+
+\begin{itemize}
+\item
+  il metodo initialize(), chiamato da FXMLLoader dopo l'iniezione, che configura colonne delle tabelle, scelte delle ComboBox e abilitazione dei pulsanti;
+\item
+  il metodo pubblico inizializza(...), con cui riceve i service di cui ha bisogno, perché FXMLLoader non può passarli al costruttore;
+\item
+  un metodo privato annotato con @FXML per ogni azione dell'utente (inserisciAula, cercaAule, \dots) e il metodo pubblico aggiorna(), che ricarica l'elenco mostrato.
+\end{itemize}
+
+Il \textbf{controller} legge e scrive i componenti direttamente; le azioni chiamano i service e mostrano il risultato. I file FXML non contengono logica e i service non conoscono né i controller né i file FXML.
+
+Tre classi del package hanno un ruolo particolare:
+
+\begin{itemize}
+\item
+  FinestraPrincipaleController include le quattro schede con fx:include e riceve da FXMLLoader i loro controller; passa a ciascuno i service e, quando l'utente apre una scheda, chiama aggiorna() sul suo controller;
+\item
+  FormPrenotazioneController gestisce la finestra di inserimento di una prenotazione, che si apre sia dalla scheda delle prenotazioni sia da quella delle aule disponibili; il suo FXML viene caricato una sola volta e lo stesso controller è condiviso dalle due schede;
+\item
+  Avvisi contiene tre metodi statici per i messaggi all'utente: mostraErrore, mostraInfo e chiediConferma.
+\end{itemize}
+
+La classe \textbf{App} del package app estende Application di JavaFX. Nel metodo start crea i service, carica FinestraPrincipaleView.fxml e passa i service a FinestraPrincipaleController.
+
+\subsection{Scelte progettuali}\label{sec:scelte}
+
+\textbf{Eliminazione di aule e docenti.} Un'aula che ha ospitato delle lezioni non può semplicemente sparire, altrimenti le prenotazioni passate resterebbero senza aula. Per questo \emph{elimina} si comporta in modo diverso a seconda delle prenotazioni:
+
+\begin{itemize}
+\item
+  se l'aula ha prenotazioni future o in corso, l'eliminazione non è permessa;
+\item
+  se ha solo prenotazioni concluse, viene marcata come eliminata e resta nell'archivio per lo storico;
+\item
+  se non ne ha nessuna, viene rimossa davvero, e il suo codice si può riutilizzare.
+\end{itemize}
+
+Lo stesso vale per i docenti. Un'aula o un docente eliminati non compaiono più nelle ricerche né tra le scelte del form di prenotazione, ma si possono ancora selezionare nei filtri dell'elenco delle prenotazioni.
+
+\textbf{Modifica sullo stesso oggetto.} Quando si modificano i dati di un'aula, \emph{modifica} copia i nuovi valori nell'oggetto Aula già esistente invece di crearne uno nuovo. Le prenotazioni contengono un riferimento a quell'oggetto, quindi mostrano automaticamente i dati aggiornati senza dover essere toccate. Per le aule c'è anche verificaModifica, che controlla i nuovi dati senza applicarli. Il controller lo chiama prima di chiedere all'utente la conferma, che è richiesta quando l'aula ha prenotazioni non ancora concluse. Così l'utente non conferma una modifica che poi verrebbe rifiutata.
+
+\textbf{Serie ricorrenti.} Abbiamo scelto di non creare una classe diversa per le prenotazioni ricorrenti. Una serie è un insieme di normali oggetti Prenotazione, uno per settimana, che condividono lo stesso oggetto SerieRicorrente. Il vantaggio è che elenco, filtri, controllo delle sovrapposizioni e ricerca delle aule libere trattano tutte le prenotazioni allo stesso modo. Per cancellare una sola occorrenza basta rimuovere quella; per cancellare le occorrenze future si cercano quelle che puntano alla stessa serie. Prima di inserire una serie vengono controllate tutte le occorrenze: se anche una sola è in conflitto, non viene registrata nessuna.
+
+\textbf{Prenotazioni non modificabili.} Prenotazione non ha metodi set per aula, docente, orari o denominazione. Per cambiare una prenotazione la si cancella e se ne inserisce un'altra. Così ogni prenotazione presente nell'archivio è passata per tutti i controlli di GestorePrenotazioni, e non serve un metodo di modifica che li ripeta.
+
+\textbf{Stato calcolato.} Lo stato di una prenotazione cambia con il passare del tempo. Se lo memorizzassimo dovremmo aggiornarlo continuamente, per questo viene calcolato ogni volta da getStato a partire dall'istante corrente.
+
+\textbf{Prenotazioni consecutive.} siSovrappone considera l'istante di fine escluso dall'intervallo: una lezione che finisce alle 11:00 non si sovrappone a una che inizia alle 11:00. Lo stesso metodo è usato sia per i conflitti tra prenotazioni sia per la ricerca delle aule libere, quindi le due funzionalità non possono dare risultati diversi.
+
+\textbf{Lettura e scrittura separate.} Le operazioni che modificano le prenotazioni sono in GestorePrenotazioni, quelle di sola lettura in ConsultazionePrenotazioni. La consultazione serve in molti punti: nelle schede Prenotazioni e Aule disponibili, e nei gestori di aule e docenti quando si elimina qualcosa. Tenendola separata, queste classi non dipendono anche dalle operazioni di scrittura.
+
+\textbf{Eccezioni con dati.} Quando un inserimento fallisce per sovrapposizione, all'utente non basta sapere che c'è un conflitto: deve sapere con quale prenotazione. Per questo SovrapposizioneException contiene due liste, i conflitti dell'aula e quelli del docente, e OperazioneNonConsentitaException contiene le prenotazioni che bloccano l'operazione. Il controller può mostrarle senza dover ripetere la ricerca.
+
+\subsection{Coesione}\label{sec:coesione}
+
+Nella tabella si riportano, per ogni classe, il livello di coesione e il motivo per cui l'abbiamo assegnato.
+
+\begin{tabella}{>{\raggedright\arraybackslash}p{4.4cm} >{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}X}{\textbf{Classi} & \textbf{Livello di coesione} & \textbf{Descrizione} \\ \hline}
+Aula, Docente & Funzionale & Attributi e metodi riguardano solo i dati di una singola aula o di un singolo docente. \\ \hline
+Prenotazione & Funzionale & Oltre ai propri dati, offre solo le due operazioni che dipendono dal suo intervallo di tempo. \\ \hline
+SerieRicorrente & Funzionale & Identifica una serie e ne conserva la data di termine. \\ \hline
+TipoAttivita, StatoPrenotazione & Funzionale & Ciascuna definisce un insieme chiuso di valori. \\ \hline
+Archivio & Funzionale & Ha un solo compito: conservare in memoria i dati del sistema. \\ \hline
+Persistenza, PersistenzaSuFile & Funzionale & salva e carica servono insieme a rendere persistente l'archivio. \\ \hline
+GestoreAule, GestoreDocenti & Funzionale & Ogni classe gestisce un solo tipo di entità, e i suoi metodi condividono le stesse regole di validazione. \\ \hline
+GestorePrenotazioni & Funzionale & Tutti i metodi servono a inserire o cancellare prenotazioni nel rispetto delle stesse regole. \\ \hline
+ConsultazionePrenotazioni & Comunicazionale & I metodi fanno interrogazioni diverse (elenco, filtri, aule libere, prenotazioni non concluse), ma lavorano tutti sugli stessi dati: le prenotazioni dell'archivio e l'istante corrente. Dividerla in più classi non avrebbe portato vantaggi concreti. \\ \hline
+Eccezioni del package service & Funzionale & Ognuna rappresenta un solo tipo di errore. \\ \hline
+File FXML del package gui & Non applicabile & Non sono classi e non hanno metodi: descrivono solo i componenti di una schermata e la loro disposizione. \\ \hline
+Controller del package gui & Comunicazionale & Gestiscono le diverse azioni di una schermata lavorando sugli stessi componenti grafici e sugli stessi service. \\ \hline
+FinestraPrincipaleController, FormPrenotazioneController & Funzionale & Il primo collega le schede ai service e aggiorna la scheda selezionata, il secondo gestisce l'inserimento di una prenotazione. \\ \hline
+Avvisi & Logica & Raggruppa operazioni simili (mostrare un messaggio) usate in contesti diversi. L'abbiamo accettato perché i metodi sono tre, non hanno stato e permettono di non ripetere la costruzione dei messaggi in ogni controller. \\ \hline
+App & Temporale & Contiene le operazioni eseguite all'avvio del programma. È voluto: concentrare la creazione degli oggetti in un solo punto evita che le altre classi creino da sole le classi concrete che usano. \\ \hline
+\end{tabella}
+
+\subsection{Accoppiamento}\label{sec:accoppiamento}
+
+\begin{tabella}{>{\raggedright\arraybackslash}p{4.4cm} >{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}X}{\textbf{Classi} & \textbf{Livello di accoppiamento} & \textbf{Descrizione} \\ \hline}
+Prenotazione -- Aula, Docente & Per dati & La prenotazione conserva un riferimento all'aula e al docente e non usa la loro struttura interna. \\ \hline
+Service -- Archivio & Per dati & I service usano solo i metodi pubblici dell'archivio. Le liste che ricevono non sono modificabili, quindi non possono intervenire sulla sua struttura interna. \\ \hline
+Gestori -- Persistenza & Per dati & Passano solo l'archivio da salvare e conoscono l'interfaccia, non la classe concreta. \\ \hline
+GestoreAule, GestoreDocenti -- ConsultazionePrenotazioni & Per dati & Passano l'aula o il docente e ricevono l'elenco delle prenotazioni non concluse. \\ \hline
+Service -- Prenotazione & Per dati & siSovrappone riceve solo i due istanti da confrontare, getStato solo l'istante corrente. \\ \hline
+Controller -- file FXML & Per contenuto (confinato alla schermata) & FXMLLoader scrive direttamente nei campi privati \@FXML del controller, e il file FXML fa riferimento ai nomi dei suoi metodi. È un legame stretto, ma è imposto da JavaFX, viene verificato da FXMLLoader al caricamento e resta dentro la singola schermata: file FXML e controller formano un'unica unità, e nessun'altra classe accede ai componenti. \\ \hline
+Controller -- service & Per dati & Il controller passa entità o valori già convertiti e riceve un risultato oppure un'eccezione con i dati dell'errore. \\ \hline
+DisponibilitaController -- ConsultazionePrenotazioni & Per dati & La capienza minima è facoltativa. Invece di passare un parametro che dica se considerarla o no, abbiamo previsto due versioni di cercaAuleDisponibili, così il service non riceve informazioni di controllo. \\ \hline
+AuleController -- GestoreAule & Per dati & Il criterio di ricerca scelto dall'utente determina quale metodo chiamare (cercaPerNome, cercaPerCodice o cercaPerCapienzaMinima), invece di essere passato al gestore come parametro. \\ \hline
+FormPrenotazioneController -- GestoreAule, GestoreDocenti & Per timbro & Il controller riceve i due gestori interi, ma ne usa solo getAule e getDocentiOrdinati per riempire i menu del form. L'alternativa sarebbe passargli solo le liste, ma andrebbero ricaricate a ogni apertura del form. \\ \hline
+ConsultazionePrenotazioni -- Archivio & Per timbro & Riceve l'archivio intero ma usa solo aule e prenotazioni. Lo accettiamo perché l'archivio è l'unico punto di accesso ai dati. \\ \hline
+Classi -- Avvisi & Per dati & Passano solo il testo del messaggio. Avvisi ha metodi statici ma nessuno stato, quindi non c'è un'area dati condivisa. \\ \hline
+App -- tutte le classi & Per dati & Passa a ogni costruttore, o al metodo inizializza dei controller, solo gli oggetti di cui la classe ha bisogno. \\ \hline
+\end{tabella}
+
+A parte il legame tra un file FXML e il suo controller, descritto in tabella, non ci sono accoppiamenti per contenuto, perché gli attributi sono privati e le liste esposte non si possono modificare. Non ci sono nemmeno accoppiamenti per aree comuni: nel progetto non esistono variabili statiche modificabili, e l'unico campo statico, il percorso del file in App, è una costante.
+
+\subsection{Principi di buona progettazione}\label{sec:principi}
+
+\textbf{Singola responsabilità (SRP).} Ogni classe ha un compito preciso. Ad esempio Archivio conserva i dati e PersistenzaSuFile li scrive su file. Allo stesso modo GestorePrenotazioni modifica le prenotazioni e ConsultazionePrenotazioni le legge. I file FXML descrivono solo la grafica, i controller si occupano solo di collegare la grafica ai servizi.
+
+\textbf{Aperto/chiuso (OCP).} Il sistema si può estendere senza modificare le classi esistenti nei punti in cui ci aspettiamo cambiamenti. Per salvare i dati in un altro modo basta una nuova classe che implementi Persistenza; per un nuovo tipo di attività basta un nuovo valore in TipoAttivita.
+
+\textbf{Sostituzione di Liskov (LSP).} Nel progetto non ci sono gerarchie di classi del dominio, quindi il principio entra in gioco solo nelle interfacce. PersistenzaSuFile rispetta il contratto di Persistenza senza aggiungere condizioni ai metodi salva e carica, e Docente rispetta quello di Comparable.
+
+\textbf{Segregazione delle interfacce (ISP).} L'unica interfaccia del progetto, Persistenza, ha due metodi strettamente collegati. Chi la implementa non è costretto a scrivere metodi che non gli servono.
+
+\clearpage
+\textbf{Inversione delle dipendenze (DIP).} I gestori dipendono dall'interfaccia Persistenza e non da PersistenzaSuFile. Allo stesso modo ricevono un Clock invece di leggere direttamente l'ora di sistema. In entrambi i casi la dipendenza concreta viene scelta da App, e nei test si può sostituire.
+
+\textbf{Altre buone pratiche.}
+
+\begin{itemize}
+\item
+  \emph{Nessuna duplicazione.} Le regole di validazione sono scritte una volta sola, in metodi privati usati sia per l'inserimento sia per la modifica. siSovrappone è usato per i conflitti e per le aule libere, e filtraPerAula è riusato dalla ricerca delle disponibilità. I messaggi all'utente sono costruiti solo in Avvisi, e lo stesso form di prenotazione serve due schermate.
+\item
+  \emph{Incapsulamento.} Gli attributi sono privati e l'archivio non espone le proprie liste in forma modificabile.
+\item
+  \emph{Nomi coerenti.} I nomi di classi e metodi sono fedeli ai requisiti e seguono prefissi uniformi (get, cerca, verifica, aggiungi, rimuovi), che indicano subito che cosa fa ogni operazione. Nella GUI ogni schermata è formata da un file FXML e da un controller con lo stesso nome base (per esempio AuleView.fxml e AuleController), quindi è facile trovare l'uno a partire dall'altro.
+\end{itemize}

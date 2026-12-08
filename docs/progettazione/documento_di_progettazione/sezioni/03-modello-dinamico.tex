@@ -1,0 +1,170 @@
+% 03-modello-dinamico.tex
+\section{Modello dinamico}\label{sec:dinamico}
+
+\subsection{Interazioni rappresentate}\label{sec:interazioni}
+
+Abbiamo disegnato i diagrammi di sequenza delle interazioni più significative: quelle che coinvolgono più oggetti, quelle con regole meno ovvie e quelle in cui bisogna gestire un errore di salvataggio. Le altre operazioni, come l'inserimento di un docente o la ricerca di un'aula per nome, seguono lo stesso schema di quelle rappresentate. Le interazioni scelte sono:
+
+\begin{tabella}{>{\raggedright\arraybackslash}p{2.2cm} >{\raggedright\arraybackslash}X}{\textbf{Diagramma} & \textbf{Interazione} \\ \hline}
+\hyperref[sec:sd01]{SD01} & Inserimento di una prenotazione ricorrente \\ \hline
+\hyperref[sec:sd02]{SD02} & Cancellazione delle prenotazioni future di una serie \\ \hline
+\hyperref[sec:sd03]{SD03} & Eliminazione di un'aula \\ \hline
+\hyperref[sec:sd04]{SD04} & Ricerca delle aule disponibili \\ \hline
+\hyperref[sec:sd05]{SD05} & Avvio dell'applicazione e caricamento dell'archivio \\ \hline
+\hyperref[sec:sd06]{SD06} & Salvataggio dell'archivio \\ \hline
+\end{tabella}
+
+Nei diagrammi i partecipanti sono indicati come nome: Classe. Le schermate FXML e Avvisi hanno lo stereotipo boundary, controller e service lo stereotipo control, le classi del modello lo stereotipo entity. Cicli e condizioni sono rappresentati con i frame loop, alt e opt, con la condizione tra parentesi quadre. Per i metodi void non abbiamo disegnato la freccia di ritorno. Le eccezioni sono frecce tratteggiate con l'etichetta throw seguita dal nome dell'eccezione. In SD01 e SD06 il chiamante non è rappresentato, quindi il primo messaggio entra dal bordo sinistro del diagramma.
+
+Una schermata compare con il nome del suo file FXML (per esempio :AuleView.fxml). Rappresenta il componente grafico su cui agisce l'utente: il pulsante premuto chiama direttamente il metodo del controller indicato con onAction. Il controller legge i valori direttamente dai componenti: queste letture, e i metodi privati che aggiornano la schermata (per esempio mostraAule), compaiono come messaggi del controller a se stesso.
+
+\clearpage
+
+\subsection{SD01 -- Inserimento di una prenotazione ricorrente}\label{sec:sd01}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{figure/SD01-inserimento-ricorrente.pdf}
+  \caption{SD01, inserimento di una prenotazione ricorrente}\label{fig:sd01}
+\linkdiagramma{https://github.com/francescagranozio/PrenotazioneAule_gruppo12/blob/master/docs/progettazione/diagrammi/SD01-inserimento-ricorrente.svg}
+\end{figure}
+
+Il diagramma parte dalla chiamata inserisciRicorrente(prima, dataTermine) su GestorePrenotazioni, dove prima è la prima occorrenza della serie.
+
+Il gestore legge l'istante corrente dal Clock e controlla la prima occorrenza con verificaDatiPrenotazione. Il metodo verifica:
+
+\begin{itemize}
+\item
+  che i campi obbligatori ci siano;
+\item
+  che aula e docente non siano stati eliminati;
+\item
+  che la fine venga dopo l'inizio e che la durata sia inferiore a sette giorni;
+\item
+  che la prenotazione non inizi nel passato.
+\end{itemize}
+
+Poi controlla la data di termine. Questi controlli vengono fatti prima di generare le occorrenze, perché sono i più veloci e non ha senso creare decine di oggetti per poi scartarli.
+
+Il metodo privato generaOccorrenze crea, con un ciclo, una nuova Prenotazione ogni sette giorni finché la data di inizio non supera la data di termine. In questa fase le occorrenze non fanno ancora parte di nessuna serie e non sono nell'archivio.
+
+Il punto più importante è verificaSovrapposizioni. Ogni nuova occorrenza viene confrontata con tutte le prenotazioni già presenti tramite siSovrappone, e i conflitti vengono raccolti in due liste separate: quelli sulla stessa aula e quelli con lo stesso docente. Se c'è anche un solo conflitto, il gestore lancia SovrapposizioneException con le due liste e non registra niente. Abbiamo voluto che una serie venga inserita tutta o per niente: una serie con alcune settimane mancanti sarebbe difficile da notare per l'utente.
+
+Se non ci sono conflitti, il gestore crea un unico oggetto SerieRicorrente, lo assegna a tutte le occorrenze e le aggiunge all'archivio con una sola chiamata a aggiungiPrenotazioni. Infine salva. Se il salvataggio fallisce, le occorrenze vengono rimosse, la prima occorrenza torna senza serie e l'eccezione viene passata al chiamante.
+
+\clearpage
+
+\subsection{SD02 -- Cancellazione delle prenotazioni future di una serie}\label{sec:sd02}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{figure/SD02-cancellazione-serie.pdf}
+  \caption{SD02, cancellazione delle prenotazioni future di una serie}\label{fig:sd02}
+\linkdiagramma{https://github.com/francescagranozio/PrenotazioneAule_gruppo12/blob/master/docs/progettazione/diagrammi/SD02-cancellazione-serie.svg}
+\end{figure}
+
+Qui si vede il pattern MVC in azione. L'utente seleziona un'occorrenza nella schermata PrenotazioniView.fxml e preme "Cancella serie". Il pulsante chiama il metodo cancellaSerie() del PrenotazioniController, indicato nel file FXML con onAction="\#cancellaSerie".
+
+Prima di cancellare qualcosa, il controller chiede al gestore, con getOccorrenzeFuture(p), quali occorrenze verrebbero cancellate. Poi mostra all'utente una richiesta di conferma con il loro numero. Ci è sembrato importante far vedere il numero: "verranno cancellate 12 occorrenze" è molto più chiaro di un generico "sei sicuro?". Se l'utente annulla, il gestore non viene nemmeno chiamato.
+
+Se l'utente conferma, il controller chiama cancellaOccorrenzeFuture(p). Il gestore ricalcola le occorrenze future con l'istante del momento della conferma. Tra la richiesta e la conferma può passare del tempo, e un'occorrenza nel frattempo iniziata non deve essere cancellata. Le occorrenze in corso o già concluse non vengono mai toccate.
+
+Il frame alt distingue i possibili esiti:
+
+\begin{itemize}
+\item
+  \textbf{la prenotazione non fa parte di una serie}: il gestore lancia OperazioneNonConsentitaException;
+\item
+  \textbf{non ci sono occorrenze future}: il gestore restituisce 0 e non salva nulla;
+\item
+  \textbf{la cancellazione riesce}: il gestore restituisce il numero di occorrenze cancellate e il controller aggiorna l'elenco, mantenendo l'eventuale filtro per aula o per docente scelto dall'utente;
+\item
+  \textbf{il salvataggio fallisce}: le occorrenze vengono rimesse nell'archivio e l'utente vede un messaggio di errore.
+\end{itemize}
+
+\clearpage
+
+\subsection{SD03 -- Eliminazione di un'aula}\label{sec:sd03}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{figure/SD03-eliminazione-aula.pdf}
+  \caption{SD03, eliminazione di un'aula}\label{fig:sd03}
+\linkdiagramma{https://github.com/francescagranozio/PrenotazioneAule_gruppo12/blob/master/docs/progettazione/diagrammi/SD03-eliminazione-aula.svg}
+\end{figure}
+
+L'utente seleziona un'aula e preme "Elimina". Il primo controllo lo fa AuleController, che chiede a ConsultazionePrenotazioni le prenotazioni non concluse dell'aula. Se ce ne sono, il controller mostra all'utente quali sono e si ferma lì: non ha senso chiedere conferma per un'operazione che non si può fare.
+
+Se invece non ci sono prenotazioni future o in corso, il controller chiede conferma e, solo dopo la risposta positiva, chiama elimina(aula) su GestoreAule. Il gestore ripete il controllo sulle prenotazioni non concluse. Può sembrare una ripetizione, ma fa parte del contratto del metodo: elimina deve essere corretto anche se chiamato da un'altra classe o da un test, senza dipendere dal fatto che il controller abbia già controllato.
+
+A questo punto il diagramma mostra le due strade possibili. Se l'aula ha prenotazioni, tutte concluse, viene solo marcata come eliminata con setEliminata(true) e resta nell'archivio per lo storico. Se non ne ha nessuna, viene rimossa dall'archivio con rimuoviAula. In caso di errore di salvataggio il gestore annulla esattamente l'operazione fatta: rimette il flag a false oppure riaggiunge l'aula.
+
+\clearpage
+
+\subsection{SD04 -- Ricerca delle aule disponibili}\label{sec:sd04}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{figure/SD04-ricerca-aule-disponibili.pdf}
+  \caption{SD04, ricerca delle aule disponibili}\label{fig:sd04}
+\linkdiagramma{https://github.com/francescagranozio/PrenotazioneAule_gruppo12/blob/master/docs/progettazione/diagrammi/SD04-ricerca-aule-disponibili.svg}
+\end{figure}
+
+L'utente inserisce data, ora di inizio, ora di fine e, se vuole, la capienza minima. Il DisponibilitaController legge questi valori dai componenti della schermata e converte le ore dal formato hh:mm e la capienza in numero. Se il formato è sbagliato, l'errore viene mostrato subito e il service non viene chiamato. I controlli sul significato dei valori sono invece in ConsultazionePrenotazioni: per esempio, che l'ora di fine venga dopo quella di inizio o che la capienza sia positiva. In questo modo il controller si occupa solo di trasformare il testo, mentre le regole stanno nel service e si possono testare.
+
+A seconda che la capienza sia stata indicata o no, il controller chiama una delle due versioni di cercaAuleDisponibili. Per ogni aula non eliminata e abbastanza capiente, il service prende le sue prenotazioni con filtraPerAula e le confronta con la fascia richiesta tramite siSovrappone. Il ciclo si ferma alla prima sovrapposizione trovata, perché a quel punto l'aula è già sicuramente occupata. Una prenotazione che finisce esattamente all'ora di inizio richiesta non rende l'aula occupata.
+
+La ricerca è di sola lettura: l'archivio non viene né modificato né salvato. Se nessuna aula è libera, il controller lo comunica con un messaggio informativo.
+
+\clearpage
+
+\subsection{SD05 -- Avvio dell'applicazione e caricamento dell'archivio}\label{sec:sd05}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figure/SD05-avvio-caricamento.pdf}
+  \caption{SD05, avvio dell'applicazione e caricamento dell'archivio}\label{fig:sd05}
+\linkdiagramma{https://github.com/francescagranozio/PrenotazioneAule_gruppo12/blob/master/docs/progettazione/diagrammi/SD05-avvio-caricamento.svg}
+\end{figure}
+
+Il metodo main di App chiama soltanto launch(args). È poi il runtime di JavaFX a creare un oggetto App e a chiamare start, che fa tutto il lavoro di avvio.
+
+start crea il Clock e la PersistenzaSuFile, poi chiama carica(). Se il file non esiste, cosa normale al primo avvio, carica restituisce un archivio vuoto. Se il file esiste, viene letto con un ObjectInputStream, e carica verifica che l'oggetto letto sia davvero un Archivio.
+
+Se la lettura fallisce, App mostra un messaggio di errore e chiude l'applicazione con Platform.exit(). Abbiamo scelto di non aprire comunque il programma con un archivio vuoto. Al primo salvataggio quell'archivio vuoto sovrascriverebbe il file, e i dati dell'utente andrebbero persi.
+
+Se il caricamento riesce, App crea i service, passando a ogni costruttore le dipendenze necessarie. Poi carica FinestraPrincipaleView.fxml con FXMLLoader, che crea i componenti grafici e i controller di tutte le schede, e chiama inizializza su FinestraPrincipaleController passandogli i service e il Clock. FinestraPrincipaleController carica il form di prenotazione e distribuisce i service ai controller delle schede. Lo stesso Clock viene dato ai service e al PrenotazioniController, così tutta l'applicazione usa lo stesso istante. Questo è anche l'unico punto in cui compare la classe PersistenzaSuFile: tutte le altre classi conoscono solo l'interfaccia Persistenza.
+
+\clearpage
+
+\subsection{SD06 -- Salvataggio dell'archivio}\label{sec:sd06}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{figure/SD06-salvataggio-archivio.pdf}
+  \caption{SD06, salvataggio dell'archivio}\label{fig:sd06}
+\linkdiagramma{https://github.com/francescagranozio/PrenotazioneAule_gruppo12/blob/master/docs/progettazione/diagrammi/SD06-salvataggio-archivio.svg}
+\end{figure}
+
+Come esempio abbiamo usato l'inserimento di un'aula, ma tutte le operazioni che modificano l'archivio, nei tre gestori, seguono lo stesso schema: modifica in memoria, salvataggio, eventuale ripristino.
+
+GestoreAule aggiunge l'aula all'archivio e chiama salva. Il gestore conosce soltanto l'interfaccia Persistenza, ma l'oggetto concreto è una PersistenzaSuFile. Questa non scrive direttamente sul file dell'archivio: crea un file temporaneo, ci scrive l'archivio con un ObjectOutputStream e, solo se la scrittura è andata bene, lo sostituisce al file vero con Files.move.
+
+Se la scrittura fallisce, il file temporaneo viene eliminato e il file dell'archivio resta quello di prima, cioè l'ultima versione salvata correttamente. In entrambi i casi di errore PersistenzaSuFile lancia PersistenzaException. Il gestore allora toglie l'aula appena aggiunta, così i dati in memoria tornano uguali a quelli sul file, e passa l'eccezione al chiamante.
+
+\Needspace*{18\baselineskip}
+
+\subsection{Diagramma di macchina a stati di una prenotazione}\label{sec:stati}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\textwidth]{figure/ST01-stati-prenotazione.pdf}
+  \caption{Diagramma di macchina a stati di una prenotazione}\label{fig:stati}
+
+\end{figure}
+
+Abbiamo aggiunto questo diagramma perché le operazioni consentite su una prenotazione dipendono dal suo stato, e i diagrammi di sequenza non lo mostrano in modo chiaro.
+
+Una prenotazione nasce nello stato \textbf{Futura} quando viene inserita, singola o come parte di una serie. Quando arriva l'ora di inizio passa a \textbf{In corso}, e quando arriva l'ora di fine passa a \textbf{Conclusa}. Solo nello stato Futura può essere cancellata, singolarmente o insieme alle altre occorrenze future della sua serie. Una prenotazione in corso impedisce di eliminare la sua aula e il suo docente. Una prenotazione conclusa resta nell'archivio come storico.
+
+Le transizioni tra Futura, In corso e Conclusa dipendono solo dal passare del tempo e non da un'azione dell'utente. Per questo lo stato non è memorizzato nella prenotazione, ma viene calcolato ogni volta con getStato a partire dall'istante corrente.

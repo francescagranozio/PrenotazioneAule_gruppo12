@@ -2,7 +2,7 @@
 
 <ClassDiagram name="prenotazioneaule">
   <ClassDiagramComponents>
-    <Class name="App" package="app" visibility="public" xPosition="20.0" yPosition="20.0">
+    <Class name="App" package="app" visibility="public" xPosition="10982.0" yPosition="846.0">
       <Fields/>
       <Constructors/>
       <Methods>
@@ -11,7 +11,7 @@
         </Method>
       </Methods>
     </Class>
-    <Class name="AuleController" package="gui" visibility="public" xPosition="320.0" yPosition="20.0">
+    <Class name="AuleController" package="gui" visibility="public" xPosition="12620.0" yPosition="7606.0">
       <Fields>
         <Field name="view" type="AuleView" visibility="private" isFinal="true"/>
         <Field name="gestore" type="GestoreAule" visibility="private" isFinal="true"/>
@@ -34,7 +34,7 @@
         <Method name="annulla" returnType="void" visibility="private"/>
       </Methods>
     </Class>
-    <Class name="AuleView" package="gui" visibility="public" xPosition="620.0" yPosition="20.0">
+    <Class name="AuleView" package="gui" visibility="public" xPosition="12663.0" yPosition="1523.0">
       <Fields>
         <Field name="root" type="VBox" visibility="private"/>
         <Field name="cmbCriterio" type="ComboBox&lt;Criterio&gt;" visibility="private"/>
@@ -95,7 +95,7 @@
         </Method>
       </Methods>
     </Class>
-    <Class name="Avvisi" package="gui" visibility="public" xPosition="920.0" yPosition="20.0">
+    <Class name="Avvisi" package="gui" visibility="public" xPosition="10762.0" yPosition="334.0">
       <Fields/>
       <Constructors>
         <Constructor visibility="private"/>
@@ -112,7 +112,7 @@
         </Method>
       </Methods>
     </Class>
-    <Class name="DisponibilitaController" package="gui" visibility="public" xPosition="1220.0" yPosition="20.0">
+    <Class name="DisponibilitaController" package="gui" visibility="public" xPosition="5410.0" yPosition="7279.0">
       <Fields>
         <Field name="view" type="DisponibilitaView" visibility="private" isFinal="true"/>
         <Field name="consultazione" type="ConsultazionePrenotazioni" visibility="private" isFinal="true"/>
@@ -130,7 +130,7 @@
         <Method name="prenotaAulaSelezionata" returnType="void" visibility="private"/>
       </Methods>
     </Class>
-    <Class name="DocentiController" package="gui" visibility="public" xPosition="1520.0" yPosition="20.0">
+    <Class name="DocentiController" package="gui" visibility="public" xPosition="3212.0" yPosition="258.0">
       <Fields>
         <Field name="view" type="DocentiView" visibility="private" isFinal="true"/>
         <Field name="gestore" type="GestoreDocenti" visibility="private" isFinal="true"/>
@@ -153,7 +153,7 @@
         <Method name="annulla" returnType="void" visibility="private"/>
       </Methods>
     </Class>
-    <Class name="DocentiView" package="gui" visibility="public" xPosition="1820.0" yPosition="20.0">
+    <Class name="DocentiView" package="gui" visibility="public" xPosition="5450.0" yPosition="-675.0">
       <Fields>
         <Field name="root" type="VBox" visibility="private"/>
         <Field name="cmbCriterio" type="ComboBox&lt;Criterio&gt;" visibility="private"/>
@@ -208,7 +208,7 @@
         </Method>
       </Methods>
     </Class>
-    <Class name="FinestraPrincipaleController" package="gui" visibility="public" xPosition="2120.0" yPosition="20.0">
+    <Class name="FinestraPrincipaleController" package="gui" visibility="public" xPosition="5244.0" yPosition="968.0">
       <Fields>
         <Field name="view" type="FinestraPrincipaleView" visibility="private" isFinal="true"/>
         <Field name="auleController" type="AuleController" visibility="private" isFinal="true"/>
@@ -229,7 +229,7 @@
         </Method>
       </Methods>
     </Class>
-    <Class name="FormPrenotazioneController" package="gui" visibility="public" xPosition="20.0" yPosition="420.0">
+    <Class name="FormPrenotazioneController" package="gui" visibility="public" xPosition="4458.0" yPosition="12095.0">
       <Fields>
         <Field name="view" type="FormPrenotazioneView" visibility="private" isFinal="true"/>
         <Field name="gestore" type="GestorePrenotazioni" visibility="private" isFinal="true"/>
@@ -254,7 +254,7 @@
         <Method name="annulla" returnType="void" visibility="private"/>
       </Methods>
     </Class>
-    <Class name="FormPrenotazioneView" package="gui" visibility="public" xPosition="320.0" yPosition="420.0">
+    <Class name="FormPrenotazioneView" package="gui" visibility="public" xPosition="10948.0" yPosition="2910.0">
       <Fields>
         <Field name="root" type="VBox" visibility="private"/>
         <Field name="cmbAula" type="ComboBox&lt;Aula&gt;" visibility="private"/>
@@ -301,7 +301,7 @@
         </Method>
       </Methods>
     </Class>
-    <Class name="PrenotazioniController" package="gui" visibility="public" xPosition="620.0" yPosition="420.0">
+    <Class name="PrenotazioniController" package="gui" visibility="public" xPosition="2644.0" yPosition="6195.0">
       <Fields>
         <Field name="view" type="PrenotazioniView" visibility="private" isFinal="true"/>
         <Field name="consultazione" type="ConsultazionePrenotazioni" visibility="private" isFinal="true"/>
@@ -328,7 +328,7 @@
         <Method name="cancellaSerie" returnType="void" visibility="private"/>
       </Methods>
     </Class>
-    <Class name="Archivio" package="model" visibility="public" xPosition="920.0" yPosition="420.0">
+    <Class name="Archivio" package="model" visibility="public" xPosition="4227.0" yPosition="4761.0">
       <Fields>
         <Field name="aule" type="List&lt;Aula&gt;" visibility="private"/>
         <Field name="docenti" type="List&lt;Docente&gt;" visibility="private"/>
@@ -367,7 +367,7 @@
         </Method>
       </Methods>
     </Class>
-    <Class name="Aula" package="model" visibility="public" xPosition="1220.0" yPosition="420.0">
+    <Class name="Aula" package="model" visibility="public" xPosition="8742.0" yPosition="1231.0">
       <Fields>
         <Field name="codice" type="String" visibility="private"/>
         <Field name="nome" type="String" visibility="private"/>
@@ -412,7 +412,7 @@
         </Method>
       </Methods>
     </Class>
-    <Class name="Docente" package="model" visibility="public" xPosition="1520.0" yPosition="420.0">
+    <Class name="Docente" package="model" visibility="public" xPosition="7529.0" yPosition="-15.0">
       <Fields>
         <Field name="email" type="String" visibility="private"/>
         <Field name="nome" type="String" visibility="private"/>
@@ -448,7 +448,7 @@
         </Method>
       </Methods>
     </Class>
-    <Class name="Prenotazione" package="model" visibility="public" xPosition="1820.0" yPosition="420.0">
+    <Class name="Prenotazione" package="model" visibility="public" xPosition="5270.0" yPosition="1875.0">
       <Fields>
         <Field name="aula" type="Aula" visibility="private"/>
         <Field name="docente" type="Docente" visibility="private"/>
@@ -488,7 +488,7 @@
         </Method>
       </Methods>
     </Class>
-    <Class name="SerieRicorrente" package="model" visibility="public" xPosition="2120.0" yPosition="420.0">
+    <Class name="SerieRicorrente" package="model" visibility="public" xPosition="8322.0" yPosition="4684.0">
       <Fields>
         <Field name="dataTermine" type="LocalDate" visibility="private"/>
       </Fields>
@@ -501,30 +501,7 @@
         <Method name="getDataTermine" returnType="LocalDate" visibility="public"/>
       </Methods>
     </Class>
-    <Enum name="StatoPrenotazione" package="model" visibility="public" xPosition="20.0" yPosition="820.0">
-      <Literals>
-        <Literal name="FUTURA"/>
-        <Literal name="IN_CORSO"/>
-        <Literal name="CONCLUSA"/>
-      </Literals>
-    </Enum>
-    <Enum name="TipoAttivita" package="model" visibility="public" xPosition="320.0" yPosition="820.0">
-      <Literals>
-        <Literal name="LEZIONE"/>
-        <Literal name="ESAME"/>
-        <Literal name="SEMINARIO"/>
-        <Literal name="ALTRO"/>
-      </Literals>
-    </Enum>
-    <Interface name="Persistenza" package="persistence" visibility="public" xPosition="620.0" yPosition="820.0">
-      <Methods>
-        <Method name="salva" returnType="void" visibility="public">
-          <Argument type="Archivio" name="archivio"/>
-        </Method>
-        <Method name="carica" returnType="Archivio" visibility="public"/>
-      </Methods>
-    </Interface>
-    <Class name="PersistenzaException" package="persistence" visibility="public" xPosition="920.0" yPosition="820.0">
+    <Class name="PersistenzaException" package="persistence" visibility="public" xPosition="11039.0" yPosition="1137.0">
       <Fields/>
       <Constructors>
         <Constructor visibility="public">
@@ -534,7 +511,7 @@
       </Constructors>
       <Methods/>
     </Class>
-    <Class name="PersistenzaSuFile" package="persistence" visibility="public" xPosition="1220.0" yPosition="820.0">
+    <Class name="PersistenzaSuFile" package="persistence" visibility="public" xPosition="1278.0" yPosition="1255.0">
       <Fields>
         <Field name="percorsoFile" type="String" visibility="private"/>
       </Fields>
@@ -550,7 +527,7 @@
         <Method name="carica" returnType="Archivio" visibility="public"/>
       </Methods>
     </Class>
-    <Class name="ConsultazionePrenotazioni" package="service" visibility="public" xPosition="1520.0" yPosition="820.0">
+    <Class name="ConsultazionePrenotazioni" package="service" visibility="public" xPosition="3451.0" yPosition="1429.0">
       <Fields>
         <Field name="archivio" type="Archivio" visibility="private"/>
         <Field name="orologio" type="Clock" visibility="private"/>
@@ -590,7 +567,7 @@
         <Method name="getDocentiPerFiltro" returnType="List&lt;Docente&gt;" visibility="public"/>
       </Methods>
     </Class>
-    <Class name="DatiNonValidiException" package="service" visibility="public" xPosition="1820.0" yPosition="820.0">
+    <Class name="DatiNonValidiException" package="service" visibility="public" xPosition="10517.0" yPosition="797.0">
       <Fields/>
       <Constructors>
         <Constructor visibility="public">
@@ -599,7 +576,7 @@
       </Constructors>
       <Methods/>
     </Class>
-    <Class name="DuplicatoException" package="service" visibility="public" xPosition="2120.0" yPosition="820.0">
+    <Class name="DuplicatoException" package="service" visibility="public" xPosition="10517.0" yPosition="639.0">
       <Fields/>
       <Constructors>
         <Constructor visibility="public">
@@ -608,7 +585,7 @@
       </Constructors>
       <Methods/>
     </Class>
-    <Class name="GestoreAule" package="service" visibility="public" xPosition="20.0" yPosition="1220.0">
+    <Class name="GestoreAule" package="service" visibility="public" xPosition="4631.0" yPosition="6745.0">
       <Fields>
         <Field name="archivio" type="Archivio" visibility="private"/>
         <Field name="persistenza" type="Persistenza" visibility="private"/>
@@ -655,7 +632,7 @@
         </Method>
       </Methods>
     </Class>
-    <Class name="GestoreDocenti" package="service" visibility="public" xPosition="320.0" yPosition="1220.0">
+    <Class name="GestoreDocenti" package="service" visibility="public" xPosition="2340.0" yPosition="1153.0">
       <Fields>
         <Field name="archivio" type="Archivio" visibility="private"/>
         <Field name="persistenza" type="Persistenza" visibility="private"/>
@@ -695,7 +672,7 @@
         </Method>
       </Methods>
     </Class>
-    <Class name="GestorePrenotazioni" package="service" visibility="public" xPosition="620.0" yPosition="1220.0">
+    <Class name="GestorePrenotazioni" package="service" visibility="public" xPosition="495.0" yPosition="3252.0">
       <Fields>
         <Field name="archivio" type="Archivio" visibility="private"/>
         <Field name="persistenza" type="Persistenza" visibility="private"/>
@@ -738,7 +715,7 @@
         </Method>
       </Methods>
     </Class>
-    <Class name="OperazioneNonConsentitaException" package="service" visibility="public" xPosition="920.0" yPosition="1220.0">
+    <Class name="OperazioneNonConsentitaException" package="service" visibility="public" xPosition="9645.0" yPosition="3626.0">
       <Fields>
         <Field name="prenotazioniCoinvolte" type="List&lt;Prenotazione&gt;" visibility="private"/>
       </Fields>
@@ -755,7 +732,7 @@
         <Method name="getPrenotazioniCoinvolte" returnType="List&lt;Prenotazione&gt;" visibility="public"/>
       </Methods>
     </Class>
-    <Class name="SovrapposizioneException" package="service" visibility="public" xPosition="1220.0" yPosition="1220.0">
+    <Class name="SovrapposizioneException" package="service" visibility="public" xPosition="9114.0" yPosition="3219.0">
       <Fields>
         <Field name="conflittiAula" type="List&lt;Prenotazione&gt;" visibility="private"/>
         <Field name="conflittiDocente" type="List&lt;Prenotazione&gt;" visibility="private"/>
@@ -772,83 +749,106 @@
         <Method name="getConflittiDocente" returnType="List&lt;Prenotazione&gt;" visibility="public"/>
       </Methods>
     </Class>
+    <Interface name="Persistenza" package="persistence" visibility="public" xPosition="292.0" yPosition="1675.0">
+      <Methods>
+        <Method name="salva" returnType="void" visibility="public">
+          <Argument type="Archivio" name="archivio"/>
+        </Method>
+        <Method name="carica" returnType="Archivio" visibility="public"/>
+      </Methods>
+    </Interface>
+    <Enum name="StatoPrenotazione" package="model" visibility="public" xPosition="9179.0" yPosition="4589.0">
+      <Literals>
+        <Literal name="FUTURA"/>
+        <Literal name="IN_CORSO"/>
+        <Literal name="CONCLUSA"/>
+      </Literals>
+    </Enum>
+    <Enum name="TipoAttivita" package="model" visibility="public" xPosition="9079.0" yPosition="2773.0">
+      <Literals>
+        <Literal name="LEZIONE"/>
+        <Literal name="ESAME"/>
+        <Literal name="SEMINARIO"/>
+        <Literal name="ALTRO"/>
+      </Literals>
+    </Enum>
   </ClassDiagramComponents>
   <ClassDiagramRelations>
+    <HasRelation name="persistenza" source="service.GestoreAule" target="persistence.Persistenza" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="view" source="gui.DocentiController" target="gui.DocentiView" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <UseRelation source="gui.FormPrenotazioneView" target="model.Docente" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <UseRelation source="service.GestorePrenotazioni" target="model.Prenotazione" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="tipo" source="model.Prenotazione" target="model.TipoAttivita" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <UseRelation source="service.ConsultazionePrenotazioni" target="model.Docente" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <UseRelation source="model.Prenotazione" target="model.SerieRicorrente" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <UseRelation source="gui.FormPrenotazioneController" target="model.Aula" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="clmPiano" source="gui.AuleView" target="model.Aula" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="gestore" source="gui.DocentiController" target="service.GestoreDocenti" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <UseRelation source="model.Archivio" target="model.Prenotazione" sourceCardinality="1..1" targetCardinality="1..1"/>
     <HasRelation name="consultazione" source="gui.DocentiController" target="service.ConsultazionePrenotazioni" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
     <HasRelation name="prenotazioni" source="model.Archivio" target="model.Prenotazione" type="Aggregation" sourceCardinality="1..1" targetCardinality="0..*" collectionType="List&lt;Prenotazione&gt;"/>
-    <UseRelation source="persistence.PersistenzaSuFile" target="model.Archivio" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <HasRelation name="docenti" source="model.Archivio" target="model.Docente" type="Aggregation" sourceCardinality="1..1" targetCardinality="0..*" collectionType="List&lt;Docente&gt;"/>
-    <UseRelation source="service.SovrapposizioneException" target="model.Prenotazione" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <HasRelation name="consultazione" source="gui.PrenotazioniController" target="service.ConsultazionePrenotazioni" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <HasRelation name="formController" source="gui.DisponibilitaController" target="gui.FormPrenotazioneController" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <UseRelation source="model.Archivio" target="model.Docente" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <HasRelation name="persistenza" source="service.GestorePrenotazioni" target="persistence.Persistenza" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <HasRelation name="consultazione" source="service.GestoreDocenti" target="service.ConsultazionePrenotazioni" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <HasRelation name="consultazione" source="service.GestoreAule" target="service.ConsultazionePrenotazioni" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <HasRelation name="aula" source="model.Prenotazione" target="model.Aula" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <UseRelation source="model.Archivio" target="model.Aula" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <UseRelation source="model.Prenotazione" target="model.TipoAttivita" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <UseRelation source="gui.FormPrenotazioneController" target="model.Aula" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <HasRelation name="cmbTipo" source="gui.FormPrenotazioneView" target="model.TipoAttivita" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <HasRelation name="prenotazioniCoinvolte" source="service.OperazioneNonConsentitaException" target="model.Prenotazione" type="Aggregation" sourceCardinality="1..1" targetCardinality="0..*" collectionType="List&lt;Prenotazione&gt;"/>
-    <HasRelation name="tblDocenti" source="gui.DocentiView" target="model.Docente" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <HasRelation name="persistenza" source="service.GestoreAule" target="persistence.Persistenza" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <HasRelation name="gestore" source="gui.PrenotazioniController" target="service.GestorePrenotazioni" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <HasRelation name="formController" source="gui.PrenotazioniController" target="gui.FormPrenotazioneController" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <UseRelation source="gui.FormPrenotazioneView" target="model.Docente" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <UseRelation source="service.GestoreAule" target="model.Aula" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <UseRelation source="model.Prenotazione" target="model.Docente" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <UseRelation source="persistence.Persistenza" target="model.Archivio" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <HasRelation name="consultazione" source="gui.DisponibilitaController" target="service.ConsultazionePrenotazioni" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <ImplementsRelation name="&lt;&lt;implements&gt;&gt;" source="persistence.PersistenzaSuFile" target="persistence.Persistenza"/>
-    <HasRelation name="clmEdificio" source="gui.AuleView" target="model.Aula" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <HasRelation name="archivio" source="service.GestoreAule" target="model.Archivio" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <HasRelation name="conflittiDocente" source="service.SovrapposizioneException" target="model.Prenotazione" type="Aggregation" sourceCardinality="1..1" targetCardinality="0..*" collectionType="List&lt;Prenotazione&gt;"/>
-    <HasRelation name="clmCognome" source="gui.DocentiView" target="model.Docente" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <UseRelation source="gui.FormPrenotazioneView" target="model.TipoAttivita" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <HasRelation name="archivio" source="service.GestoreDocenti" target="model.Archivio" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <HasRelation name="clmEmail" source="gui.DocentiView" target="model.Docente" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <HasRelation name="archivio" source="service.ConsultazionePrenotazioni" target="model.Archivio" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <HasRelation name="view" source="gui.AuleController" target="gui.AuleView" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <UseRelation source="service.ConsultazionePrenotazioni" target="model.Docente" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <HasRelation name="archivio" source="service.GestorePrenotazioni" target="model.Archivio" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <HasRelation name="cmbDocente" source="gui.FormPrenotazioneView" target="model.Docente" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <UseRelation source="service.ConsultazionePrenotazioni" target="model.Aula" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <HasRelation name="consultazione" source="gui.AuleController" target="service.ConsultazionePrenotazioni" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <HasRelation name="auleController" source="gui.FinestraPrincipaleController" target="gui.AuleController" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <HasRelation name="clmNome" source="gui.AuleView" target="model.Aula" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
     <HasRelation name="conflittiAula" source="service.SovrapposizioneException" target="model.Prenotazione" type="Aggregation" sourceCardinality="1..1" targetCardinality="0..*" collectionType="List&lt;Prenotazione&gt;"/>
-    <HasRelation name="tblAule" source="gui.AuleView" target="model.Aula" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <HasRelation name="cmbAula" source="gui.FormPrenotazioneView" target="model.Aula" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <UseRelation source="model.Prenotazione" target="model.SerieRicorrente" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <HasRelation name="clmNome" source="gui.DocentiView" target="model.Docente" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <UseRelation source="model.Archivio" target="model.Prenotazione" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <HasRelation name="gestore" source="gui.FormPrenotazioneController" target="service.GestorePrenotazioni" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <HasRelation name="gestore" source="gui.AuleController" target="service.GestoreAule" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <HasRelation name="clmCapienza" source="gui.AuleView" target="model.Aula" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <UseRelation source="model.Prenotazione" target="model.TipoAttivita" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="consultazione" source="service.GestoreAule" target="service.ConsultazionePrenotazioni" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
     <HasRelation name="prenotazioniController" source="gui.FinestraPrincipaleController" target="gui.PrenotazioniController" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <HasRelation name="aule" source="model.Archivio" target="model.Aula" type="Aggregation" sourceCardinality="1..1" targetCardinality="0..*" collectionType="List&lt;Aula&gt;"/>
-    <HasRelation name="gestore" source="gui.DocentiController" target="service.GestoreDocenti" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <HasRelation name="gestoreAule" source="gui.FormPrenotazioneController" target="service.GestoreAule" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <UseRelation source="service.GestorePrenotazioni" target="model.Prenotazione" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <HasRelation name="view" source="gui.DocentiController" target="gui.DocentiView" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <HasRelation name="persistenza" source="service.GestoreDocenti" target="persistence.Persistenza" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <HasRelation name="view" source="gui.FormPrenotazioneController" target="gui.FormPrenotazioneView" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <HasRelation name="serie" source="model.Prenotazione" target="model.SerieRicorrente" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <HasRelation name="clmCodice" source="gui.AuleView" target="model.Aula" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <HasRelation name="docente" source="model.Prenotazione" target="model.Docente" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <HasRelation name="docentiController" source="gui.FinestraPrincipaleController" target="gui.DocentiController" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <UseRelation source="model.Docente" target="model.Docente" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <HasRelation name="clmPiano" source="gui.AuleView" target="model.Aula" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <UseRelation source="gui.AuleView" target="model.Aula" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <UseRelation source="gui.DocentiView" target="model.Docente" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <UseRelation source="model.Prenotazione" target="model.Aula" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <HasRelation name="tipo" source="model.Prenotazione" target="model.TipoAttivita" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <UseRelation source="service.ConsultazionePrenotazioni" target="model.Prenotazione" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <UseRelation source="service.GestoreDocenti" target="model.Docente" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <UseRelation source="gui.FormPrenotazioneView" target="model.Aula" sourceCardinality="1..1" targetCardinality="1..1"/>
     <UseRelation source="service.OperazioneNonConsentitaException" target="model.Prenotazione" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <HasRelation name="gestoreDocenti" source="gui.FormPrenotazioneController" target="service.GestoreDocenti" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="formController" source="gui.DisponibilitaController" target="gui.FormPrenotazioneController" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="archivio" source="service.GestoreDocenti" target="model.Archivio" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
     <UseRelation source="model.Prenotazione" target="model.StatoPrenotazione" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="aula" source="model.Prenotazione" target="model.Aula" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="conflittiDocente" source="service.SovrapposizioneException" target="model.Prenotazione" type="Aggregation" sourceCardinality="1..1" targetCardinality="0..*" collectionType="List&lt;Prenotazione&gt;"/>
+    <UseRelation source="persistence.Persistenza" target="model.Archivio" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <ImplementsRelation name="&lt;&lt;implements&gt;&gt;" source="persistence.PersistenzaSuFile" target="persistence.Persistenza"/>
+    <HasRelation name="docenti" source="model.Archivio" target="model.Docente" type="Aggregation" sourceCardinality="1..1" targetCardinality="0..*" collectionType="List&lt;Docente&gt;"/>
+    <HasRelation name="consultazione" source="gui.DisponibilitaController" target="service.ConsultazionePrenotazioni" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="cmbAula" source="gui.FormPrenotazioneView" target="model.Aula" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="tblDocenti" source="gui.DocentiView" target="model.Docente" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <UseRelation source="model.Archivio" target="model.Docente" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="clmEmail" source="gui.DocentiView" target="model.Docente" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="clmCapienza" source="gui.AuleView" target="model.Aula" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="clmCodice" source="gui.AuleView" target="model.Aula" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="view" source="gui.FormPrenotazioneController" target="gui.FormPrenotazioneView" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="gestore" source="gui.AuleController" target="service.GestoreAule" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="cmbTipo" source="gui.FormPrenotazioneView" target="model.TipoAttivita" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="view" source="gui.AuleController" target="gui.AuleView" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="consultazione" source="service.GestoreDocenti" target="service.ConsultazionePrenotazioni" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="formController" source="gui.PrenotazioniController" target="gui.FormPrenotazioneController" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <UseRelation source="gui.FormPrenotazioneView" target="model.Aula" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="clmNome" source="gui.AuleView" target="model.Aula" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="tblAule" source="gui.AuleView" target="model.Aula" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="gestore" source="gui.FormPrenotazioneController" target="service.GestorePrenotazioni" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <UseRelation source="service.GestoreDocenti" target="model.Docente" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="gestore" source="gui.PrenotazioniController" target="service.GestorePrenotazioni" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="consultazione" source="gui.AuleController" target="service.ConsultazionePrenotazioni" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="consultazione" source="gui.PrenotazioniController" target="service.ConsultazionePrenotazioni" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <UseRelation source="gui.FormPrenotazioneView" target="model.TipoAttivita" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <UseRelation source="service.ConsultazionePrenotazioni" target="model.Aula" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <UseRelation source="service.SovrapposizioneException" target="model.Prenotazione" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="clmCognome" source="gui.DocentiView" target="model.Docente" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <UseRelation source="model.Prenotazione" target="model.Aula" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <UseRelation source="gui.AuleView" target="model.Aula" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="serie" source="model.Prenotazione" target="model.SerieRicorrente" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <UseRelation source="gui.DocentiView" target="model.Docente" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="prenotazioniCoinvolte" source="service.OperazioneNonConsentitaException" target="model.Prenotazione" type="Aggregation" sourceCardinality="1..1" targetCardinality="0..*" collectionType="List&lt;Prenotazione&gt;"/>
+    <HasRelation name="docente" source="model.Prenotazione" target="model.Docente" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="archivio" source="service.ConsultazionePrenotazioni" target="model.Archivio" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="persistenza" source="service.GestoreDocenti" target="persistence.Persistenza" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="gestoreDocenti" source="gui.FormPrenotazioneController" target="service.GestoreDocenti" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <UseRelation source="service.GestoreAule" target="model.Aula" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="archivio" source="service.GestorePrenotazioni" target="model.Archivio" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="gestoreAule" source="gui.FormPrenotazioneController" target="service.GestoreAule" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="auleController" source="gui.FinestraPrincipaleController" target="gui.AuleController" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <UseRelation source="model.Docente" target="model.Docente" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <UseRelation source="model.Prenotazione" target="model.Docente" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <UseRelation source="persistence.PersistenzaSuFile" target="model.Archivio" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="cmbDocente" source="gui.FormPrenotazioneView" target="model.Docente" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="archivio" source="service.GestoreAule" target="model.Archivio" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="docentiController" source="gui.FinestraPrincipaleController" target="gui.DocentiController" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <UseRelation source="model.Archivio" target="model.Aula" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="persistenza" source="service.GestorePrenotazioni" target="persistence.Persistenza" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="aule" source="model.Archivio" target="model.Aula" type="Aggregation" sourceCardinality="1..1" targetCardinality="0..*" collectionType="List&lt;Aula&gt;"/>
+    <HasRelation name="clmEdificio" source="gui.AuleView" target="model.Aula" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="clmNome" source="gui.DocentiView" target="model.Docente" type="Aggregation" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <UseRelation source="service.ConsultazionePrenotazioni" target="model.Prenotazione" sourceCardinality="1..1" targetCardinality="1..1"/>
   </ClassDiagramRelations>
 </ClassDiagram>

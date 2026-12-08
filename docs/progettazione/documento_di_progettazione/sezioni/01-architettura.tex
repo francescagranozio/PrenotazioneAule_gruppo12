@@ -1,0 +1,85 @@
+% 01-architettura.tex
+\section{Architettura del sistema}\label{sec:architettura}
+
+\subsection{Descrizione generale dell'architettura}\label{sec:descrizione}
+
+Il sistema PrenotazioneAule è un'applicazione per la gestione delle aule universitarie, dei docenti e delle relative prenotazioni.
+
+L'applicazione permette di registrare e modificare aule e docenti, di inserire prenotazioni singole o ricorrenti, di cercare le aule libere in una certa fascia oraria e di consultare o cancellare le prenotazioni esistenti. I dati vengono salvati su un file locale, quindi restano disponibili anche dopo la chiusura del programma.
+
+Abbiamo organizzato il codice in \emph{package}, ognuno con un compito preciso. In questo modo l'interfaccia utente, la logica applicativa, i dati e il loro salvataggio restano separati, e una modifica a una di queste parti ha effetti limitati sulle altre.
+
+\subsection{Descrizione generale dei package}\label{sec:package}
+
+Il progetto è diviso in cinque package: app, gui, service, persistence e model. La suddivisione segue le responsabilità delle varie parti del sistema.
+
+Il package model contiene le entità del dominio (aule, docenti, prenotazioni e serie ricorrenti) e la classe Archivio, che le tiene in memoria durante l'esecuzione. Il package service contiene la logica applicativa: qui si trovano i controlli sui dati inseriti, la verifica delle sovrapposizioni tra prenotazioni, le regole per l'eliminazione di aule e docenti e le ricerche. Il package persistence si occupa del salvataggio e del caricamento dell'archivio. Il package gui contiene l'interfaccia grafica, realizzata in JavaFX con FXML. Infine il package app contiene la sola classe App, che avvia l'applicazione e collega tra loro le componenti degli altri package.
+
+\begin{tabella}{>{\raggedright\arraybackslash}p{2.2cm} >{\raggedright\arraybackslash}p{4.2cm} >{\raggedright\arraybackslash}X}{\textbf{Package} & \textbf{Responsabilità} & \textbf{Classi principali} \\ \hline}
+\textbf{app} & Avvio e inizializzazione dell'applicazione. & App \\ \hline
+\textbf{gui} & Presentazione dei dati e interazione con l'utente.        D & FinestraPrincipaleController, AuleController, DocentiController, PrenotazioniController, isponibilitaController, FormPrenotazioneController, Avvisi; schermate FXML: FinestraPrincipaleView.fxml, AuleView.fxml, DocentiView.fxml, PrenotazioniView.fxml, DisponibilitaView.fxml, FormPrenotazioneView.fxml \\ \hline
+\textbf{service} & Operazioni applicative su aule, docenti e prenotazioni. & GestoreAule, GestoreDocenti, GestorePrenotazioni, ConsultazionePrenotazioni e relative eccezioni \\ \hline
+\textbf{persistence} & Salvataggio e caricamento dei dati. & Persistenza, PersistenzaSuFile, PersistenzaException \\ \hline
+\textbf{model} & Entità e concetti del dominio applicativo. & Archivio, Aula, Docente, Prenotazione, SerieRicorrente, StatoPrenotazione, TipoAttivita \\ \hline
+\end{tabella}
+
+\clearpage
+\subsection{Diagramma dei package}\label{sec:diagramma-package}
+
+Il diagramma seguente mostra i package del sistema e le dipendenze tra di essi. Una freccia tratteggiata da un package A a un package B indica che A usa almeno un elemento di B.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\textwidth]{figure/PK01-package.pdf}
+  \caption{Diagramma dei package}\label{fig:package}
+
+\end{figure}
+
+\subsection{Dipendenze tra i package}\label{sec:dipendenze}
+
+Abbiamo limitato le dipendenze a quelle strettamente necessarie: un package dipende da un altro solo se ne usa direttamente delle classi, e le dipendenze vanno sempre dai livelli più alti (app, gui) verso quelli più bassi (service, persistence, model). In questo modo una modifica a un livello alto non si propaga a quelli sottostanti.
+
+\begin{itemize}
+\item
+  \textbf{app} dipende da tutti gli altri package: è l'unico punto in cui vengono creati la persistenza e i servizi e in cui viene caricata l'interfaccia grafica.
+\item
+  \textbf{gui} usa service, a cui i controller affidano le operazioni, e model, perché le schermate devono mostrare aule, docenti e prenotazioni. C'è anche una dipendenza da persistence, ma riguarda solo PersistenzaException: i controller la intercettano per avvisare l'utente quando un salvataggio fallisce.
+\item
+  \textbf{service} usa le entità di model e l'interfaccia Persistenza per salvare l'archivio dopo ogni modifica. Anche qui compare PersistenzaException, che i gestori dichiarano nelle proprie firme.
+\item
+  \textbf{persistence} dipende soltanto da model, perché l'oggetto da salvare e caricare è un Archivio.
+\item
+  \textbf{model}, invece, non dipende da nessun altro package del progetto. È la parte più stabile del sistema e si può compilare e testare da sola.
+\end{itemize}
+
+Nel diagramma non ci sono cicli. In particolare service non conosce gui: la logica applicativa non dipende da come è fatta l'interfaccia.
+
+\subsection{Pattern architetturale adottato}\label{sec:pattern}
+
+Il sistema segue lo stile a strati, in cui ogni livello usa soltanto i servizi dei livelli sottostanti. Alla base ci sono le classi del dominio (model). Sopra di esse lavorano la persistenza e la logica applicativa (persistence e service). In cima c'è l'interfaccia grafica (gui).
+
+Per l'interfaccia abbiamo adottato il pattern \textbf{Model-View-Controller}, realizzato con FXML. La view è un file FXML che descrive i componenti grafici e la loro disposizione: non contiene codice Java, quindi nemmeno logica applicativa. Il controller è una classe Java: riceve le azioni dell'utente, legge i valori dai componenti, chiama i servizi e aggiorna i componenti con il risultato. Il ruolo di model è svolto dai package service e model. Tenere la logica fuori dalla parte grafica ha anche un vantaggio per i test: tutte le classi che non riguardano l'interfaccia si possono verificare con test automatici.
+
+Ogni scheda dell'applicazione ha la sua coppia view/controller, ad esempio AuleView.fxml e AuleController. La finestra principale le raccoglie in un'unica finestra a schede, includendo i file FXML delle schede con fx:include. La classe Avvisi raccoglie i messaggi di errore e le richieste di conferma, così da non doverli ricostruire in ogni controller.
+
+Nella prima versione dello scheletro che abbiamo realizzato le view erano classi Java che costruivano i componenti da codice e offrivano al controller metodi get, metodi per mostrare i dati e metodi setOn... per collegare i pulsanti. Siamo passati a FXML per tre motivi: la disposizione grafica è separata in modo netto dal codice; una schermata si può modificare, anche con Scene Builder, senza toccare il controller; non sono più necessari i metodi delle view che si limitavano a passare dati tra view e controller. Il cambiamento ha riguardato soltanto il package gui e la classe App: service, model e persistence non sono stati toccati, a conferma che la logica applicativa non dipende dall'interfaccia.
+
+\subsection{Gestione dei dati e persistenza}\label{sec:persistenza}
+
+Durante l'esecuzione tutti i dati stanno in un unico oggetto Archivio. L'archivio viene salvato nel file \textbf{archivio.dat}, nella cartella da cui viene avviata l'applicazione. Il percorso è indicato dalla costante PERCORSO\_FILE della classe App. All'avvio l'applicazione legge questo file e ricostruisce l'archivio. Se il file non esiste, come succede al primo avvio, si parte da un archivio vuoto: il file viene creato al primo salvataggio.
+
+Per tenere la logica applicativa separata dai dettagli del salvataggio abbiamo introdotto l'interfaccia Persistenza, che ha solo due metodi: salva e carica. La classe PersistenzaSuFile la implementa usando un file. I gestori ricevono nel costruttore un oggetto di tipo Persistenza e non sanno quale sia la classe concreta: l'unica a crearla è App.
+
+Tutte le operazioni che modificano l'archivio funzionano allo stesso modo. Prima la modifica viene fatta in memoria, poi l'archivio viene salvato. Se il salvataggio non riesce, il gestore annulla la modifica e lancia una PersistenzaException, così i dati in memoria e quelli sul file non risultano mai diversi. Per evitare che un errore durante la scrittura danneggi il file dell'archivio, PersistenzaSuFile scrive prima su un file temporaneo e solo alla fine lo sostituisce a quello dell'archivio. Se qualcosa va storto, resta l'ultima versione salvata correttamente.
+
+\subsection{Motivazioni delle scelte architetturali}\label{sec:motivazioni}
+
+L'obiettivo principale era rendere il sistema facile da modificare e da testare.
+
+Dividere il codice in package con compiti precisi evita di avere classi che fanno troppe cose diverse. Inoltre, poiché ogni livello usa solo quelli sottostanti, una modifica resta circoscritta: cambiare l'aspetto di una schermata non richiede di toccare i servizi, e aggiungere una regola sulle prenotazioni non richiede di toccare le view.
+
+L'interfaccia Persistenza segue il principio di inversione delle dipendenze: i servizi dipendono da un'astrazione e non dalla classe concreta PersistenzaSuFile. Senza l'interfaccia, ogni gestore dipenderebbe anche, indirettamente, dalle classi che gestiscono i file. Con questa scelta nei test si può usare una persistenza fittizia. In futuro si potrebbe anche passare a un database scrivendo una nuova classe che implementi Persistenza, senza cambiare i servizi.
+
+Una scelta simile riguarda l'istante corrente. Molte regole del sistema dipendono dalla data e dall'ora. Ad esempio non si può prenotare nel passato, si possono cancellare solo le prenotazioni future, e una prenotazione passa da futura a in corso e poi a conclusa. In una prima versione del design i gestori non ricevevano l'orologio dall'esterno. Rivedendo le classi abbiamo notato che in questo modo sarebbe stato difficile testare questi casi, perché il risultato sarebbe cambiato a seconda del momento in cui si eseguono i test. Per questo GestorePrenotazioni e ConsultazionePrenotazioni ricevono nel costruttore un oggetto java.time.Clock, e PrenotazioniController lo riceve con il metodo inizializza. Nei test si può usare un orologio fermo su un istante scelto da noi. Nell'applicazione l'orologio viene creato una sola volta all'avvio ed è condiviso da tutte le classi che lo usano.
+
+Infine, il metodo main di App si limita ad avviare JavaFX. È il metodo start a caricare l'archivio e a creare i servizi, passando a ciascuno, tramite costruttore, quello di cui ha bisogno. Le schermate e i controller li crea FXMLLoader quando carica i file FXML; i controller ricevono poi i servizi tramite il metodo inizializza. Nessuna classe crea da sola i servizi che usa. Questo riduce l'accoppiamento e ci permette di testare ogni classe separatamente.
