@@ -6,85 +6,86 @@ La matrice di tracciabilità consente di tenere traccia dei requisiti durante l'
 \Needspace*{14\baselineskip}
 \subsection{Funzionalità individuali}
 \begin{tabellatracciabilita}
-  FI1.1 & Registrazione nuova aula & BF1, ED1.1, IU1.4, IU2.2 &  &  &  \\ \hline
-  FI1.2 & Campi obbligatori dell'aula & BF1, BF2, ED1.2, ED4.1, IU4.1 &  &  &  \\ \hline
-  FI1.3 & Validazione della capienza & BF1, BF2, ED1.4, IU4.1 &  &  &  \\ \hline
-  FI1.4 & Validazione del piano & BF1, BF2, ED1.5, IU4.1 &  &  &  \\ \hline
-  FI1.5 & Unicità del codice identificativo dell'aula & BF1, BF2, ED1.3, IU4.1 &  &  &  \\ \hline
-  FI1.6 & Modifica dei dati di un'aula & BF2, ED1.1, IU1.5, IU2.3, IU4.8 &  &  &  \\ \hline
-  FI1.7 & Conservazione delle prenotazioni associate a un'aula modificata & BF2, IU4.8, IU4.9 &  &  &  \\ \hline
-  FI1.8 & Eliminazione di un'aula & BF9, ED5.1, ED5.2, IU4.6 &  &  &  \\ \hline
-  FI1.9 & Blocco dell'eliminazione di un'aula con prenotazioni in corso & BF9, IU4.2, IU4.4 &  &  &  \\ \hline
-  FI1.10 & Blocco dell'eliminazione di un'aula con prenotazioni future & BF9, IU4.2, IU4.4 &  &  &  \\ \hline
-  FI1.11 & Rimozione definitiva di un'aula senza prenotazioni & BF9, ED1.3 &  &  &  \\ \hline
-  FI1.12 & Visualizzazione dell'elenco delle aule & BF2, IU1.3, IU2.4 &  &  &  \\ \hline
-  FI1.13 & Visualizzazione dei dettagli di un'aula & BF2, ED1.1, IU2.1, IU2.4 &  &  &  \\ \hline
-  FI1.14 & Ricerca delle aule per nome & BF2, ED4.5, IU2.4, IU2.6, IU4.3 &  &  &  \\ \hline
-  FI1.15 & Ricerca delle aule per nome senza distinzione tra maiuscole e minuscole & BF2 &  &  &  \\ \hline
-  FI1.16 & Ricerca di un'aula per codice identificativo & BF2, ED4.5, IU2.4, IU2.6, IU4.3 &  &  &  \\ \hline
-  FI1.17 & Ricerca delle aule per codice senza distinzione tra maiuscole e minuscole & BF2 &  &  &  \\ \hline
-  FI1.18 & Ricerca delle aule per capienza minima & BF2, IU2.4, IU2.6, IU4.3 &  &  &  \\ \hline
-  FI1.19 & Validazione della capienza minima & BF2, ED6.2, IU4.1 &  &  &  \\ \hline
-  FI1.20 & Parametri obbligatori della ricerca per capienza & BF2, ED6.3, IU4.1 &  &  &  \\ \hline
-  FI1.21 & Esclusione delle aule eliminate & BF9 &  &  &  \\ \hline
-  FI1.22 & Validazione dei valori di ricerca testuali delle aule & ED6.4, IU4.1 &  &  &  \\ \hline
-  FI2.1 & Registrazione nuovo docente & BF1, ED2.1, IU1.4, IU2.2 &  &  &  \\ \hline
-  FI2.2 & Campi obbligatori del docente & BF1, BF3, ED2.2, ED4.1, IU4.1 &  &  &  \\ \hline
-  FI2.3 & Validazione dell'indirizzo e-mail istituzionale & BF1, BF3, ED2.3, IU4.1 &  &  &  \\ \hline
-  FI2.4 & Unicità dell'indirizzo e-mail istituzionale & BF1, BF3, ED2.4, IU4.1 &  &  &  \\ \hline
-  FI2.5 & Modifica dei dati di un docente & BF3, ED2.1, IU1.5, IU2.3 &  &  &  \\ \hline
-  FI2.6 & Conservazione delle prenotazioni associate a un docente modificato & BF3 &  &  &  \\ \hline
-  FI2.7 & Eliminazione di un docente & BF10, ED5.1, ED5.3, IU4.6 &  &  &  \\ \hline
-  FI2.8 & Blocco dell'eliminazione di un docente con prenotazioni in corso & BF10, IU4.2, IU4.4 &  &  &  \\ \hline
-  FI2.9 & Blocco dell'eliminazione di un docente con prenotazioni future & BF10, IU4.2, IU4.4 &  &  &  \\ \hline
-  FI2.10 & Rimozione definitiva di un docente senza prenotazioni & BF10, ED2.4 &  &  &  \\ \hline
-  FI2.11 & Visualizzazione dell'elenco dei docenti & BF3, IU1.3, IU2.5 &  &  &  \\ \hline
-  FI2.12 & Visualizzazione dei dettagli di un docente & BF3, ED2.1, IU2.1, IU2.5 &  &  &  \\ \hline
-  FI2.13 & Ordinamento dei docenti per cognome & BF3 &  &  &  \\ \hline
-  FI2.14 & Ordinamento dei docenti per nome & BF3 &  &  &  \\ \hline
-  FI2.15 & Ricerca dei docenti per cognome & BF3, ED4.5, IU2.5, IU2.7, IU4.3 &  &  &  \\ \hline
-  FI2.16 & Ricerca dei docenti per cognome senza distinzione tra maiuscole e minuscole & BF3 &  &  &  \\ \hline
-  FI2.17 & Ricerca di un docente per e-mail istituzionale & BF3, ED2.5, ED4.5, IU2.5, IU2.7, IU4.3 &  &  &  \\ \hline
-  FI2.18 & Ricerca dei docenti per e-mail senza distinzione tra maiuscole e minuscole & BF3 &  &  &  \\ \hline
-  FI2.19 & Esclusione dei docenti eliminati & BF10 &  &  &  \\ \hline
-  FI2.20 & Validazione dei valori di ricerca testuali dei docenti & ED6.4, IU4.1 &  &  &  \\ \hline
-  FI3.1 & Ricerca delle aule disponibili & BF4, ED6.1, IU3.1, IU3.2, IU4.3 &  &  &  \\ \hline
-  FI3.2 & Parametri obbligatori della ricerca & BF4, ED6.1, IU4.1 &  &  &  \\ \hline
-  FI3.3 & Validazione della fascia oraria & BF4, ED4.2--ED4.4, IU4.1 &  &  &  \\ \hline
-  FI3.4 & Esclusione delle aule con prenotazioni sovrapposte & BF4, IU3.2 &  &  &  \\ \hline
-  FI3.5 & Filtro delle disponibilità per capienza minima & BF4, IU3.18, IU4.3 &  &  &  \\ \hline
-  FI3.6 & Validazione della capienza minima nella ricerca delle disponibilità & BF4, ED6.2, IU4.1 &  &  &  \\ \hline
-  FI3.7 & Facoltatività del filtro per capienza minima & BF4, IU3.18 &  &  &  \\ \hline
-  FI4.1 & Registrazione di una prenotazione singola & BF4, ED3.1, ED3.3, IU1.4, IU3.3 &  &  &  \\ \hline
-  FI4.2 & Campi obbligatori della prenotazione & BF4, ED3.2, ED4.1, IU4.1 &  &  &  \\ \hline
-  FI4.3 & Validazione dell'aula associata & BF4, ED3.7, IU3.4, IU4.1 &  &  &  \\ \hline
-  FI4.4 & Validazione del docente associato & BF4, ED3.8, IU3.5, IU4.1 &  &  &  \\ \hline
-  FI4.5 & Registrazione di una prenotazione ricorrente & BF5, ED3.4, IU1.4, IU3.3, IU3.7, IU3.13 &  &  &  \\ \hline
-  FI4.6 & Obbligatorietà della data di termine della ricorrenza & BF5, ED3.4, IU3.8, IU4.1 &  &  &  \\ \hline
-  FI4.7 & Validazione della data di termine della ricorrenza & BF5, ED3.5, ED4.2, IU4.1 &  &  &  \\ \hline
-  FI4.8 & Generazione delle occorrenze settimanali & BF5, ED3.6 &  &  &  \\ \hline
-  FI4.9 & Limite della ricorrenza & BF5, ED3.4 &  &  &  \\ \hline
-  FI4.10 & Assegnazione dei dati alle occorrenze & BF5 &  &  &  \\ \hline
-  FI4.11 & Controllo delle sovrapposizioni relative all'aula & BF4, BF5, IU4.5, IU4.14 &  &  &  \\ \hline
-  FI4.12 & Controllo delle sovrapposizioni relative al docente & BF4, BF5, IU4.5, IU4.14 &  &  &  \\ \hline
-  FI4.13 & Blocco della registrazione di una serie ricorrente con conflitti & BF5, IU4.5, IU4.14 &  &  &  \\ \hline
-  FI4.14 & Prenotazioni consecutive & BF4, BF5 &  &  &  \\ \hline
-  FI4.15 & Visualizzazione dell'elenco delle prenotazioni & BF6, BF7, BF8, IU1.3, IU3.11, IU3.17 &  &  &  \\ \hline
-  FI4.16 & Ordinamento cronologico delle prenotazioni & BF6 &  &  &  \\ \hline
-  FI4.17 & Visualizzazione delle prenotazioni indipendentemente dal loro stato & BF6, BF9, BF10, ED5.1, IU3.12 &  &  &  \\ \hline
-  FI4.18 & Visualizzazione dei dettagli di una prenotazione & BF6, ED3.1, IU3.11 &  &  &  \\ \hline
-  FI4.19 & Filtro delle prenotazioni per aula & BF6, BF7, ED5.2, IU3.11, IU3.14, IU3.16, IU3.17, IU4.3 &  &  &  \\ \hline
-  FI4.20 & Filtro delle prenotazioni per docente & BF6, BF7, ED5.3, IU3.11, IU3.15--IU3.17, IU4.3 &  &  &  \\ \hline
-  FI4.21 & Cancellazione di una prenotazione singola & BF7, BF9, BF10, IU3.9, IU3.10, IU4.2, IU4.7 &  &  &  \\ \hline
-  FI4.22 & Conservazione delle altre occorrenze della serie & BF7, ED3.6 &  &  &  \\ \hline
-  FI4.23 & Cancellazione delle occorrenze future di una serie ricorrente & BF8, BF9, BF10, ED3.6, IU3.9, IU3.10, IU4.2, IU4.7, IU4.10 &  &  &  \\ \hline
-  FI4.24 & Validazione dell'intervallo temporale della prenotazione & BF4, BF5, ED4.2--ED4.4, ED4.6, IU4.1 &  &  &  \\ \hline
-  FI4.25 & Blocco delle prenotazioni con inizio nel passato & BF4, BF5, IU4.2 &  &  &  \\ \hline
-  FI5.1 & Caricamento automatico dell'archivio & NF1 &  &  &  \\ \hline
-  FI5.2 & Salvataggio automatico dell'archivio & BF1, NF1 &  &  &  \\ \hline
-  FI5.3 & Avvio con archivio vuoto & BF1 &  &  &  \\ \hline
-  FI5.4 & Errore di caricamento dell'archivio & IU4.12 &  &  &  \\ \hline
-  FI5.5 & Gestione degli errori di salvataggio & IU4.13, NF2 &  &  &  \\
+  FI1.1 & Registrazione nuova aula & BF1, ED1.1, IU1.4, IU2.2 & GestoreAula.aggiungi(Aula); Archivio.aggiungiAula(Aula); AuleController.inserisciAula(); AuleView.fxml &  &  \\ \hline
+  FI1.2 & Campi obbligatori dell'aula & BF1, BF2, ED1.2, ED4.1, IU4.1 & GestoreAule.aggiungi / modifica, verificaDatiAula (privato); DatiNonValidiException &  &  \\ \hline
+  FI1.3 & Validazione della capienza & BF1, BF2, ED1.4, IU4.1 & GestoreAule.verificaDatiAula (privato); DatiNonValidiException; AuleController.inserisciAula (conversione del testo) &  &  \\ \hline
+  FI1.4 & Validazione del piano & BF1, BF2, ED1.5, IU4.1 & GestoreAule.verificaDatiAula (privato); DatiNonValidiException; AuleController.inserisciAula (conversione del testo)  &  &  \\ \hline
+  FI1.5 & Unicità del codice identificativo dell'aula & BF1, BF2, ED1.3, IU4.1 & GestoreAule.verificaUnicitaCodice (privato); DuplicatoException &  &  \\ \hline
+  FI1.6 & Modifica dei dati di un'aula & BF2, ED1.1, IU1.5, IU2.3, IU4.8 & GestoreAule.verificaModifica, modifica; AuleController.modificaAula(); AuleView.fxml &  &  \\ \hline
+  FI1.7 & Conservazione delle prenotazioni associate a un'aula modificata & BF2, IU4.8, IU4.9 & GestoreAule.modifica (copia dei nuovi dati nello stesso oggetto Aula); ConsultazionePrenotazioni.getPrenotazioniNonConcluse(Aula) &  &  \\ \hline
+  FI1.8 & Eliminazione di un'aula & BF9, ED5.1, ED5.2, IU4.6 & GestoreAule.elimina(Aula); Aula.setEliminata; Archivio.rimuoviAula; AuleController.eliminaAula() (SD03)  &  &  \\ \hline
+  FI1.9 & Blocco dell'eliminazione di un'aula con prenotazioni in corso & BF9, IU4.2, IU4.4 & ConsultazionePrenotazioni.getPrenotazioniNonConcluse(Aula); 
+Prenotazione.getStato; OperazioneNonConsentitaException (SD03) &  &  \\ \hline
+  FI1.10 & Blocco dell'eliminazione di un'aula con prenotazioni future & BF9, IU4.2, IU4.4 & ConsultazionePrenotazioni.getPrenotazioniNonConcluse(Aula); Prenotazione.getStato; OperazioneNonConsentitaException (SD03) &  &  \\ \hline
+  FI1.11 & Rimozione definitiva di un'aula senza prenotazioni & BF9, ED1.3 & GestoreAule.elimina; Archivio.rimuoviAula (aula senza prenotazioni, SD03) &  &  \\ \hline
+  FI1.12 & Visualizzazione dell'elenco delle aule & BF2, IU1.3, IU2.4 &  GestoreAule.getAule(); AuleController.aggiorna(), mostraTutte(), mostraAule (privato) &  &  \\ \hline
+  FI1.13 & Visualizzazione dei dettagli di un'aula & BF2, ED1.1, IU2.1, IU2.4 & AuleController: aula selezionata in tblAule, dati mostrati nel form di AuleView.fxml &  &  \\ \hline
+  FI1.14 & Ricerca delle aule per nome & BF2, ED4.5, IU2.4, IU2.6, IU4.3 & GestoreAule.cercaPerNome; AuleController.cercaAule(), cmbCriterio (AuleController.Criterio) &  &  \\ \hline
+  FI1.15 & Ricerca delle aule per nome senza distinzione tra maiuscole e minuscole & BF2 & GestoreAule.cercaPerNome &  &  \\ \hline
+  FI1.16 & Ricerca di un'aula per codice identificativo & BF2, ED4.5, IU2.4, IU2.6, IU4.3 & GestoreAule.cercaPerCodice; AuleController.cercaAule() &  &  \\ \hline
+  FI1.17 & Ricerca delle aule per codice senza distinzione tra maiuscole e minuscole & BF2 & GestoreAule.cercaPerCodice &  &  \\ \hline
+  FI1.18 & Ricerca delle aule per capienza minima & BF2, IU2.4, IU2.6, IU4.3 & GestoreAule.cercaPerCapienzaMinima; AuleController.cercaAule() &  &  \\ \hline
+  FI1.19 & Validazione della capienza minima & BF2, ED6.2, IU4.1 & GestoreAule.cercaPerCapienzaMinima (DatiNonValidiException); AuleController.cercaAule() &  &  \\ \hline
+  FI1.20 & Parametri obbligatori della ricerca per capienza & BF2, ED6.3, IU4.1 & AuleController.cercaAule(); GestoreAule.cercaPerCapienzaMinima &  &  \\ \hline
+  FI1.21 & Esclusione delle aule eliminate & BF9 & GestoreAule.getAule, cercaPerNome, cercaPerCodice, cercaPerCapienzaMinima; Aula.isEliminata &  &  \\ \hline
+  FI1.22 & Validazione dei valori di ricerca testuali delle aule & ED6.4, IU4.1 & GestoreAule.cercaPerNome, cercaPerCodice (DatiNonValidiException) &  &  \\ \hline
+  FI2.1 & Registrazione nuovo docente & BF1, ED2.1, IU1.4, IU2.2 & GestoreDocenti.aggiungi(Docente); Archivio.aggiungiDocente; DocentiController.inserisciDocente(); DocentiView.fxml &  &  \\ \hline
+  FI2.2 & Campi obbligatori del docente & BF1, BF3, ED2.2, ED4.1, IU4.1 & GestoreDocenti.verificaDatiDocente (privato); DatiNonValidiException &  &  \\ \hline
+  FI2.3 & Validazione dell'indirizzo e-mail istituzionale & BF1, BF3, ED2.3, IU4.1 & GestoreDocenti.verificaDatiDocente (privato); DatiNonValidiException &  &  \\ \hline
+  FI2.4 & Unicità dell'indirizzo e-mail istituzionale & BF1, BF3, ED2.4, IU4.1 & GestoreDocenti.verificaUnicitaEmail (privato); DuplicatoException &  &  \\ \hline
+  FI2.5 & Modifica dei dati di un docente & BF3, ED2.1, IU1.5, IU2.3 & GestoreDocenti.modifica; DocentiController.modificaDocente(); DocentiView.fxml &  &  \\ \hline
+  FI2.6 & Conservazione delle prenotazioni associate a un docente modificato & BF3 & GestoreDocenti.modifica (copia dei nuovi dati nello stesso oggetto Docente) &  &  \\ \hline
+  FI2.7 & Eliminazione di un docente & BF10, ED5.1, ED5.3, IU4.6 & GestoreDocenti.elimina(Docente); Docente.setEliminato; Archivio.rimuoviDocente; DocentiController.eliminaDocente() &  &  \\ \hline
+  FI2.8 & Blocco dell'eliminazione di un docente con prenotazioni in corso & BF10, IU4.2, IU4.4 & ConsultazionePrenotazioni.getPrenotazioniNonConcluse(Docente); OperazioneNonConsentitaException &  &  \\ \hline
+  FI2.9 & Blocco dell'eliminazione di un docente con prenotazioni future & BF10, IU4.2, IU4.4 & ConsultazionePrenotazioni.getPrenotazioniNonConcluse(Docente); OperazioneNonConsentitaException &  &  \\ \hline
+  FI2.10 & Rimozione definitiva di un docente senza prenotazioni & BF10, ED2.4 & GestoreDocenti.elimina; Archivio.rimuoviDocente (docente senza prenotazioni) &  &  \\ \hline
+  FI2.11 & Visualizzazione dell'elenco dei docenti & BF3, IU1.3, IU2.5 & GestoreDocenti.getDocentiOrdinati(); DocentiController.aggiorna(), mostraTutti(), mostraDocenti (privato) &  &  \\ \hline
+  FI2.12 & Visualizzazione dei dettagli di un docente & BF3, ED2.1, IU2.1, IU2.5 & DocentiController: docente selezionato in tblDocenti, dati mostrati nel form di DocentiView.fxml &  &  \\ \hline
+  FI2.13 & Ordinamento dei docenti per cognome & BF3 & Docente.compareTo (cognome, poi nome); GestoreDocenti.getDocentiOrdinati &  &  \\ \hline
+  FI2.14 & Ordinamento dei docenti per nome & BF3 & Docente.compareTo (cognome, poi nome); GestoreDocenti.getDocentiOrdinati &  &  \\ \hline
+  FI2.15 & Ricerca dei docenti per cognome & BF3, ED4.5, IU2.5, IU2.7, IU4.3 & GestoreDocenti.cercaPerCognome; DocentiController.cercaDocenti() &  &  \\ \hline
+  FI2.16 & Ricerca dei docenti per cognome senza distinzione tra maiuscole e minuscole & BF3 & GestoreDocenti.cercaPerCognome &  &  \\ \hline
+  FI2.17 & Ricerca di un docente per e-mail istituzionale & BF3, ED2.5, ED4.5, IU2.5, IU2.7, IU4.3 & GestoreDocenti.cercaPerEmail; DocentiController.cercaDocenti() &  &  \\ \hline
+  FI2.18 & Ricerca dei docenti per e-mail senza distinzione tra maiuscole e minuscole & BF3 & GestoreDocenti.cercaPerEmail &  &  \\ \hline
+  FI2.19 & Esclusione dei docenti eliminati & BF10 & GestoreDocenti.getDocentiOrdinati, cercaPerCognome, cercaPerEmail; Docente.isEliminato &  &  \\ \hline
+  FI2.20 & Validazione dei valori di ricerca testuali dei docenti & ED6.4, IU4.1 &  GestoreDocenti.cercaPerCognome, cercaPerEmail (DatiNonValidiException) &  &  \\ \hline
+  FI3.1 & Ricerca delle aule disponibili & BF4, ED6.1, IU3.1, IU3.2, IU4.3 & ConsultazionePrenotazioni.cercaAuleDisponibili(data, oraInizio, oraFine); DisponibilitaController.cercaAuleDisponibili(), mostraAule (privato); DisponibilitaView.fxml (SD04) &  &  \\ \hline
+  FI3.2 & Parametri obbligatori della ricerca & BF4, ED6.1, IU4.1 & ConsultazionePrenotazioni.cercaAuleDisponibili (DatiNonValidiException); DisponibilitaController.cercaAuleDisponibili() &  &  \\ \hline
+  FI3.3 & Validazione della fascia oraria & BF4, ED4.2--ED4.4, IU4.1 & ConsultazionePrenotazioni.cercaAuleDisponibili; DisponibilitaController.cercaAuleDisponibili() (conversione hh:mm) &  &  \\ \hline
+  FI3.4 & Esclusione delle aule con prenotazioni sovrapposte & BF4, IU3.2 & ConsultazionePrenotazioni.cercaAuleDisponibili, filtraPerAula; Prenotazione.siSovrappone; Aula.isEliminata &  &  \\ \hline
+  FI3.5 & Filtro delle disponibilità per capienza minima & BF4, IU3.18, IU4.3 & ConsultazionePrenotazioni.cercaAuleDisponibili(data, oraInizio, oraFine, capienzaMinima); Aula.getCapienza &  &  \\ \hline
+  FI3.6 & Validazione della capienza minima nella ricerca delle disponibilità & BF4, ED6.2, IU4.1 & ConsultazionePrenotazioni.cercaAuleDisponibili(..., capienzaMinima) (DatiNonValidiException); DisponibilitaController &  &  \\ \hline
+  FI3.7 & Facoltatività del filtro per capienza minima & BF4, IU3.18 & Overload ConsultazionePrenotazioni.cercaAuleDisponibili a tre parametri; DisponibilitaController &  &  \\ \hline
+  FI4.1 & Registrazione di una prenotazione singola & BF4, ED3.1, ED3.3, IU1.4, IU3.3 & GestorePrenotazioni.inserisciSingola; FormPrenotazioneController.apri, confermaPrenotazione(); FormPrenotazioneView.fxml; PrenotazioniController.nuovaPrenotazione(); DisponibilitaController.prenotaAulaSelezionata() & &  \\ \hline
+  FI4.2 & Campi obbligatori della prenotazione & BF4, ED3.2, ED4.1, IU4.1 & GestorePrenotazioni.verificaDatiPrenotazione (privato); DatiNonValidiException &  &  \\ \hline
+  FI4.3 & Validazione dell'aula associata & BF4, ED3.7, IU3.4, IU4.1 & GestorePrenotazioni.verificaDatiPrenotazione (aula non eliminata); FormPrenotazioneController.apri (scelte di cmbAula da GestoreAule.getAule) &  &  \\ \hline
+  FI4.4 & Validazione del docente associato & BF4, ED3.8, IU3.5, IU4.1 & GestorePrenotazioni.verificaDatiPrenotazione (docente non eliminato); FormPrenotazioneController.apri (scelte di cmbDocente da GestoreDocenti.getDocentiOrdinati) &  &  \\ \hline
+  FI4.5 & Registrazione di una prenotazione ricorrente & BF5, ED3.4, IU1.4, IU3.3, IU3.7, IU3.13 & GestorePrenotazioni.inserisciRicorrente; SerieRicorrente; FormPrenotazioneController.confermaPrenotazione() (chkRicorrente, dpDataTermine) (SD01) &  &  \\ \hline
+  FI4.6 & Obbligatorietà della data di termine della ricorrenza & BF5, ED3.4, IU3.8, IU4.1 & GestorePrenotazioni.inserisciRicorrente (DatiNonValidiException se dataTermine è null) &  &  \\ \hline
+  FI4.7 & Validazione della data di termine della ricorrenza & BF5, ED3.5, ED4.2, IU4.1 & GestorePrenotazioni.inserisciRicorrente (dataTermine non precedente all'inizio) &  &  \\ \hline
+  FI4.8 & Generazione delle occorrenze settimanali & BF5, ED3.6 & GestorePrenotazioni.generaOccorrenze (privato) &  &  \\ \hline
+  FI4.9 & Limite della ricorrenza & BF5, ED3.4 & GestorePrenotazioni.generaOccorrenze (fino a dataTermine inclusa); SerieRicorrente.getDataTermine &  &  \\ \hline
+  FI4.10 & Assegnazione dei dati alle occorrenze & BF5 & GestorePrenotazioni.generaOccorrenze; Prenotazione.setSerie &  &  \\ \hline
+  FI4.11 & Controllo delle sovrapposizioni relative all'aula & BF4, BF5, IU4.5, IU4.14 & GestorePrenotazioni.verificaSovrapposizioni (privato); Prenotazione.siSovrappone; SovrapposizioneException.getConflittiAula &  &  \\ \hline
+  FI4.12 & Controllo delle sovrapposizioni relative al docente & BF4, BF5, IU4.5, IU4.14 & GestorePrenotazioni.verificaSovrapposizioni (privato); Prenotazione.siSovrappone; SovrapposizioneException.getConflittiDocente &  &  \\ \hline
+  FI4.13 & Blocco della registrazione di una serie ricorrente con conflitti & BF5, IU4.5, IU4.14 & GestorePrenotazioni.inserisciRicorrente (verifica di tutte le occorrenze prima dell'inserimento, SD01) &  &  \\ \hline
+  FI4.14 & Prenotazioni consecutive & BF4, BF5 & Prenotazione.siSovrappone (intervalli semiaperti $[$inizio, fine$)$) &  &  \\ \hline
+  FI4.15 & Visualizzazione dell'elenco delle prenotazioni & BF6, BF7, BF8, IU1.3, IU3.11, IU3.17 & ConsultazionePrenotazioni.getPrenotazioniOrdinate; PrenotazioniController.aggiorna(), mostraPrenotazioni (privato) &  &  \\ \hline
+  FI4.16 & Ordinamento cronologico delle prenotazioni & BF6 & ConsultazionePrenotazioni.getPrenotazioniOrdinate, filtraPerAula, filtraPerDocente &  &  \\ \hline
+  FI4.17 & Visualizzazione delle prenotazioni indipendentemente dal loro stato & BF6, BF9, BF10, ED5.1, IU3.12 & ConsultazionePrenotazioni.getPrenotazioniOrdinate; Prenotazione.getStato(adesso); PrenotazioniController (colonna Stato di tblPrenotazioni) &  &  \\ \hline
+  FI4.18 & Visualizzazione dei dettagli di una prenotazione & BF6, ED3.1, IU3.11 & PrenotazioniController: colonne di tblPrenotazioni, prenotazione selezionata &  &  \\ \hline
+  FI4.19 & Filtro delle prenotazioni per aula & BF6, BF7, ED5.2, IU3.11, IU3.14, IU3.16, IU3.17, IU4.3 & ConsultazionePrenotazioni.filtraPerAula, getAulePerFiltro; PrenotazioniController.filtraPerAula(), cmbFiltroAula &  &  \\ \hline
+  FI4.20 & Filtro delle prenotazioni per docente & BF6, BF7, ED5.3, IU3.11, IU3.15--IU3.17, IU4.3 & ConsultazionePrenotazioni.filtraPerDocente, getDocentiPerFiltro; PrenotazioniController.filtraPerDocente(), cmbFiltroDocente &  &  \\ \hline
+  FI4.21 & Cancellazione di una prenotazione singola & BF7, BF9, BF10, IU3.9, IU3.10, IU4.2, IU4.7 & GestorePrenotazioni.cancella (OperazioneNonConsentitaException se non futura); PrenotazioniController.cancellaPrenotazione() &  &  \\ \hline
+  FI4.22 & Conservazione delle altre occorrenze della serie & BF7, ED3.6 & GestorePrenotazioni.cancella (rimuove solo la prenotazione indicata) &  &  \\ \hline
+  FI4.23 & Cancellazione delle occorrenze future di una serie ricorrente & BF8, BF9, BF10, ED3.6, IU3.9, IU3.10, IU4.2, IU4.7, IU4.10 & GestorePrenotazioni.getOccorrenzeFuture, cancellaOccorrenzeFuture; PrenotazioniController.cancellaSerie() (SD02) &  &  \\ \hline
+  FI4.24 & Validazione dell'intervallo temporale della prenotazione & BF4, BF5, ED4.2--ED4.4, ED4.6, IU4.1 & GestorePrenotazioni.verificaDatiPrenotazione (fine dopo inizio, durata inferiore a sette giorni) &  &  \\ \hline
+  FI4.25 & Blocco delle prenotazioni con inizio nel passato & BF4, BF5, IU4.2 & GestorePrenotazioni.verificaDatiPrenotazione (istante letto dal Clock); OperazioneNonConsentitaException &  &  \\ \hline
+  FI5.1 & Caricamento automatico dell'archivio & NF1 & App.start; Persistenza.carica; PersistenzaSuFile.carica (SD05) &  &  \\ \hline
+  FI5.2 & Salvataggio automatico dell'archivio & BF1, NF1 & Persistenza.salva invocato da ogni metodo di modifica di GestoreAule, GestoreDocenti, GestorePrenotazioni (SD06) &  &  \\ \hline
+  FI5.3 & Avvio con archivio vuoto & BF1 & PersistenzaSuFile.carica (file assente: nuovo Archivio vuoto) &  &  \\ \hline
+  FI5.4 & Errore di caricamento dell'archivio & IU4.12 & PersistenzaSuFile.carica (PersistenzaException); App.start; Avvisi.mostraErrore; Platform.exit (SD05) &  &  \\ \hline
+  FI5.5 & Gestione degli errori di salvataggio & IU4.13, NF2 & Ripristino dello stato nei gestori; PersistenzaSuFile.salva (file temporaneo poi sostituito a quello dell'archivio); Avvisi.mostraErrore (SD06) &  &  \\
 \end{tabellatracciabilita}
 
 \Needspace*{14\baselineskip}
