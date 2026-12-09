@@ -91,115 +91,115 @@ Prenotazione.getStato; OperazioneNonConsentitaException (SD03) &  &  \\ \hline
 \Needspace*{14\baselineskip}
 \subsection{Business flow}
 \begin{tabellatracciabilita}
-  BF1 & Configurazione iniziale dell'archivio & FI1.1--FI1.5, FI2.1--FI2.4, FI5.2, FI5.3 &  &  &  \\ \hline
-  BF2 & Aggiornamento dei dati di un'aula & FI1.2, FI1.3, FI1.4, FI1.5, FI1.6, FI1.7, FI1.12, FI1.13, FI1.14, FI1.15, FI1.16, FI1.17, FI1.18, FI1.19, FI1.20 &  &  &  \\ \hline
-  BF3 & Aggiornamento dei dati di un docente & FI2.2--FI2.6, FI2.11--FI2.18 &  &  &  \\ \hline
-  BF4 & Prenotazione singola di un'aula & FI3.1--FI3.7, FI4.1--FI4.4, FI4.11, FI4.12, FI4.14, FI4.24, FI4.25 &  &  &  \\ \hline
-  BF5 & Pianificazione di una serie ricorrente & FI4.5--FI4.14, FI4.24, FI4.25 &  &  &  \\ \hline
-  BF6 & Consultazione delle prenotazioni di un'aula o di un docente & FI4.15--FI4.20 &  &  &  \\ \hline
-  BF7 & Cancellazione di una prenotazione & FI4.15, FI4.19, FI4.20, FI4.21, FI4.22 &  &  &  \\ \hline
-  BF8 & Cancellazione di una serie ricorrente & FI4.15, FI4.23 &  &  &  \\ \hline
-  BF9 & Eliminazione di un'aula & FI1.8--FI1.10, FI1.11, FI1.21, FI4.17, FI4.21, FI4.23 &  &  &  \\ \hline
-  BF10 & Eliminazione di un docente & FI2.7--FI2.9, FI2.10, FI2.19, FI4.17, FI4.21, FI4.23 &  &  &  \\
+  BF1 & Configurazione iniziale dell'archivio & FI1.1--FI1.5, FI2.1--FI2.4, FI5.2, FI5.3 & GestoreAule.aggiungi; GestoreDocenti.aggiungi; PersistenzaSuFile.carica (archivio vuoto se il file non esiste); App.start &  &  \\ \hline
+  BF2 & Aggiornamento dei dati di un'aula & FI1.2, FI1.3, FI1.4, FI1.5, FI1.6, FI1.7, FI1.12, FI1.13, FI1.14, FI1.15, FI1.16, FI1.17, FI1.18, FI1.19, FI1.20 & GestoreAule; AuleController; AuleView.fxml &  &  \\ \hline
+  BF3 & Aggiornamento dei dati di un docente & FI2.2--FI2.6, FI2.11--FI2.18 & GestoreDocenti; DocentiController; DocentiView.fxml &  &  \\ \hline
+  BF4 & Prenotazione singola di un'aula & FI3.1--FI3.7, FI4.1--FI4.4, FI4.11, FI4.12, FI4.14, FI4.24, FI4.25 & ConsultazionePrenotazioni.cercaAuleDisponibili; DisponibilitaController.cercaAuleDisponibili(), prenotaAulaSelezionata(); FormPrenotazioneController; GestorePrenotazioni.inserisciSingola &  &  \\ \hline
+  BF5 & Pianificazione di una serie ricorrente & FI4.5--FI4.14, FI4.24, FI4.25 & GestorePrenotazioni.inserisciRicorrente; SerieRicorrente; FormPrenotazioneController (SD01) &  &  \\ \hline
+  BF6 & Consultazione delle prenotazioni di un'aula o di un docente & FI4.15--FI4.20 & ConsultazionePrenotazioni.getPrenotazioniOrdinate, filtraPerAula, filtraPerDocente; PrenotazioniController; PrenotazioniView.fxml &  &  \\ \hline
+  BF7 & Cancellazione di una prenotazione & FI4.15, FI4.19, FI4.20, FI4.21, FI4.22 & GestorePrenotazioni.cancella; PrenotazioniController.cancellaPrenotazione() &  &  \\ \hline
+  BF8 & Cancellazione di una serie ricorrente & FI4.15, FI4.23 & GestorePrenotazioni.getOccorrenzeFuture, cancellaOccorrenzeFuture; PrenotazioniController.cancellaSerie() (SD02) &  &  \\ \hline
+  BF9 & Eliminazione di un'aula & FI1.8--FI1.10, FI1.11, FI1.21, FI4.17, FI4.21, FI4.23 & GestoreAule.elimina; ConsultazionePrenotazioni.getPrenotazioniNonConcluse(Aula); AuleController.eliminaAula() (SD03) &  &  \\ \hline
+  BF10 & Eliminazione di un docente & FI2.7--FI2.9, FI2.10, FI2.19, FI4.17, FI4.21, FI4.23 & GestoreDocenti.elimina; ConsultazionePrenotazioni.getPrenotazioniNonConcluse(Docente); DocentiController.eliminaDocente() &  &  \\
 \end{tabellatracciabilita}
 
 \Needspace*{14\baselineskip}
 \subsection{Esigenze di dati e informazioni}
 \begin{tabellatracciabilita}
-  ED1.1 & Informazioni dell'aula & FI1.1, FI1.6, FI1.13 &  &  &  \\ \hline
-  ED1.2 & Obbligatorietà delle informazioni dell'aula & FI1.2, IU1.7 &  &  &  \\ \hline
-  ED1.3 & Univocità del codice identificativo & ED4.5, ED5.2, FI1.5, FI1.11 &  &  &  \\ \hline
-  ED1.4 & Validità della capienza & FI1.3 &  &  &  \\ \hline
-  ED1.5 & Validità del piano & FI1.4 &  &  &  \\ \hline
-  ED2.1 & Informazioni del docente & FI2.1, FI2.5, FI2.12 &  &  &  \\ \hline
-  ED2.2 & Obbligatorietà delle informazioni del docente & FI2.2, IU1.7 &  &  &  \\ \hline
-  ED2.3 & Validità dell'indirizzo e-mail & FI2.3 &  &  &  \\ \hline
-  ED2.4 & Univocità dell'indirizzo e-mail istituzionale & ED4.5, ED5.3, FI2.4, FI2.10 &  &  &  \\ \hline
-  ED2.5 & Identificativo del docente & FI2.17 &  &  &  \\ \hline
-  ED3.1 & Informazioni della prenotazione & FI4.1, FI4.18 &  &  &  \\ \hline
-  ED3.2 & Obbligatorietà delle informazioni della prenotazione & FI4.2, IU1.7 &  &  &  \\ \hline
-  ED3.3 & Tipo di attività & FI4.1, IU3.6 &  &  &  \\ \hline
-  ED3.4 & Data di termine della ricorrenza & FI4.5, FI4.6, FI4.9, IU3.8 &  &  &  \\ \hline
-  ED3.5 & Validità della data di termine & FI4.7 &  &  &  \\ \hline
-  ED3.6 & Associazione delle occorrenze & FI4.8, FI4.22, FI4.23, IU3.13 &  &  &  \\ \hline
-  ED3.7 & Associazione tra prenotazione e aula & FI4.3, IU3.4 &  &  &  \\ \hline
-  ED3.8 & Associazione tra prenotazione e docente & FI4.4, IU3.5 &  &  &  \\ \hline
-  ED4.1 & Campi di testo & FI1.2, FI2.2, FI4.2 &  &  &  \\ \hline
-  ED4.2 & Validità delle date & FI3.3, FI4.7, FI4.24, IU1.8 &  &  &  \\ \hline
-  ED4.3 & Validità degli orari & FI3.3, FI4.24, IU1.8 &  &  &  \\ \hline
-  ED4.4 & Validità degli intervalli temporali & FI3.3, FI4.24 &  &  &  \\ \hline
-  ED4.5 & Spazi iniziali e finali & ED1.3, ED2.4, FI1.14, FI1.16, FI2.15, FI2.17 &  &  &  \\ \hline
-  ED4.6 & Durata massima della prenotazione & FI4.24 &  &  &  \\ \hline
-  ED5.1 & Conservazione delle prenotazioni concluse & FI1.8, FI2.7, FI4.17 &  &  &  \\ \hline
-  ED5.2 & Dati delle aule nello storico & ED1.3, FI1.8, FI4.19 &  &  &  \\ \hline
-  ED5.3 & Dati dei docenti nello storico & ED2.4, FI2.7, FI4.20 &  &  &  \\ \hline
-  ED6.1 & Parametri della ricerca delle disponibilità & FI3.1, FI3.2, IU1.7, IU3.1 &  &  &  \\ \hline
-  ED6.2 & Validità della capienza minima & FI1.19, FI3.6 &  &  &  \\ \hline
-  ED6.3 & Obbligatorietà della capienza minima & FI1.20, IU1.7 &  &  &  \\ \hline
-  ED6.4 & Obbligatorietà del valore di ricerca testuale & FI1.22, FI2.20, IU4.1 &  &  &  \\
+  ED1.1 & Informazioni dell'aula & FI1.1, FI1.6, FI1.13 & Aula (codice, nome, edificio, piano, capienza) &  &  \\ \hline
+  ED1.2 & Obbligatorietà delle informazioni dell'aula & FI1.2, IU1.7 & GestoreAule.verificaDatiAula (privato) &  &  \\ \hline
+  ED1.3 & Univocità del codice identificativo & ED4.5, ED5.2, FI1.5, FI1.11 & GestoreAule.verificaUnicitaCodice (privato), anche tra le aule eliminate &  &  \\ \hline
+  ED1.4 & Validità della capienza & FI1.3 & GestoreAule.verificaDatiAula (capienza maggiore di zero) &  &  \\ \hline
+  ED1.5 & Validità del piano & FI1.4 & GestoreAule.verificaDatiAula (piano) &  &  \\ \hline
+  ED2.1 & Informazioni del docente & FI2.1, FI2.5, FI2.12 & Docente (email, nome, cognome) &  &  \\ \hline
+  ED2.2 & Obbligatorietà delle informazioni del docente & FI2.2, IU1.7 & GestoreDocenti.verificaDatiDocente (privato) &  &  \\ \hline
+  ED2.3 & Validità dell'indirizzo e-mail & FI2.3 & GestoreDocenti.verificaDatiDocente (formato dell'e-mail) &  &  \\ \hline
+  ED2.4 & Univocità dell'indirizzo e-mail istituzionale & ED4.5, ED5.3, FI2.4, FI2.10 & GestoreDocenti.verificaUnicitaEmail (privato), anche tra i docenti eliminati &  &  \\ \hline
+  ED2.5 & Identificativo del docente & FI2.17 & Docente.getEmail; GestoreDocenti.cercaPerEmail &  &  \\ \hline
+  ED3.1 & Informazioni della prenotazione & FI4.1, FI4.18 & Prenotazione (aula, docente, tipo, denominazione, inizio, fine, serie) &  &  \\ \hline
+  ED3.2 & Obbligatorietà delle informazioni della prenotazione & FI4.2, IU1.7 & GestorePrenotazioni.verificaDatiPrenotazione (privato) &  &  \\ \hline
+  ED3.3 & Tipo di attività & FI4.1, IU3.6 & TipoAttivita (LEZIONE, ESAME, SEMINARIO, ...) &  &  \\ \hline
+  ED3.4 & Data di termine della ricorrenza & FI4.5, FI4.6, FI4.9, IU3.8 & SerieRicorrente.dataTermine; GestorePrenotazioni.inserisciRicorrente &  &  \\ \hline
+  ED3.5 & Validità della data di termine & FI4.7 & GestorePrenotazioni.inserisciRicorrente &  &  \\ \hline
+  ED3.6 & Associazione delle occorrenze & FI4.8, FI4.22, FI4.23, IU3.13 & SerieRicorrente condivisa dalle occorrenze; Prenotazione.getSerie, setSerie &  &  \\ \hline
+  ED3.7 & Associazione tra prenotazione e aula & FI4.3, IU3.4 & Associazione Prenotazione verso Aula (Prenotazione.getAula) &  &  \\ \hline
+  ED3.8 & Associazione tra prenotazione e docente & FI4.4, IU3.5 & Associazione Prenotazione verso Docente (Prenotazione.getDocente) &  &  \\ \hline
+  ED4.1 & Campi di testo & FI1.2, FI2.2, FI4.2 & GestoreAule.verificaDatiAula; GestoreDocenti.verificaDatiDocente; GestorePrenotazioni.verificaDatiPrenotazione &  &  \\ \hline
+  ED4.2 & Validità delle date & FI3.3, FI4.7, FI4.24, IU1.8 & LocalDate; DatePicker nei file FXML (dpData, dpDataTermine); GestorePrenotazioni.inserisciRicorrente &  &  \\ \hline
+  ED4.3 & Validità degli orari & FI3.3, FI4.24, IU1.8 & LocalTime; conversione hh:mm in DisponibilitaController e FormPrenotazioneController &  &  \\ \hline
+  ED4.4 & Validità degli intervalli temporali & FI3.3, FI4.24 & GestorePrenotazioni.verificaDatiPrenotazione; ConsultazionePrenotazioni.cercaAuleDisponibili &  &  \\ \hline
+  ED4.5 & Spazi iniziali e finali & ED1.3, ED2.4, FI1.14, FI1.16, FI2.15, FI2.17 & GestoreAule e GestoreDocenti (spazi iniziali e finali ignorati in validazione e confronti) &  &  \\ \hline
+  ED4.6 & Durata massima della prenotazione & FI4.24 & GestorePrenotazioni.verificaDatiPrenotazione (durata inferiore a sette giorni) &  &  \\ \hline
+  ED5.1 & Conservazione delle prenotazioni concluse & FI1.8, FI2.7, FI4.17 & Aula.eliminata, Docente.eliminato (eliminazione logica); GestoreAule.elimina; GestoreDocenti.elimina &  &  \\ \hline
+  ED5.2 & Dati delle aule nello storico & ED1.3, FI1.8, FI4.19 & Aula conservata nell'Archivio; ConsultazionePrenotazioni.getAulePerFiltro &  &  \\ \hline
+  ED5.3 & Dati dei docenti nello storico & ED2.4, FI2.7, FI4.20 & Docente conservato nell'Archivio; ConsultazionePrenotazioni.getDocentiPerFiltro &  &  \\ \hline
+  ED6.1 & Parametri della ricerca delle disponibilità & FI3.1, FI3.2, IU1.7, IU3.1 & ConsultazionePrenotazioni.cercaAuleDisponibili (data, oraInizio, oraFine) &  &  \\ \hline
+  ED6.2 & Validità della capienza minima & FI1.19, FI3.6 & ConsultazionePrenotazioni.cercaAuleDisponibili; GestoreAule.cercaPerCapienzaMinima (capienza maggiore di zero) &  &  \\ \hline
+  ED6.3 & Obbligatorietà della capienza minima & FI1.20, IU1.7 & AuleController.cercaAule(); GestoreAule.cercaPerCapienzaMinima &  &  \\ \hline
+  ED6.4 & Obbligatorietà del valore di ricerca testuale & FI1.22, FI2.20, IU4.1 & GestoreAule.cercaPerNome, cercaPerCodice; GestoreDocenti.cercaPerCognome, cercaPerEmail &  &  \\
 \end{tabellatracciabilita}
 
 \Needspace*{14\baselineskip}
 \subsection{Interfacce utente}
 \begin{tabellatracciabilita}
-  IU1.1 & Interfaccia grafica & IU1.2 &  &  &  \\ \hline
-  IU1.2 & Organizzazione dell'interfaccia & IU1.1, IU2.4, IU2.5, IU3.11 &  &  &  \\ \hline
-  IU1.3 & Aggiornamento degli elenchi & FI1.12, FI2.11, FI4.15 &  &  &  \\ \hline
-  IU1.4 & Annullamento dell'inserimento & FI1.1, FI2.1, FI4.1, FI4.5 &  &  &  \\ \hline
-  IU1.5 & Annullamento della modifica & FI1.6, FI2.5 &  &  &  \\ \hline
-  IU1.6 & Identificazione dei campi & IU1.7, IU1.8 &  &  &  \\ \hline
-  IU1.7 & Identificazione dei campi obbligatori & ED1.2, ED2.2, ED3.2, ED6.1, ED6.3, IU1.6 &  &  &  \\ \hline
-  IU1.8 & Formato delle informazioni & ED4.2, ED4.3, IU1.6 &  &  &  \\ \hline
-  IU2.1 & Selezione di un'aula o di un docente & FI1.13, FI2.12 &  &  &  \\ \hline
-  IU2.2 & Moduli di inserimento & FI1.1, FI2.1 &  &  &  \\ \hline
-  IU2.3 & Moduli di modifica & FI1.6, FI2.5 &  &  &  \\ \hline
-  IU2.4 & Organizzazione della sezione delle aule & FI1.12--FI1.14, FI1.16, FI1.18, IU1.2 &  &  &  \\ \hline
-  IU2.5 & Organizzazione della sezione dei docenti & FI2.11, FI2.12, FI2.15, FI2.17, IU1.2 &  &  &  \\ \hline
-  IU2.6 & Selezione del criterio di ricerca delle aule & FI1.14, FI1.16, FI1.18 &  &  &  \\ \hline
-  IU2.7 & Selezione del criterio di ricerca dei docenti & FI2.15, FI2.17 &  &  &  \\ \hline
-  IU3.1 & Campi di ricerca delle disponibilità & ED6.1, FI3.1, IU3.18 &  &  &  \\ \hline
-  IU3.2 & Risultati della ricerca & FI3.1, FI3.4 &  &  &  \\ \hline
-  IU3.3 & Modulo di prenotazione & FI4.1, FI4.5 &  &  &  \\ \hline
-  IU3.4 & Selezione dell'aula & FI4.3, ED3.7 &  &  &  \\ \hline
-  IU3.5 & Selezione del docente & FI4.4, ED3.8 &  &  &  \\ \hline
-  IU3.6 & Selezione del tipo di attività & ED3.3 &  &  &  \\ \hline
-  IU3.7 & Attivazione della ricorrenza settimanale & FI4.5 &  &  &  \\ \hline
-  IU3.8 & Campo data di termine & FI4.6, ED3.4 &  &  &  \\ \hline
-  IU3.9 & Selezione della prenotazione da cancellare & FI4.21, FI4.23 &  &  &  \\ \hline
-  IU3.10 & Scelta della modalità di cancellazione & FI4.21, FI4.23 &  &  &  \\ \hline
-  IU3.11 & Organizzazione della sezione delle prenotazioni & FI4.15, FI4.18--FI4.20, IU1.2 &  &  &  \\ \hline
-  IU3.12 & Identificazione dello stato delle prenotazioni & FI4.17 &  &  &  \\ \hline
-  IU3.13 & Identificazione delle prenotazioni ricorrenti & FI4.5, ED3.6 &  &  &  \\ \hline
-  IU3.14 & Identificazione delle aule eliminate nei filtri & FI4.19 &  &  &  \\ \hline
-  IU3.15 & Identificazione dei docenti eliminati nei filtri & FI4.20 &  &  &  \\ \hline
-  IU3.16 & Identificazione dei filtri applicati & FI4.19, FI4.20 &  &  &  \\ \hline
-  IU3.17 & Rimozione dei filtri & FI4.15, FI4.19, FI4.20 &  &  &  \\ \hline
-  IU3.18 & Campo della capienza minima & FI3.5, FI3.7, IU3.1 &  &  &  \\ \hline
-  IU4.1 & Segnalazione degli errori nei dati & ED6.4, FI1.2, FI1.3, FI1.4, FI1.5, FI1.19, FI1.20, FI1.22, FI2.2, FI2.3, FI2.4, FI2.20, FI3.2, FI3.3, FI3.6, FI4.2, FI4.3, FI4.4, FI4.6, FI4.7, FI4.24 &  &  &  \\ \hline
-  IU4.2 & Segnalazione delle operazioni non consentite & FI1.9, FI1.10, FI2.8, FI2.9, FI4.21, FI4.23, FI4.25 &  &  &  \\ \hline
-  IU4.3 & Ricerche senza risultati & FI1.14, FI1.16, FI1.18, FI2.15, FI2.17, FI3.1, FI3.5, FI4.19, FI4.20 &  &  &  \\ \hline
-  IU4.4 & Prenotazioni che impediscono l'eliminazione & FI1.9, FI1.10, FI2.8, FI2.9 &  &  &  \\ \hline
-  IU4.5 & Segnalazione dei conflitti & FI4.11--FI4.13 &  &  &  \\ \hline
-  IU4.6 & Conferma dell'eliminazione & FI1.8, FI2.7, IU4.11 &  &  &  \\ \hline
-  IU4.7 & Conferma della cancellazione & FI4.21, FI4.23, IU4.11 &  &  &  \\ \hline
-  IU4.8 & Conferma della modifica di un'aula con prenotazioni non concluse & FI1.6, FI1.7, IU4.11 &  &  &  \\ \hline
-  IU4.9 & Prenotazioni interessate nella conferma di modifica & FI1.7 &  &  &  \\ \hline
-  IU4.10 & Numero di occorrenze nella conferma & FI4.23 &  &  &  \\ \hline
-  IU4.11 & Scelta di conferma o annullamento & IU4.6, IU4.7, IU4.8 &  &  &  \\ \hline
-  IU4.12 & Errore di caricamento dell'archivio & FI5.4 &  &  &  \\ \hline
-  IU4.13 & Errore di salvataggio dell'archivio & FI5.5, NF2 &  &  &  \\ \hline
-  IU4.14 & Prenotazioni in conflitto & FI4.11--FI4.13 &  &  &  \\
+  IU1.1 & Interfaccia grafica & IU1.2 & Package gui (JavaFX: file FXML e controller); App &  &  \\ \hline
+  IU1.2 & Organizzazione dell'interfaccia & IU1.1, IU2.4, IU2.5, IU3.11 & FinestraPrincipaleView.fxml (TabPane con quattro schede incluse con fx:include); FinestraPrincipaleController &  &  \\ \hline
+  IU1.3 & Aggiornamento degli elenchi & FI1.12, FI2.11, FI4.15 & Metodi aggiorna() dei controller; FinestraPrincipaleController.aggiornaScheda(Tab) &  &  \\ \hline
+  IU1.4 & Annullamento dell'inserimento & FI1.1, FI2.1, FI4.1, FI4.5 & AuleController.annulla(); DocentiController.annulla(); FormPrenotazioneController.annulla() &  &  \\ \hline
+  IU1.5 & Annullamento della modifica & FI1.6, FI2.5 & AuleController.annulla(); DocentiController.annulla() &  &  \\ \hline
+  IU1.6 & Identificazione dei campi & IU1.7, IU1.8 & Etichette dei campi in AuleView.fxml, DocentiView.fxml, DisponibilitaView.fxml, FormPrenotazioneView.fxml &  &  \\ \hline
+  IU1.7 & Identificazione dei campi obbligatori & ED1.2, ED2.2, ED3.2, ED6.1, ED6.3, IU1.6 & Etichette dei campi obbligatori nei file FXML (contrassegno *) &  &  \\ \hline
+  IU1.8 & Formato delle informazioni & ED4.2, ED4.3, IU1.6 & Indicazione del formato hh:mm e DatePicker in DisponibilitaView.fxml e FormPrenotazioneView.fxml &  &  \\ \hline
+  IU2.1 & Selezione di un'aula o di un docente & FI1.13, FI2.12 & AuleController (tblAule); DocentiController (tblDocenti) &  &  \\ \hline
+  IU2.2 & Moduli di inserimento & FI1.1, FI2.1 & Form di inserimento in AuleView.fxml e DocentiView.fxml; AuleController.inserisciAula(), DocentiController.inserisciDocente() &  &  \\ \hline
+  IU2.3 & Moduli di modifica & FI1.6, FI2.5 & Form di modifica in AuleView.fxml e DocentiView.fxml; AuleController.modificaAula(), DocentiController.modificaDocente() &  &  \\ \hline
+  IU2.4 & Organizzazione della sezione delle aule & FI1.12--FI1.14, FI1.16, FI1.18, IU1.2 & AuleView.fxml (ricerca, tabella, form); AuleController &  &  \\ \hline
+  IU2.5 & Organizzazione della sezione dei docenti & FI2.11, FI2.12, FI2.15, FI2.17, IU1.2 & DocentiView.fxml (ricerca, tabella, form); DocentiController &  &  \\ \hline
+  IU2.6 & Selezione del criterio di ricerca delle aule & FI1.14, FI1.16, FI1.18 & AuleController.Criterio (NOME, CODICE, CAPIENZA\_MINIMA), cmbCriterio &  &  \\ \hline
+  IU2.7 & Selezione del criterio di ricerca dei docenti & FI2.15, FI2.17 & DocentiController.Criterio (COGNOME, EMAIL), cmbCriterio &  &  \\ \hline
+  IU3.1 & Campi di ricerca delle disponibilità & ED6.1, FI3.1, IU3.18 & DisponibilitaView.fxml (data, ora di inizio, ora di fine, capienza minima); DisponibilitaController.dpData &  &  \\ \hline
+  IU3.2 & Risultati della ricerca & FI3.1, FI3.4 & DisponibilitaController.mostraAule (privato), tblAuleDisponibili &  &  \\ \hline
+  IU3.3 & Modulo di prenotazione & FI4.1, FI4.5 & FormPrenotazioneView.fxml (finestra modale); FormPrenotazioneController.apri(aulaPreselezionata) &  &  \\ \hline
+  IU3.4 & Selezione dell'aula & FI4.3, ED3.7 & FormPrenotazioneController: cmbAula, aula preselezionata da apri(aulaPreselezionata) &  &  \\ \hline
+  IU3.5 & Selezione del docente & FI4.4, ED3.8 & FormPrenotazioneController: cmbDocente &  &  \\ \hline
+  IU3.6 & Selezione del tipo di attività & ED3.3 & FormPrenotazioneController: cmbTipo (TipoAttivita) &  &  \\ \hline
+  IU3.7 & Attivazione della ricorrenza settimanale & FI4.5 & FormPrenotazioneController.chkRicorrente &  &  \\ \hline
+  IU3.8 & Campo data di termine & FI4.6, ED3.4 & FormPrenotazioneController.dpDataTermine &  &  \\ \hline
+  IU3.9 & Selezione della prenotazione da cancellare & FI4.21, FI4.23 & PrenotazioniController: prenotazione selezionata in tblPrenotazioni &  &  \\ \hline
+  IU3.10 & Scelta della modalità di cancellazione & FI4.21, FI4.23 & PrenotazioniController.btnCancellaSingola, btnCancellaSerie (cancellaPrenotazione(), cancellaSerie()) &  &  \\ \hline
+  IU3.11 & Organizzazione della sezione delle prenotazioni & FI4.15, FI4.18--FI4.20, IU1.2 & PrenotazioniView.fxml (filtri, tabella, comandi); PrenotazioniController &  &  \\ \hline
+  IU3.12 & Identificazione dello stato delle prenotazioni & FI4.17 & PrenotazioniController.mostraPrenotazioni (privato): colonna Stato da Prenotazione.getStato(adesso) &  &  \\ \hline
+  IU3.13 & Identificazione delle prenotazioni ricorrenti & FI4.5, ED3.6 & PrenotazioniController: colonna Ricorrente di tblPrenotazioni (Prenotazione.getSerie) &  &  \\ \hline
+  IU3.14 & Identificazione delle aule eliminate nei filtri & FI4.19 & PrenotazioniController: cmbFiltroAula riempita da ConsultazionePrenotazioni.getAulePerFiltro &  &  \\ \hline
+  IU3.15 & Identificazione dei docenti eliminati nei filtri & FI4.20 & PrenotazioniController: cmbFiltroDocente riempita da ConsultazionePrenotazioni.getDocentiPerFiltro &  &  \\ \hline
+  IU3.16 & Identificazione dei filtri applicati & FI4.19, FI4.20 & PrenotazioniController.mostraFiltroApplicato (privato) &  &  \\ \hline
+  IU3.17 & Rimozione dei filtri & FI4.15, FI4.19, FI4.20 & PrenotazioniController.rimuoviFiltri() &  &  \\ \hline
+  IU3.18 & Campo della capienza minima & FI3.5, FI3.7, IU3.1 & Campo capienza minima di DisponibilitaView.fxml; DisponibilitaController.cercaAuleDisponibili() &  &  \\ \hline
+  IU4.1 & Segnalazione degli errori nei dati & ED6.4, FI1.2, FI1.3, FI1.4, FI1.5, FI1.19, FI1.20, FI1.22, FI2.2, FI2.3, FI2.4, FI2.20, FI3.2, FI3.3, FI3.6, FI4.2, FI4.3, FI4.4, FI4.6, FI4.7, FI4.24 & Avvisi.mostraErrore con il messaggio di DatiNonValidiException o DuplicatoException &  &  \\ \hline
+  IU4.2 & Segnalazione delle operazioni non consentite & FI1.9, FI1.10, FI2.8, FI2.9, FI4.21, FI4.23, FI4.25 & Avvisi.mostraErrore con il messaggio di OperazioneNonConsentitaException &  &  \\ \hline
+  IU4.3 & Ricerche senza risultati & FI1.14, FI1.16, FI1.18, FI2.15, FI2.17, FI3.1, FI3.5, FI4.19, FI4.20 & Avvisi.mostraInfo quando la lista restituita dal service è vuota &  &  \\ \hline
+  IU4.4 & Prenotazioni che impediscono l'eliminazione & FI1.9, FI1.10, FI2.8, FI2.9 & OperazioneNonConsentitaException.getPrenotazioniCoinvolte; ConsultazionePrenotazioni.getPrenotazioniNonConcluse &  &  \\ \hline
+  IU4.5 & Segnalazione dei conflitti & FI4.11--FI4.13 & SovrapposizioneException; FormPrenotazioneController.confermaPrenotazione(); Avvisi.mostraErrore &  &  \\ \hline
+  IU4.6 & Conferma dell'eliminazione & FI1.8, FI2.7, IU4.11 & Avvisi.chiediConferma in AuleController.eliminaAula() e DocentiController.eliminaDocente() &  &  \\ \hline
+  IU4.7 & Conferma della cancellazione & FI4.21, FI4.23, IU4.11 & Avvisi.chiediConferma in PrenotazioniController.cancellaPrenotazione() e cancellaSerie() &  &  \\ \hline
+  IU4.8 & Conferma della modifica di un'aula con prenotazioni non concluse & FI1.6, FI1.7, IU4.11 & AuleController.modificaAula(); GestoreAule.verificaModifica; ConsultazionePrenotazioni.getPrenotazioniNonConcluse(Aula) &  &  \\ \hline
+  IU4.9 & Prenotazioni interessate nella conferma di modifica & FI1.7 & AuleController.modificaAula() (elenco delle prenotazioni non concluse nella conferma) &  &  \\ \hline
+  IU4.10 & Numero di occorrenze nella conferma & FI4.23 & PrenotazioniController.cancellaSerie(): numero di elementi di GestorePrenotazioni.getOccorrenzeFuture &  &  \\ \hline
+  IU4.11 & Scelta di conferma o annullamento & IU4.6, IU4.7, IU4.8 & Avvisi.chiediConferma (restituisce true o false) &  &  \\ \hline
+  IU4.12 & Errore di caricamento dell'archivio & FI5.4 & App.start; Avvisi.mostraErrore (SD05) &  &  \\ \hline
+  IU4.13 & Errore di salvataggio dell'archivio & FI5.5, NF2 & PersistenzaException; Avvisi.mostraErrore nei controller &  &  \\ \hline
+  IU4.14 & Prenotazioni in conflitto & FI4.11--FI4.13 & SovrapposizioneException.getConflittiAula, getConflittiDocente; FormPrenotazioneController &  &  \\
 \end{tabellatracciabilita}
 
 \Needspace*{14\baselineskip}
 \subsection{Requisiti non funzionali}
 \begin{tabellatracciabilita}
-  NF1 & Esecuzione locale & FI5.1, FI5.2 &  &  &  \\ \hline
-  NF2 & Integrità dell'archivio & FI5.5, IU4.13 &  &  &  \\ \hline
-  NF3 & Compilazione tramite Maven & NF4 &  &  &  \\ \hline
-  NF4 & Esecuzione dei test tramite Maven & NF3, NF5, NF6 &  &  &  \\ \hline
-  NF5 & Test unitari & NF4, NF6 &  &  &  \\ \hline
-  NF6 & Superamento dei test & NF4, NF5 &  &  &  \\ \hline
-  NF7 & Documentazione delle interfacce & NF8 &  &  &  \\ \hline
-  NF8 & Generazione della documentazione & NF7 &  &  &  \\
+  NF1 & Esecuzione locale & FI5.1, FI5.2 & Applicazione desktop JavaFX; PersistenzaSuFile (file locale archivio.dat, App.PERCORSO\_FILE) &  &  \\ \hline
+  NF2 & Integrità dell'archivio & FI5.5, IU4.13 & Ripristino nei gestori; PersistenzaSuFile.salva (file temporaneo poi sostituito a quello dell'archivio) &  &  \\ \hline
+  NF3 & Compilazione tramite Maven & NF4 & pom.xml (Maven, Java 1.8) &  &  \\ \hline
+  NF4 & Esecuzione dei test tramite Maven & NF3, NF5, NF6 & pom.xml (maven-surefire-plugin) &  &  \\ \hline
+  NF5 & Test unitari & NF4, NF6 & Test JUnit per i package model, service e persistence; Clock fisso nei service &  &  \\ \hline
+  NF6 & Superamento dei test & NF4, NF5 & Test JUnit eseguiti con mvn test &  &  \\ \hline
+  NF7 & Documentazione delle interfacce & NF8 & Commenti Doxygen (@brief, @param, @return, @throws, @pre, @post, @invariant) &  &  \\ \hline
+  NF8 & Generazione della documentazione & NF7 & Doxyfile nella radice del progetto &  &  \\
 \end{tabellatracciabilita}
