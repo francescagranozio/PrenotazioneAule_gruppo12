@@ -14,10 +14,16 @@ import java.time.LocalDate;
  * SerieRicorrente: è così che si riconosce l'appartenenza di una prenotazione a
  * una serie.
  *
+ * Per questo la classe non ridefinisce equals() e hashCode(): l'uguaglianza
+ * ereditata da Object, basata sul riferimento, è proprio quella richiesta. Due
+ * serie distinte con la stessa data di termine sono serie diverse.
+ *
  * La data di termine è inclusiva e si riferisce alla data di inizio delle
  * occorrenze.
  */
 public class SerieRicorrente implements Serializable {
+
+    private static final long serialVersionUID = 1L;
 
     private LocalDate dataTermine;
 
@@ -31,6 +37,7 @@ public class SerieRicorrente implements Serializable {
      * @post getDataTermine() == dataTermine
      */
     public SerieRicorrente(LocalDate dataTermine) {
+        this.dataTermine = dataTermine;
     }
 
     /**
@@ -40,6 +47,16 @@ public class SerieRicorrente implements Serializable {
      * possono iniziare le occorrenze settimanali della serie.
      */
     public LocalDate getDataTermine() {
-        throw new UnsupportedOperationException("Not supported yet.");
+        return dataTermine;
     }
+
+    /**
+         * @brief Restituisce una descrizione testuale della serie.
+         *
+         * @return La ricorrenza e la data di termine della serie.
+         */
+        @Override
+        public String toString() {
+            return "Serie settimanale fino al " + dataTermine;
+        }
 }
