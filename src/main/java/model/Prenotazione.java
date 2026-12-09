@@ -19,11 +19,20 @@ import java.time.LocalDateTime;
  * Una prenotazione singola non appartiene ad alcuna serie. Le occorrenze di una
  * serie ricorrente condividono lo stesso oggetto SerieRicorrente.
  *
+ * Poiché nella stessa aula non possono esistere prenotazioni sovrapposte,
+ * l'aula e l'istante di inizio identificano una prenotazione: equals() e
+ * hashCode() confrontano questi due attributi in AND.
+ *
+ * Tutti gli attributi, tranne la serie, sono final: dopo la creazione la
+ * prenotazione non cambia. Per modificarla si sostituisce con una nuova.
+ *
  * La classe non verifica la validità dei dati ricevuti dal costruttore: i
  * controlli sono svolti da service::GestorePrenotazioni prima dell'inserimento
  * nell'archivio.
  */
 public class Prenotazione implements Serializable {
+
+    private static final long serialVersionUID = 1L;
 
     private Aula aula;
     private Docente docente;
@@ -52,6 +61,13 @@ public class Prenotazione implements Serializable {
      * @post getSerie() == null
      */
     public Prenotazione(Aula aula, Docente docente, TipoAttivita tipo, String denominazione, LocalDateTime inizio, LocalDateTime fine) {
+        this.aula = aula;
+        this.docente = docente;
+        this.tipo = tipo;
+        this.denominazione = denominazione;
+        this.inizio = inizio;
+        this.fine = fine;
+        this.serie = null;
     }
 
     /**
@@ -60,7 +76,7 @@ public class Prenotazione implements Serializable {
      * @return L'oggetto Aula associato alla prenotazione.
      */
     public Aula getAula() {
-        throw new UnsupportedOperationException("Not supported yet.");
+        return aula;
     }
 
     /**
@@ -69,7 +85,7 @@ public class Prenotazione implements Serializable {
      * @return L'oggetto Docente responsabile dell'attività prenotata.
      */
     public Docente getDocente() {
-        throw new UnsupportedOperationException("Not supported yet.");
+        return docente;
     }
 
     /**
@@ -78,7 +94,7 @@ public class Prenotazione implements Serializable {
      * @return Il tipo di attività per cui è stata effettuata la prenotazione.
      */
     public TipoAttivita getTipo() {
-        throw new UnsupportedOperationException("Not supported yet.");
+        return tipo;
     }
 
     /**
@@ -87,7 +103,7 @@ public class Prenotazione implements Serializable {
      * @return La denominazione dell'attività prenotata.
      */
     public String getDenominazione() {
-        throw new UnsupportedOperationException("Not supported yet.");
+        return denominazione;
     }
 
     /**
@@ -97,7 +113,7 @@ public class Prenotazione implements Serializable {
      * temporale.
      */
     public LocalDateTime getInizio() {
-        throw new UnsupportedOperationException("Not supported yet.");
+        return inizio;
     }
 
     /**
@@ -107,7 +123,7 @@ public class Prenotazione implements Serializable {
      * temporale.
      */
     public LocalDateTime getFine() {
-        throw new UnsupportedOperationException("Not supported yet.");
+        return fine;
     }
 
     /**
@@ -117,7 +133,7 @@ public class Prenotazione implements Serializable {
      * prenotazione non è associata ad alcuna serie.
      */
     public SerieRicorrente getSerie() {
-        throw new UnsupportedOperationException("Not supported yet.");
+        return serie; 
     }
 
     /**
@@ -133,6 +149,7 @@ public class Prenotazione implements Serializable {
      * @post getSerie() == serie
      */
     public void setSerie(SerieRicorrente serie) {
+        this.serie = serie;
     }
 
     /**
@@ -154,7 +171,13 @@ public class Prenotazione implements Serializable {
      * @pre L'inizio della prenotazione precede la sua fine.
      */
     public StatoPrenotazione getStato(LocalDateTime adesso) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        if (adesso.isBefore(inizio)) {
+            return StatoPrenotazione.FUTURA;
+        }
+        if (adesso.isBefore(fine)) {
+            return StatoPrenotazione.IN_CORSO;
+        }
+        return StatoPrenotazione.CONCLUSA;
     }
 
     /**
@@ -178,6 +201,58 @@ public class Prenotazione implements Serializable {
      * @pre L'inizio della prenotazione precede la sua fine.
      */
     public boolean siSovrappone(LocalDateTime inizio, LocalDateTime fine) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        return this.inizio.isBefore(fine) && inizio.isBefore(this.fine);
+    }
+/**
+     * @brief Verifica se questa prenotazione è uguale all'oggetto ricevuto.
+     *
+     * Due prenotazioni sono uguali se riguardano la stessa aula (secondo
+     * Aula::equals) e iniziano nello stesso istante.
+     *
+     * @param[in] obj L'oggetto da confrontare con questa prenotazione.
+     *
+     * @return true se obj è una prenotazione con la stessa aula e lo stesso
+     * inizio, false altrimenti.
+     *
+     * @pre L'aula e l'inizio di questa prenotazione sono diversi da null.
+     */
+    @Override
+    public boolean equals(Object obj) {
+        if (obj == null) return false;
+        if (this == obj) return true;
+        if (this.getClass() != obj.getClass()) return false;
+        Prenotazione p = (Prenotazione) obj;
+        return this.aula.equals(p.aula) && this.inizio.equals(p.inizio);
+    }
+
+    /**
+     * @brief Restituisce il codice hash della prenotazione, coerente con
+     * equals().
+     *
+     * Combina i codici hash degli stessi attributi usati in equals(): l'aula e
+     * l'istante di inizio.
+     *
+     * @return Il codice hash calcolato su aula e inizio.
+     *
+     * @pre L'aula e l'inizio della prenotazione sono diversi da null.
+     */
+    @Override
+    public int hashCode() {
+        int result = 17;
+        result = 31 * result + this.aula.hashCode();
+        result = 31 * result + this.inizio.hashCode();
+        return result;
+    }
+
+    /**
+     * @brief Restituisce una descrizione testuale della prenotazione.
+     *
+     * @return Tipo e denominazione dell'attività, codice dell'aula, intervallo
+     * temporale e docente.
+     */
+    @Override
+    public String toString() {
+        return tipo + " " + denominazione + " - aula " + aula.getCodice()
+                + ", dal " + inizio + " al " + fine + " - " + docente.getCognome() + " " + docente.getNome();
     }
 }
