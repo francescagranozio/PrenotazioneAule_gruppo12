@@ -159,11 +159,11 @@ public class PrenotazioniController {
     }
 
     /**
-     * @brief Cancella le occorrenze future della serie selezionata.
+     * @brief Cancella le occorrenze future della serie selezionata (SD02).
      *
      * Prima chiede conferma indicando quante occorrenze verranno cancellate
      * (getOccorrenzeFuture), poi mostra quante sono state cancellate
-     * veramente(valore restituito da cancellaOccorrenzeFuture).
+     * veramente (valore restituito da cancellaOccorrenzeFuture).
      */
     @FXML
     private void cancellaSerie() {

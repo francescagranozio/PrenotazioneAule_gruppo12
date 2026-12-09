@@ -41,16 +41,16 @@ public class App extends Application {
     /**
      * @brief Carica l'archivio, crea i service e apre la finestra principale.
      *
-     * Come nel diagramma di sequenza SD05, esegue nell'ordine: -# crea
-     * l'orologio con Clock.systemDefaultZone() e la persistenza con new
-     * PersistenzaSuFile(PERCORSO_FILE); -# chiama carica(): se il file non
-     * esiste ottiene un archivio vuoto; -# crea
-     * ConsultazionePrenotazioni(archivio, orologio), GestoreAule(archivio,
+     * Come nel diagramma di sequenza SD05, esegue nell'ordine: 
+     * -# crea l'orologio con Clock.systemDefaultZone() e la persistenza con new
+     * PersistenzaSuFile(PERCORSO_FILE); 
+     * -# chiama carica(): se il file non esiste ottiene un archivio vuoto; 
+     * -# crea ConsultazionePrenotazioni(archivio, orologio), GestoreAule(archivio,
      * persistenza, consultazione), GestoreDocenti(archivio, persistenza,
-     * consultazione) e GestorePrenotazioni(archivio, persistenza, orologio); -#
-     * carica FinestraPrincipaleView.fxml con un FXMLLoader, ne ottiene il
-     * controller e gli passa i service con inizializza(); -# imposta la scena
-     * con primaryStage.setScene(new Scene(root)) e mostra la finestra con
+     * consultazione) e GestorePrenotazioni(archivio, persistenza, orologio); 
+     * -# carica FinestraPrincipaleView.fxml con un FXMLLoader, ne ottiene il
+     * controller e gli passa i service con inizializza(); 
+     * -# imposta la scena con primaryStage.setScene(new Scene(root)) e mostra la finestra con
      * primaryStage.show().
      *
      * Se carica() lancia PersistenzaException, mostra l'errore con

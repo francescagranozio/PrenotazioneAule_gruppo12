@@ -7,5 +7,4 @@ Progetto di Ingegneria del Software – Università degli Studi di Salerno, A.A.
 - [Documento di Specifica dei Requisiti](docs/requisiti/documento_specifica_requisiti.pdf)
 ## Compilazione
 mvn clean package
-ciao
 

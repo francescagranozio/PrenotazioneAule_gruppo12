@@ -25,8 +25,8 @@ import service.GestoreAule;
  *
  *
  * Usa ConsultazionePrenotazioni per conoscere le prenotazioni non concluse di
- * un'aula. servono per chiedere conferma prima di una modifica e per mostrare
- * le prenotazioni che bloccano l'eliminazione . Gli errori segnalati dai
+ * un'aula: servono per chiedere conferma prima di una modifica e per mostrare
+ * le prenotazioni che bloccano l'eliminazione. Gli errori segnalati dai
  * service con un'eccezione sono mostrati tramite Avvisi.
  */
 public class AuleController {
@@ -151,11 +151,11 @@ public class AuleController {
     /**
      * @brief Elimina l'aula selezionata, se non ha prenotazioni non concluse.
      *
-     * Ordine dei passi come nel diagramma di sequenza SD03 : - chiede a
-     * consultazione.getPrenotazioniNonConcluse(aula) le prenotazioni che
-     * bloccano l'eliminazione; - se la lista non è vuota, le mostra e si ferma;
-     * - se è vuota, chiede conferma all'utente; - dopo la conferma chiama
-     * gestore.elimina.
+     * Ordine dei passi come nel diagramma di sequenza SD03: 
+     * - chiede a consultazione.getPrenotazioniNonConcluse(aula) le prenotazioni che bloccano l'eliminazione; 
+     * - se la lista non è vuota, le mostra e si ferma;
+     * - se è vuota, chiede conferma all'utente; 
+     * - dopo la conferma chiama gestore.elimina.
      */
     @FXML
     private void eliminaAula() {

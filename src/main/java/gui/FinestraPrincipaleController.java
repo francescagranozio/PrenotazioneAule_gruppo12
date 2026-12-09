@@ -57,10 +57,10 @@ public class FinestraPrincipaleController {
     /**
      * @brief Passa i service ai controller delle schede e al form.
      *
-     * Come nel diagramma di sequenza SD05: - carica FormPrenotazioneView.fxml
-     * una sola volta e ne ottiene il controller; - chiama inizializza() sul
-     * form e sui controller delle quattro schede; - aggiorna la prima scheda
-     * (Aule).
+     * Come nel diagramma di sequenza SD05: 
+     * - carica FormPrenotazioneView.fxml una sola volta e ne ottiene il controller; 
+     * - chiama inizializza() sul form e sui controller delle quattro schede; 
+     * - aggiorna la prima scheda (Aule).
      *
      * @param[in] gestoreAule il gestore delle aule
      * @param[in] gestoreDocenti il gestore dei docenti
@@ -79,7 +79,7 @@ public class FinestraPrincipaleController {
      *
      * Riconosce la scheda confrontandola con i campi tabAule, tabDocenti e
      * tabPrenotazioni, e chiama aggiorna() sul controller corrispondente. La
-     * scheda Aule disponibili non va aggiornata: mostra risultati solo dopo una
+     * scheda Aule disponibili (tabDisponibilita) non va aggiornata: mostra risultati solo dopo una
      * ricerca.
      *
      * @param[in] scheda la scheda selezionata

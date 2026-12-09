@@ -131,11 +131,11 @@ public class DocentiController {
      * @brief Elimina il docente selezionato, se non ha prenotazioni non
      * concluse.
      *
-     * Ordine dei passi: - chiede a
-     * consultazione.getPrenotazioniNonConcluse(docente) le prenotazioni che
-     * bloccano l'eliminazione; - se la lista non è vuota, le mostra e si ferma;
-     * - se è vuota, chiede conferma all'utente; - solo dopo la conferma chiama
-     * gestore.elimina.
+     * Ordine dei passi: 
+     * - chiede a consultazione.getPrenotazioniNonConcluse(docente) le prenotazioni che bloccano l'eliminazione; 
+     * - se la lista non è vuota, le mostra e si ferma;
+     * - se è vuota, chiede conferma all'utente; 
+     * - solo dopo la conferma chiama gestore.elimina.
      */
     @FXML
     private void eliminaDocente() {
