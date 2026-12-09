@@ -6,6 +6,8 @@ package model;
 
 import java.util.List;
 import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.Collections;
 
 /**
  * @brief Archivio dell'applicazione: conserva in memoria aule, docenti e
@@ -20,14 +22,24 @@ import java.io.Serializable;
  * elementi si utilizzano i metodi di aggiungi e rimuovi. Gli oggetti contenuti
  * nelle liste possono essere modificabili. Le modifiche agli oggetti registrati
  * devono essere coordinate dai gestori del package service.
+ * 
+ * I metodi di rimozione cercano l'elemento con equals(), come remove() e
+ * removeAll() delle collezioni: un'aula è individuata dal codice, un docente
+ * dall'e-mail, una prenotazione da aula e inizio. Questo è corretto perché il
+ * package service garantisce che questi attributi siano univoci.
+ *
+ * Le liste sono dichiarate final: il riferimento a ciascuna lista non cambia
+ * mai, cambia solo il suo contenuto.
  *
  * @invariant Le liste di aule, docenti e prenotazioni non sono mai null.
  */
 public class Archivio implements Serializable {
+    
+    private static final long serialVersionUID = 1L;
 
-    private List<Aula> aule;
-    private List<Docente> docenti;
-    private List<Prenotazione> prenotazioni;
+    private final List<Aula> aule;
+    private final List<Docente> docenti;
+    private final List<Prenotazione> prenotazioni;
 
     /**
      * @brief Crea un archivio vuoto.
@@ -36,6 +48,9 @@ public class Archivio implements Serializable {
      * vuote.
      */
     public Archivio() {
+        aule = new ArrayList<>();
+        docenti = new ArrayList<>();
+        prenotazioni = new ArrayList<>();
     }
 
     /**
@@ -47,18 +62,18 @@ public class Archivio implements Serializable {
      *
      */
     public List<Aula> getAule() {
-        throw new UnsupportedOperationException("Not supported yet.");
+        return Collections.unmodifiableList(aule);
     }
 
     /**
      * @brief Restituisce tutti i docenti presenti nell'archivio.
      *
      * @return Una lista non modificabile dei docenti registrati, compresi
-     * quelli eliminati conservati nello storico. La lista è vuota se non
+     * quelli eliminati conservati nello storico. La lista è vuota se non sono
      * presenti docenti.
      */
     public List<Docente> getDocenti() {
-        throw new UnsupportedOperationException("Not supported yet.");
+        return Collections.unmodifiableList(docenti);
     }
 
     /**
@@ -68,7 +83,7 @@ public class Archivio implements Serializable {
      * concluse. La lista è vuota se non sono presenti prenotazioni.
      */
     public List<Prenotazione> getPrenotazioni() {
-        throw new UnsupportedOperationException("Not supported yet.");
+        return Collections.unmodifiableList(prenotazioni);
     }
 
     /**
@@ -85,7 +100,7 @@ public class Archivio implements Serializable {
      * @post L'aula è presente nell'archivio.
      */
     public void aggiungiAula(Aula aula) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        aule.add(aula);
     }
 
     /**
@@ -99,12 +114,12 @@ public class Archivio implements Serializable {
      *
      * @pre aula != null
      * @pre L'aula è presente nell'archivio.
-     * @pre All'aula non è associata alcuna prenotazione
+     * @pre All'aula non è associata alcuna prenotazione.
      *
      * @post L'aula non è più presente nell'archivio.
      */
     public void rimuoviAula(Aula aula) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        aule.remove(aula);
     }
 
     /**
@@ -121,25 +136,25 @@ public class Archivio implements Serializable {
      * @post Il docente è presente nell'archivio.
      */
     public void aggiungiDocente(Docente docente) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        docenti.add(docente);
     }
 
     /**
      * @brief Rimuove definitivamente un docente dall'archivio.
      *
-     * Un docente con prenotazioni concluse non deve essere rimosso,ma marcato
+     * Un docente con prenotazioni concluse non deve essere rimosso, ma marcato
      * come eliminato mediante Docente::setEliminato.
      *
      * @param[in] docente Il docente da rimuovere.
      *
      * @pre docente != null
      * @pre Il docente è presente nell'archivio.
-     * @pre Al docente non è associata alcuna prenotazione
+     * @pre Al docente non è associata alcuna prenotazione.
      *
      * @post Il docente non è più presente nell'archivio.
      */
     public void rimuoviDocente(Docente docente) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        docenti.remove(docente);
     }
 
     /**
@@ -156,7 +171,7 @@ public class Archivio implements Serializable {
      * @post La prenotazione è presente nell'archivio.
      */
     public void aggiungiPrenotazione(Prenotazione p) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        prenotazioni.add(p);
     }
 
     /**
@@ -170,7 +185,7 @@ public class Archivio implements Serializable {
      * @post La prenotazione non è più presente nell'archivio.
      */
     public void rimuoviPrenotazione(Prenotazione p) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        prenotazioni.remove(p);
     }
 
     /**
@@ -190,7 +205,7 @@ public class Archivio implements Serializable {
      * @post Tutte le prenotazioni indicate sono presenti nell'archivio.
      */
     public void aggiungiPrenotazioni(List<Prenotazione> prenotazioni) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        this.prenotazioni.addAll(prenotazioni);
     }
 
     /**
@@ -208,6 +223,6 @@ public class Archivio implements Serializable {
      * @post Nessuna delle prenotazioni indicate è presente nell'archivio.
      */
     public void rimuoviPrenotazioni(List<Prenotazione> prenotazioni) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        this.prenotazioni.removeAll(prenotazioni);
     }
 }
