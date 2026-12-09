@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="560.0" prefWidth="900.0" spacing="10.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="gui.PrenotazioniController">
+   <padding>
+      <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+   </padding>
+   <children>
+      <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" spacing="8.0">
+         <children>
+            <Label text="Aula:" />
+            <ComboBox fx:id="cmbFiltroAula" onAction="#filtraPerAula" prefWidth="150.0" promptText="Tutte le aule" />
+            <Label text="Docente" />
+            <ComboBox fx:id="cmbFiltroDocente" onAction="#filtraPerDocente" prefWidth="150.0" promptText="Tutti i docenti" />
+            <Button mnemonicParsing="false" onAction="#rimuoviFiltri" text="Rimuovi filtri" />
+         </children></HBox>
+      <Label fx:id="lblFiltroApplicato" />
+      <TableView fx:id="tblPrenotazioni" prefHeight="200.0" prefWidth="200.0" VBox.vgrow="ALWAYS">
+        <columns>
+          <TableColumn fx:id="colInizio" prefWidth="75.0" text="Inizio" />
+          <TableColumn fx:id="colFine" prefWidth="75.0" text="Fine" />
+            <TableColumn fx:id="colAula" prefWidth="75.0" text="Aula" />
+            <TableColumn fx:id="colDocente" prefWidth="75.0" text="Docente" />
+            <TableColumn fx:id="colTipo" prefWidth="75.0" text="Tipo" />
+            <TableColumn fx:id="colDenominazione" prefWidth="75.0" text="Denominazione" />
+            <TableColumn fx:id="colStato" prefWidth="75.0" text="Stato" />
+            <TableColumn fx:id="colRicorrente" prefWidth="75.0" text="Ricorrente" />
+        </columns>
+         <columnResizePolicy>
+            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+         </columnResizePolicy>
+      </TableView>
+      <HBox prefHeight="100.0" prefWidth="200.0" spacing="8.0">
+         <children>
+            <Button mnemonicParsing="false" onAction="#nuovaPrenotazione" text="Nuova Prenotazione" />
+            <Button fx:id="btnCancellaSingola" mnemonicParsing="false" onAction="#cancellaPrenotazione" text="Cancella Prenotazione" />
+            <Button fx:id="btnCancellaSerie" mnemonicParsing="false" onAction="#cancellaSerie" text="Cancella serire" />
+         </children>
+      </HBox>
+   </children>
+</VBox>
