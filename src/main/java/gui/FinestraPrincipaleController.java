@@ -4,47 +4,87 @@
  */
 package gui;
 
+import java.time.Clock;
+import javafx.fxml.FXML;
+import javafx.scene.control.Tab;
+import javafx.scene.control.TabPane;
+import service.ConsultazionePrenotazioni;
+import service.GestoreAule;
+import service.GestoreDocenti;
+import service.GestorePrenotazioni;
 
 /**
- * @brief Gestisce il cambio di scheda nella finestra principale.
+ * @brief Controller di FinestraPrincipaleView.fxml: collega le schede ai
+ * service e aggiorna la scheda selezionata.
  *
- * Quando l'utente apre una scheda, chiede al suo controller di
- * ricaricare i dati. Così, per esempio, un'aula appena inserita
- * compare subito nei filtri delle prenotazioni.
+ * FinestraPrincipaleView.fxml include le quattro schede con fx:include:
+ * FXMLLoader crea i loro controller e li inietta nei campi \@FXML di questa
+ * classe. Quando l'utente apre una scheda, chiede al suo controller di
+ * ricaricare i dati. Così, per esempio, un'aula appena inserita compare subito
+ * nei filtri delle prenotazioni.
  */
 public class FinestraPrincipaleController {
-    
-    private final FinestraPrincipaleView view;
-    private final AuleController auleController;
-    private final DocentiController docentiController;
-    private final PrenotazioniController prenotazioniController;
+
+    @FXML
+    private TabPane tabPane;                                ///< contenitore delle quattro schede
+    @FXML
+    private Tab tabAule;                                    ///< scheda Aule
+    @FXML
+    private Tab tabDocenti;                                 ///< scheda Docenti
+    @FXML
+    private Tab tabPrenotazioni;                            ///< scheda Prenotazioni
+    @FXML
+    private Tab tabDisponibilita;                           ///< scheda Aule disponibili
+    @FXML
+    private AuleController auleController;                  ///< controller della scheda Aule
+    @FXML
+    private DocentiController docentiController;            ///< controller della scheda Docenti
+    @FXML
+    private PrenotazioniController prenotazioniController;  ///< controller della scheda Prenotazioni
+    @FXML
+    private DisponibilitaController disponibilitaController;///< controller della scheda Aule disponibili
 
     /**
-     * @brief Collega la finestra principale ai controller delle schede.
+     * @brief Configura la finestra dopo l'iniezione dei componenti.
      *
-     * Registra aggiornaScheda() come azione del cambio di scheda.
-     *
-     * @param[in] view la finestra principale
-     * @param[in] auleController controller della scheda Aule
-     * @param[in] docentiController controller della scheda Docenti
-     * @param[in] prenotazioniController controller della scheda Prenotazioni
+     * Chiamato da FXMLLoader: registra aggiornaScheda() come azione del cambio
+     * di scheda in tabPane.
      */
-    public FinestraPrincipaleController(FinestraPrincipaleView view, AuleController auleController,DocentiController docentiController,PrenotazioniController prenotazioniController) {
-        this.view = view;
-        this.auleController = auleController;
-        this.docentiController = docentiController;
-        this.prenotazioniController = prenotazioniController;
-        
+    @FXML
+    private void initialize() {
+    }
+
+    /**
+     * @brief Passa i service ai controller delle schede e al form.
+     *
+     * Come nel diagramma di sequenza SD05: - carica FormPrenotazioneView.fxml
+     * una sola volta e ne ottiene il controller; - chiama inizializza() sul
+     * form e sui controller delle quattro schede; - aggiorna la prima scheda
+     * (Aule).
+     *
+     * @param[in] gestoreAule il gestore delle aule
+     * @param[in] gestoreDocenti il gestore dei docenti
+     * @param[in] gestorePrenotazioni il gestore delle prenotazioni
+     * @param[in] consultazione il servizio di consultazione delle prenotazioni
+     * @param[in] orologio l'orologio condiviso con i service
+     * @pre nessun parametro è null
+     */
+    public void inizializza(GestoreAule gestoreAule, GestoreDocenti gestoreDocenti,
+            GestorePrenotazioni gestorePrenotazioni,
+            ConsultazionePrenotazioni consultazione, Clock orologio) {
     }
 
     /**
      * @brief Ricarica i dati della scheda appena selezionata.
      *
-     * La scheda Aule disponibili non va aggiornata: mostra risultati solo dopo una ricerca.
+     * Riconosce la scheda confrontandola con i campi tabAule, tabDocenti e
+     * tabPrenotazioni, e chiama aggiorna() sul controller corrispondente. La
+     * scheda Aule disponibili non va aggiornata: mostra risultati solo dopo una
+     * ricerca.
      *
      * @param[in] scheda la scheda selezionata
      */
-    private void aggiornaScheda(FinestraPrincipaleView.Scheda scheda) {
+    private void aggiornaScheda(Tab scheda) {
     }
-    
+
 }
