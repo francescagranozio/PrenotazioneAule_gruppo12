@@ -132,6 +132,7 @@ public class AuleController {
     /**
      * @brief Inserisce una nuova aula con i dati del form.
      */
+    @FXML
     private void inserisciAula() {
     }
 
@@ -150,9 +151,9 @@ public class AuleController {
     /**
      * @brief Elimina l'aula selezionata, se non ha prenotazioni non concluse.
      *
-     * Ordine dei passi come nel diagramma di sequenza n3 : - chiede a
+     * Ordine dei passi come nel diagramma di sequenza SD03 : - chiede a
      * consultazione.getPrenotazioniNonConcluse(aula) le prenotazioni che
-     * bloccano l'eliminazione; -se la lista non è vuota, le mostra e si ferma;
+     * bloccano l'eliminazione; - se la lista non è vuota, le mostra e si ferma;
      * - se è vuota, chiede conferma all'utente; - dopo la conferma chiama
      * gestore.elimina.
      */

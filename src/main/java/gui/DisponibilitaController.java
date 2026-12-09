@@ -96,6 +96,7 @@ public class DisponibilitaController {
      * Se la prenotazione viene inserita ripete la ricerca perché l'aula
      * potrebbe non essere più disponibile.
      */
+    @FXML
     private void prenotaAulaSelezionata() {
     }
 
