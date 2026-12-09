@@ -22,7 +22,17 @@ import persistence.*;
  * degli indirizzi e-mail non distinguono tra maiuscole e minuscole.
  */
 public class GestoreDocenti {
-
+    
+    private static final String ERRORE_CAMPI_OBBLIGATORI = "Campi obbligatori non compilati: ";
+    private static final String ERRORE_FORMATO_EMAIL
+            = "L'indirizzo e-mail non è valido: deve contenere un solo carattere '@', nessuno spazio, "
+            + "almeno un carattere prima della '@', almeno un carattere tra la '@' e l'ultimo punto "
+            + "e almeno due lettere dopo l'ultimo punto.";
+    private static final String ERRORE_VALORE_RICERCA = "Inserire il valore da cercare.";
+    private static final String ERRORE_EMAIL_DUPLICATA = "Esiste già un docente, anche eliminato, con l'e-mail ";
+    private static final String ERRORE_ELIMINAZIONE
+            = "Il docente non può essere eliminato perché ha prenotazioni future o in corso.";
+    
     private Archivio archivio;
 
     private Persistenza persistenza;
@@ -39,6 +49,9 @@ public class GestoreDocenti {
      * @pre archivio, persistenza e consultazione sono diversi da null
      */
     public GestoreDocenti(Archivio archivio, Persistenza persistenza, ConsultazionePrenotazioni consultazione) {
+        this.archivio = archivio;
+        this.persistenza = persistenza;
+        this.consultazione = consultazione;
     }
 
     /**
@@ -48,6 +61,12 @@ public class GestoreDocenti {
      * prenotazioni associate continuano a riferirsi allo stesso docente, con i
      * dati aggiornati.
      *
+     * L'indirizzo e-mail non è modificabile: nuoviDati riporta l'e-mail del
+     * docente, e vengono copiati soltanto nome e cognome. Per questo la
+     * modifica non può creare duplicati e non serve ricontrollare l'unicità
+     * dell'e-mail.
+     * 
+     * 
      * @param[in] docente Il docente da modificare.
      * @param[in] nuoviDati Oggetto che contiene i nuovi valori dei campi.
      *
@@ -64,6 +83,18 @@ public class GestoreDocenti {
      * e l'archivio è stato salvato.
      */
     public void modifica(Docente docente, Docente nuoviDati) throws DatiNonValidiException, DuplicatoException, PersistenzaException {
+        verificaDatiDocente(nuoviDati);
+        String vecchioNome = docente.getNome();
+        String vecchioCognome = docente.getCognome();
+        docente.setNome(nuoviDati.getNome());
+        docente.setCognome(nuoviDati.getCognome());
+        try {
+            persistenza.salva(archivio);
+        } catch (PersistenzaException e) {
+            docente.setNome(vecchioNome);
+            docente.setCognome(vecchioCognome);
+            throw e;
+        }
     }
 
     /**
@@ -85,18 +116,47 @@ public class GestoreDocenti {
      * docenti restituiti da getDocentiOrdinati().
      */
     public void elimina(Docente docente) throws OperazioneNonConsentitaException, PersistenzaException {
+        List<Prenotazione> nonConcluse = consultazione.getPrenotazioniNonConcluse(docente);
+        if (!nonConcluse.isEmpty()) {
+            throw new OperazioneNonConsentitaException(ERRORE_ELIMINAZIONE, nonConcluse);
+        }
+        if (consultazione.filtraPerDocente(docente).isEmpty()) {
+            archivio.rimuoviDocente(docente);
+            try {
+                persistenza.salva(archivio);
+            } catch (PersistenzaException e) {
+                archivio.aggiungiDocente(docente);
+                throw e;
+            }
+        } else {
+            docente.setEliminato(true);
+            try {
+                persistenza.salva(archivio);
+            } catch (PersistenzaException e) {
+                docente.setEliminato(false);
+                throw e;
+            }
+        }
     }
 
     /**
      * @brief Restituisce i docenti registrati in ordine alfabetico.
      *
-     * L'ordinamento è per cognome e, a parità di cognome, per nome, senza
-     * distinzione tra maiuscole e minuscole.
+     *  L'ordinamento è per cognome e, a parità di cognome, per nome, senza
+     * distinzione tra maiuscole e minuscole. Usa CognomeNomeComparator,
+     * perché l'ordinamento naturale di Docente è per e-mail.
      *
      * @return I docenti non eliminati, ordinati.
      */
     public List<Docente> getDocentiOrdinati() {
-        throw new UnsupportedOperationException("Not supported yet.");
+        List<Docente> risultato = new ArrayList<>();
+        for (Docente docente : archivio.getDocenti()) {
+            if (!docente.isEliminato()) {
+                risultato.add(docente);
+            }
+        }
+        risultato.sort(new CognomeNomeComparator());
+        return risultato;
     }
 
     /**
@@ -114,7 +174,14 @@ public class GestoreDocenti {
      * spazi.
      */
     public List<Docente> cercaPerCognome(String cognome) throws DatiNonValidiException {
-        throw new UnsupportedOperationException("Not supported yet.");
+        String cercato = normalizzaValoreRicerca(cognome);
+        List<Docente> risultato = new ArrayList<>();
+        for (Docente docente : getDocentiOrdinati()) {
+            if (docente.getCognome().toLowerCase(Locale.ROOT).contains(cercato)) {
+                risultato.add(docente);
+            }
+        }
+        return risultato;
     }
 
     /**
@@ -132,7 +199,13 @@ public class GestoreDocenti {
      * spazi.
      */
     public Docente cercaPerEmail(String email) throws DatiNonValidiException {
-        throw new UnsupportedOperationException("Not supported yet.");
+        String cercato = normalizzaValoreRicerca(email);
+        for (Docente docente : getDocentiOrdinati()) {
+            if (docente.getEmail().trim().equalsIgnoreCase(cercato)) {
+                return docente;
+            }
+        }
+        return null;
     }
 
     /**
@@ -140,7 +213,9 @@ public class GestoreDocenti {
      * docente.
      *
      * Il confronto avviene su tutti i docenti dell'archivio, compresi quelli
-     * eliminati, senza distinzione tra maiuscole e minuscole.
+     * eliminati, senza distinzione tra maiuscole e minuscole. È usato solo
+     * durante l'inserimento, perché l'e-mail di un docente registrato non è
+     * modificabile.
      *
      * @param[in] email L'indirizzo da verificare.
      * @param[in] escluso Docente da non considerare nel confronto (il docente
@@ -149,7 +224,13 @@ public class GestoreDocenti {
      * @throws DuplicatoException Se un docente diverso da escluso ha già
      * quell'indirizzo.
      */
-    private void verificaUnicitaEmail(String email, Docente escluso) throws DuplicatoException {
+    private void verificaUnicitaEmail(String email) throws DuplicatoException {
+        String cercato = email.trim();
+        for (Docente docente : archivio.getDocenti()) {
+            if (docente.getEmail().trim().equalsIgnoreCase(cercato)) {
+                throw new DuplicatoException(ERRORE_EMAIL_DUPLICATA + cercato + ".");
+            }
+        }
     }
 
     /**
@@ -166,7 +247,22 @@ public class GestoreDocenti {
      * @throws DatiNonValidiException Se uno dei dati non è valido.
      */
     private void verificaDatiDocente(Docente docente) throws DatiNonValidiException {
-        throw new UnsupportedOperationException("Not supported yet.");
+        List<String> mancanti = new ArrayList<>();
+        if (isVuoto(docente.getNome())) {
+            mancanti.add("nome");
+        }
+        if (isVuoto(docente.getCognome())) {
+            mancanti.add("cognome");
+        }
+        if (isVuoto(docente.getEmail())) {
+            mancanti.add("indirizzo e-mail istituzionale");
+        }
+        if (!mancanti.isEmpty()) {
+            throw new DatiNonValidiException(ERRORE_CAMPI_OBBLIGATORI + String.join(", ", mancanti) + ".");
+        }
+        if (!isFormatoEmailValido(docente.getEmail().trim())) {
+            throw new DatiNonValidiException(ERRORE_FORMATO_EMAIL);
+        }
     }
 
     /**
@@ -187,5 +283,82 @@ public class GestoreDocenti {
      * nell'archivio e l'archivio è stato salvato.
      */
     public void aggiungi(Docente docente) throws DatiNonValidiException, DuplicatoException, PersistenzaException {
+        verificaDatiDocente(docente);
+        verificaUnicitaEmail(docente.getEmail());
+        archivio.aggiungiDocente(docente);
+        try {
+            persistenza.salva(archivio);
+        } catch (PersistenzaException e) {
+            archivio.rimuoviDocente(docente);
+            throw e;
+        }
+    }
+    
+    
+    
+
+    /**
+     * @brief Controlla un valore di ricerca testuale e lo prepara al
+     * confronto.
+     *
+     * @param[in] valore Il valore inserito dall'utente.
+     *
+     * @return Il valore senza spazi iniziali e finali, in minuscolo.
+     *
+     * @throws DatiNonValidiException Se il valore è null, vuoto o contiene solo
+     * spazi.
+     */
+    private String normalizzaValoreRicerca(String valore) throws DatiNonValidiException {
+        if (isVuoto(valore)) {
+            throw new DatiNonValidiException(ERRORE_VALORE_RICERCA);
+        }
+        return valore.trim().toLowerCase(Locale.ROOT);
+    }
+
+    /**
+     * @brief Verifica il formato di un indirizzo e-mail.
+     *
+     * Il formato è valido se l'indirizzo contiene un solo carattere '@',
+     * nessuno spazio, almeno un carattere prima della '@', almeno un carattere
+     * tra la '@' e l'ultimo punto e almeno due lettere dopo l'ultimo punto.
+     *
+     * @param[in] email L'indirizzo da controllare, senza spazi iniziali e finali.
+     * @return true se il formato è valido, false altrimenti.
+     */
+    private boolean isFormatoEmailValido(String email) {
+        int chiocciola = email.indexOf('@');
+        int ultimoPunto = email.lastIndexOf('.');
+        if (chiocciola < 1 || chiocciola != email.lastIndexOf('@')) {
+            return false;
+        }
+        if (ultimoPunto < chiocciola + 2) {
+            return false;
+        }
+        String dopoUltimoPunto = email.substring(ultimoPunto + 1);
+        if (dopoUltimoPunto.length() < 2) {
+            return false;
+        }
+        for (char c : dopoUltimoPunto.toCharArray()) {
+            if (!((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z'))) {
+                return false;
+            }
+        }
+        for (char c : email.toCharArray()) {
+            if (Character.isWhitespace(c)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /**
+     * @brief Indica se un testo è assente o contiene solo spazi.
+     *
+     * @param[in] testo Il testo da controllare.
+     *
+     * @return true se testo è null, vuoto o composto solo da spazi.
+     */
+    private boolean isVuoto(String testo) {
+        return testo == null || testo.trim().isEmpty();
     }
 }
