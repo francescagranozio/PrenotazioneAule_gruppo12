@@ -16,13 +16,20 @@ import model.Prenotazione;
  * @brief Finestre di dialogo comuni a tutte le schede.
  *
  * Raccoglie in un solo punto la creazione degli Alert di JavaFX, così i
- * controller non ripetono lo stesso codice (DRY).
+ * controller non ripetono lo stesso codice (DRY). Le varianti con un elenco di
+ * prenotazioni aggiungono al messaggio una riga per prenotazione, con data e
+ * ora di inizio e fine, aula, docente e attività.
+
  */
 public class Avvisi {
     
     private static final String TITOLO_ERRORE = "Errore";
     private static final String TITOLO_INFO = "Informazione";
     private static final String TITOLO_CONFERMA = "Conferma";
+    
+    /** Formato di data e ora usato nei messaggi e negli elenchi. */
+    static final DateTimeFormatter FORMATO_DATA_ORA = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
+
 
     private Avvisi() {
         //classe con soli metodi statici non va implementata
