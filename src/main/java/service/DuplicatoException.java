@@ -12,7 +12,8 @@ package service;
  * e conservati nello storico.
  */
 public class DuplicatoException extends Exception {
-
+    
+    private static final long serialVersionUID = 1L;
     /**
      * @brief Crea l'eccezione con un messaggio.
      *

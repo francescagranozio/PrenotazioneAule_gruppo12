@@ -12,6 +12,8 @@ package service;
  * valido. Il messaggio descrive il dato errato e viene mostrato all'utente.
  */
 public class DatiNonValidiException extends Exception {
+    
+    private static final long serialVersionUID = 1L;
 
     /**
      * @brief Crea l'eccezione con un messaggio descrittivo.
