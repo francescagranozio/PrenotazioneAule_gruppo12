@@ -4,8 +4,24 @@
  */
 package app;
 
+import gui.Avvisi;
+import gui.FinestraPrincipaleController;
+import java.io.IOException;
+import java.time.Clock;
 import javafx.application.Application;
+import javafx.application.Platform;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.stage.Stage;
+import model.Archivio;
+import persistence.Persistenza;
+import persistence.PersistenzaException;
+import persistence.PersistenzaSuFile;
+import service.ConsultazionePrenotazioni;
+import service.GestoreAule;
+import service.GestoreDocenti;
+import service.GestorePrenotazioni;
 
 /**
  * @brief Classe principale dell'applicazione di prenotazione delle aule.
@@ -25,6 +41,13 @@ public class App extends Application {
      * avviata l'applicazione.
      */
     public static final String PERCORSO_FILE = "archivio.dat";
+    
+    private static final String VISTA_PRINCIPALE = "/gui/FinestraPrincipaleView.fxml";
+    private static final String TITOLO = "Prenotazione Aule";
+    private static final String ERRORE_CARICAMENTO
+            = "Impossibile caricare l'archivio: l'applicazione verrà chiusa senza modificare il file.\n";
+    private static final String ERRORE_INTERFACCIA = "Impossibile caricare l'interfaccia grafica.\n";
+
 
     /**
      * @brief Avvia l'applicazione.
@@ -67,5 +90,38 @@ public class App extends Application {
      */
     @Override
     public void start(Stage primaryStage) {
+        Clock orologio = Clock.systemDefaultZone();
+        Persistenza persistenza = new PersistenzaSuFile(PERCORSO_FILE);
+        Archivio archivio;
+        try {
+            archivio = persistenza.carica();
+        } catch (PersistenzaException e) {
+            Avvisi.mostraErrore(ERRORE_CARICAMENTO + e.getMessage());
+            Platform.exit();
+            return;
+        }
+
+        ConsultazionePrenotazioni consultazione = new ConsultazionePrenotazioni(archivio, orologio);
+        GestoreAule gestoreAule = new GestoreAule(archivio, persistenza, consultazione);
+        GestoreDocenti gestoreDocenti = new GestoreDocenti(archivio, persistenza, consultazione);
+        GestorePrenotazioni gestorePrenotazioni = new GestorePrenotazioni(archivio, persistenza, orologio);
+
+        FXMLLoader loader = new FXMLLoader(App.class.getResource(VISTA_PRINCIPALE));
+        Parent root;
+        try {
+            root = loader.load();
+        } catch (IOException e) {
+            Avvisi.mostraErrore(ERRORE_INTERFACCIA + e.getMessage());
+            Platform.exit();
+            return;
+        }
+        FinestraPrincipaleController controller = loader.getController();
+        controller.inizializza(gestoreAule, gestoreDocenti, gestorePrenotazioni, consultazione, orologio);
+
+        primaryStage.setTitle(TITOLO);
+        primaryStage.setScene(new Scene(root));
+        primaryStage.show();
     }
-}
+
+ }
+
