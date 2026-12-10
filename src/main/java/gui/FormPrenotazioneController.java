@@ -72,8 +72,7 @@ public class FormPrenotazioneController {
      * selezionabili
      * @pre nessun parametro è null
      */
-    public void inizializza(GestorePrenotazioni gestore, GestoreAule gestoreAule,
-            GestoreDocenti gestoreDocenti) {
+    public void inizializza(GestorePrenotazioni gestore, GestoreAule gestoreAule,GestoreDocenti gestoreDocenti) {
         this.gestore = gestore;
         this.gestoreAule = gestoreAule;
         this.gestoreDocenti = gestoreDocenti;

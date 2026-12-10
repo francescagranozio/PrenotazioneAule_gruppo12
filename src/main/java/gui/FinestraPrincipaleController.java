@@ -69,8 +69,7 @@ public class FinestraPrincipaleController {
      * @param[in] orologio l'orologio condiviso con i service
      * @pre nessun parametro è null
      */
-    public void inizializza(GestoreAule gestoreAule, GestoreDocenti gestoreDocenti,
-            GestorePrenotazioni gestorePrenotazioni,
+    public void inizializza(GestoreAule gestoreAule, GestoreDocenti gestoreDocenti,GestorePrenotazioni gestorePrenotazioni,
             ConsultazionePrenotazioni consultazione, Clock orologio) {
     }
 

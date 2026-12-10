@@ -57,8 +57,7 @@ public class DisponibilitaController {
      * @param[in] formController il controller del form di inserimento
      * @pre consultazione != null e formController != null
      */
-    public void inizializza(ConsultazionePrenotazioni consultazione,
-            FormPrenotazioneController formController) {
+    public void inizializza(ConsultazionePrenotazioni consultazione,FormPrenotazioneController formController) {
         this.consultazione = consultazione;
         this.formController = formController;
     }
