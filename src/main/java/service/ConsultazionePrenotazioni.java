@@ -24,9 +24,20 @@ import model.*;
  * @invariant archivio != null e orologio != null
  */
 public class ConsultazionePrenotazioni {
+    private static final String ERRORE_PARAMETRI_MANCANTI
+            = "Data, ora di inizio e ora di fine sono obbligatorie.";
+    private static final String ERRORE_FASCIA_ORARIA
+            = "L'ora di fine deve essere successiva all'ora di inizio.";
+    private static final String ERRORE_CAPIENZA_MINIMA
+            = "La capienza minima deve essere un numero intero positivo.";
 
-    private Archivio archivio;
-    private Clock orologio;
+    /** Ordine cronologico crescente di inizio. */
+    private static final Comparator<Prenotazione> PER_INIZIO
+            = Comparator.comparing(Prenotazione::getInizio);
+
+
+    private final Archivio archivio;
+    private final Clock orologio;
 
     /**
      * @brief Crea il servizio di consultazione.
@@ -38,6 +49,8 @@ public class ConsultazionePrenotazioni {
      */
     public ConsultazionePrenotazioni(Archivio archivio, Clock orologio) {
     }
+    this.archivio= archivio;
+    this.orologio= orologio;
 
     /**
      * @brief Restituisce tutte le prenotazioni dell'archivio in ordine
@@ -47,7 +60,9 @@ public class ConsultazionePrenotazioni {
      * Restituisce una lista vuota se non esistono prenotazioni.
      */
     public List<Prenotazione> getPrenotazioniOrdinate() {
-        throw new UnsupportedOperationException("Not supported yet.");
+        List<Prenotazione> risultato = new ArrayList<>(archivio.getPrenotazioni());
+        risultato.sort(PER_INIZIO);
+        return risultato;
     }
 
     /**
@@ -60,7 +75,15 @@ public class ConsultazionePrenotazioni {
      * @pre aula != null
      */
     public List<Prenotazione> filtraPerAula(Aula aula) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        List<Prenotazione> risultato = new ArrayList<>();
+        for (Prenotazione p : archivio.getPrenotazioni()) {
+            if (p.getAula().equals(aula)) {
+                risultato.add(p);
+            }
+        }
+        risultato.sort(PER_INIZIO);
+        return risultato;
+
     }
 
     /**
@@ -73,7 +96,14 @@ public class ConsultazionePrenotazioni {
      * @pre docente != null
      */
     public List<Prenotazione> filtraPerDocente(Docente docente) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        List<Prenotazione> risultato = new ArrayList<>();
+        for (Prenotazione p : archivio.getPrenotazioni()) {
+            if (p.getDocente().equals(docente)) {
+                risultato.add(p);
+            }
+        }
+        risultato.sort(PER_INIZIO);
+        return risultato;
     }
 
     /**
@@ -95,7 +125,16 @@ public class ConsultazionePrenotazioni {
      * segue oraInizio o se capienzaMinima non è un intero positivo.
      */
     public List<Aula> cercaAuleDisponibili(LocalDate data, LocalTime oraInizio, LocalTime oraFine, int capienzaMinima) throws DatiNonValidiException {
-        throw new UnsupportedOperationException("Not supported yet.");
+         if (capienzaMinima <= 0) {
+            throw new DatiNonValidiException(ERRORE_CAPIENZA_MINIMA);
+        }
+        List<Aula> risultato = new ArrayList<>();
+        for (Aula aula : cercaAuleDisponibili(data, oraInizio, oraFine)) {
+            if (aula.getCapienza() >= capienzaMinima) {
+                risultato.add(aula);
+            }
+        }
+        return risultato;
     }
 
     /**
@@ -112,7 +151,8 @@ public class ConsultazionePrenotazioni {
      * @pre aula != null
      */
     public List<Prenotazione> getPrenotazioniNonConcluse(Aula aula) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        return soloNonConcluse(filtraPerAula(aula));
+
     }
 
     /**
@@ -130,7 +170,8 @@ public class ConsultazionePrenotazioni {
      * @pre docente != null
      */
     public List<Prenotazione> getPrenotazioniNonConcluse(Docente docente) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        return soloNonConcluse(filtraPerDocente(docente));
+
     }
 
     /**
@@ -152,7 +193,22 @@ public class ConsultazionePrenotazioni {
      * segue oraInizio.
      */
     public List<Aula> cercaAuleDisponibili(LocalDate data, LocalTime oraInizio, LocalTime oraFine) throws DatiNonValidiException {
-        throw new UnsupportedOperationException("Not supported yet.");
+         if (data == null || oraInizio == null || oraFine == null) {
+            throw new DatiNonValidiException(ERRORE_PARAMETRI_MANCANTI);
+        }
+        if (!oraFine.isAfter(oraInizio)) {
+            throw new DatiNonValidiException(ERRORE_FASCIA_ORARIA);
+        }
+        LocalDateTime inizio = LocalDateTime.of(data, oraInizio);
+        LocalDateTime fine = LocalDateTime.of(data, oraFine);
+        List<Aula> risultato = new ArrayList<>();
+        for (Aula aula : archivio.getAule()) {
+            if (!aula.isEliminata() && isLibera(aula, inizio, fine)) {
+                risultato.add(aula);
+            }
+        }
+        return risultato;
+
     }
 
     /**
@@ -163,7 +219,8 @@ public class ConsultazionePrenotazioni {
      * aule.
      */
     public List<Aula> getAulePerFiltro() {
-        throw new UnsupportedOperationException("Not supported yet.");
+         return new ArrayList<>(archivio.getAule());
+
     }
 
     /**
@@ -174,6 +231,52 @@ public class ConsultazionePrenotazioni {
      * contiene docenti.
      */
     public List<Docente> getDocentiPerFiltro() {
-        throw new UnsupportedOperationException("Not supported yet.");
+        List<Docente> risultato = new ArrayList<>(archivio.getDocenti());
+        risultato.sort(new CognomeNomeComparator());
+        return risultato;
+    }
+     /**
+     * @brief Verifica se un'aula non ha prenotazioni sovrapposte a un
+     * intervallo.
+     *
+     * Riusa filtraPerAula() e Prenotazione::siSovrappone, così la ricerca delle
+     * disponibilità applica la stessa regola del controllo dei conflitti.
+     *
+     * @param[in] aula L'aula da controllare.
+     * @param[in] inizio Inizio dell'intervallo.
+     * @param[in] fine Fine dell'intervallo.
+     *
+     * @return true se nessuna prenotazione dell'aula si sovrappone
+     * all'intervallo.
+     */
+    private boolean isLibera(Aula aula, LocalDateTime inizio, LocalDateTime fine) {
+        for (Prenotazione p : filtraPerAula(aula)) {
+            if (p.siSovrappone(inizio, fine)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /**
+     * @brief Tiene solo le prenotazioni future o in corso rispetto all'istante
+     * corrente.
+     *
+     * @param[in] prenotazioni Le prenotazioni da filtrare, già ordinate.
+     *
+     * @return Le prenotazioni non concluse, nello stesso ordine.
+     */
+    private List<Prenotazione> soloNonConcluse(List<Prenotazione> prenotazioni) {
+        LocalDateTime adesso = LocalDateTime.now(orologio);
+        List<Prenotazione> risultato = new ArrayList<>();
+        for (Prenotazione p : prenotazioni) {
+            if (p.getStato(adesso) != StatoPrenotazione.CONCLUSA) {
+                risultato.add(p);
+            }
+        }
+        return risultato;
     }
 }
+
+
+
