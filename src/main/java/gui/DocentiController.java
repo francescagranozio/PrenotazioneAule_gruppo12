@@ -4,16 +4,23 @@
  */
 package gui;
 
+import java.util.ArrayList;
 import java.util.List;
+import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.control.cell.PropertyValueFactory;
 import model.Docente;
+import persistence.PersistenzaException;
 import service.ConsultazionePrenotazioni;
+import service.DatiNonValidiException;
+import service.DuplicatoException;
 import service.GestoreDocenti;
+import service.OperazioneNonConsentitaException;
 
 /**
  * @brief Controller della schermata DocentiView.fxml: gestisce le azioni
@@ -36,6 +43,17 @@ public class DocentiController {
         COGNOME, ///< ricerca per cognome, anche parziale
         EMAIL     ///< ricerca per e-mail istituzionale
     }
+    
+    private static final String ERRORE_SALVATAGGIO = "Salvataggio non riuscito, l'operazione è stata annullata.\n";
+    private static final String ERRORE_ELIMINAZIONE
+            = "Il docente non può essere eliminato perché ha prenotazioni future o in corso:";
+    private static final String CONFERMA_ELIMINAZIONE = "Eliminare il docente ";
+    private static final String INFO_NUOVO_DOCENTE
+            = "Un docente è selezionato: premi Annulla per svuotare il form e inserire un nuovo docente.";
+    private static final String NESSUN_RISULTATO = "Nessun docente corrisponde alla ricerca.";
+    private static final String ESITO_INSERIMENTO = "Docente registrato.";
+    private static final String ESITO_MODIFICA = "Docente modificato.";
+
 
     @FXML
     private ComboBox<Criterio> cmbCriterio;   ///< criterio di ricerca
@@ -85,10 +103,28 @@ public class DocentiController {
      * FXML; qui si imposta con setCellValueFactory quale dato del docente
      * mostra ciascuna. Imposta inoltre le scelte di cmbCriterio e abilita
      * Modifica ed Elimina solo quando un docente è selezionato, copiandone i
-     * dati nel form.
+     * dati nel form. Con un docente selezionato il campo tfdEmail è di sola
+     * lettura, perché l'indirizzo e-mail non è modificabile.
      */
     @FXML
     private void initialize() {
+        colCognome.setCellValueFactory(new PropertyValueFactory<>("cognome"));
+        colNome.setCellValueFactory(new PropertyValueFactory<>("nome"));
+        colEmail.setCellValueFactory(new PropertyValueFactory<>("email"));
+
+        cmbCriterio.setItems(FXCollections.observableArrayList(Criterio.values()));
+        cmbCriterio.getSelectionModel().selectFirst();
+
+        btnModifica.disableProperty().bind(tblDocenti.getSelectionModel().selectedItemProperty().isNull());
+        btnElimina.disableProperty().bind(tblDocenti.getSelectionModel().selectedItemProperty().isNull());
+        tblDocenti.getSelectionModel().selectedItemProperty().addListener((osservato, prima, docente) -> {
+            if (docente != null) {
+                tfdEmail.setText(docente.getEmail());
+                tfdNome.setText(docente.getNome());
+                tfdCognome.setText(docente.getCognome());
+                tfdEmail.setEditable(false);
+            }
+        });
     }
 
     /**
@@ -96,14 +132,39 @@ public class DocentiController {
      * (GestoreDocenti.getDocentiOrdinati).
      */
     public void aggiorna() {
+        svuotaForm();
+        mostraDocenti(gestore.getDocentiOrdinati());
     }
 
     /**
      * @brief Cerca i docenti con il criterio scelto in cmbCriterio e il valore
      * inserito.
+     * Chiama cercaPerCognome o cercaPerEmail. Prima di mostrare i risultati
+     * svuota il form, perché la nuova lista toglie la selezione dalla tabella.
+     * Se non ci sono risultati lo comunica con Avvisi.mostraInfo.
      */
     @FXML
     private void cercaDocenti() {
+        String valore = tfdValoreRicerca.getText();
+        List<Docente> risultato = new ArrayList<>();
+        try {
+            if (cmbCriterio.getValue() == Criterio.COGNOME) {
+                risultato = gestore.cercaPerCognome(valore);
+            } else {
+                Docente trovato = gestore.cercaPerEmail(valore);
+                if (trovato != null) {
+                    risultato.add(trovato);
+                }
+            }
+        } catch (DatiNonValidiException e) {
+            Avvisi.mostraErrore(e.getMessage());
+            return;
+        }
+        svuotaForm();
+        mostraDocenti(risultato);
+        if (risultato.isEmpty()) {
+            Avvisi.mostraInfo(NESSUN_RISULTATO);
+        }
     }
 
     /**
@@ -111,6 +172,8 @@ public class DocentiController {
      */
     @FXML
     private void mostraTutti() {
+        tfdValoreRicerca.clear();
+        aggiorna();
     }
 
     /**
@@ -118,13 +181,40 @@ public class DocentiController {
      */
     @FXML
     private void inserisciDocente() {
+        if (tblDocenti.getSelectionModel().getSelectedItem() != null) {
+            Avvisi.mostraInfo(INFO_NUOVO_DOCENTE);
+            return;
+        }
+        Docente nuovo = new Docente(tfdEmail.getText().trim(), tfdNome.getText().trim(), tfdCognome.getText().trim());
+        try {
+            gestore.aggiungi(nuovo);
+            aggiorna();
+            Avvisi.mostraInfo(ESITO_INSERIMENTO);
+        } catch (DatiNonValidiException | DuplicatoException e) {
+            Avvisi.mostraErrore(e.getMessage());
+        } catch (PersistenzaException e) {
+            Avvisi.mostraErrore(ERRORE_SALVATAGGIO + e.getMessage());
+        }
     }
 
     /**
      * @brief Modifica il docente selezionato con i dati del form.
+     * L'e-mail non si modifica: nuoviDati è costruito con l'e-mail del docente
+     * selezionato e con il nome e il cognome presenti nel form.
      */
     @FXML
     private void modificaDocente() {
+        Docente docente = tblDocenti.getSelectionModel().getSelectedItem();
+        Docente nuoviDati = new Docente(docente.getEmail(), tfdNome.getText().trim(), tfdCognome.getText().trim());
+        try {
+            gestore.modifica(docente, nuoviDati);
+            aggiorna();
+            Avvisi.mostraInfo(ESITO_MODIFICA);
+        } catch (DatiNonValidiException | DuplicatoException e) {
+            Avvisi.mostraErrore(e.getMessage());
+        } catch (PersistenzaException e) {
+            Avvisi.mostraErrore(ERRORE_SALVATAGGIO + e.getMessage());
+        }
     }
 
     /**
@@ -139,6 +229,23 @@ public class DocentiController {
      */
     @FXML
     private void eliminaDocente() {
+        Docente docente = tblDocenti.getSelectionModel().getSelectedItem();
+        List<Prenotazione> bloccanti = consultazione.getPrenotazioniNonConcluse(docente);
+        if (!bloccanti.isEmpty()) {
+            Avvisi.mostraErrore(ERRORE_ELIMINAZIONE, bloccanti);
+            return;
+        }
+        if (!Avvisi.chiediConferma(CONFERMA_ELIMINAZIONE + docente.getCognome() + " " + docente.getNome() + "?")) {
+            return;
+        }
+        try {
+            gestore.elimina(docente);
+            aggiorna();
+        } catch (OperazioneNonConsentitaException e) {
+            Avvisi.mostraErrore(e.getMessage(), e.getPrenotazioniCoinvolte());
+        } catch (PersistenzaException e) {
+            Avvisi.mostraErrore(ERRORE_SALVATAGGIO + e.getMessage());
+        }
     }
 
     /**
