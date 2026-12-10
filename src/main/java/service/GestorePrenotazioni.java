@@ -8,7 +8,12 @@ package service;
 import java.time.Clock;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Set;
 import model.*;
 import persistence.*;
 
@@ -31,9 +36,26 @@ import persistence.*;
  */
 public class GestorePrenotazioni {
 
-    private Archivio archivio;
-    private Persistenza persistenza;
-    private Clock orologio;
+ /** Durata massima esclusa di una prenotazione, e passo della ricorrenza. */
+    private static final int GIORNI_SETTIMANA = 7;
+    private static final Duration DURATA_MASSIMA = Duration.ofDays(GIORNI_SETTIMANA);
+
+    private static final String ERRORE_CAMPI_OBBLIGATORI = "Campi obbligatori non compilati: ";
+    private static final String ERRORE_INTERVALLO = "La data e l'ora di fine devono essere successive a quelle di inizio.";
+    private static final String ERRORE_DURATA = "La durata di una prenotazione deve essere inferiore a sette giorni.";
+    private static final String ERRORE_AULA_ELIMINATA = "L'aula selezionata è stata eliminata.";
+    private static final String ERRORE_DOCENTE_ELIMINATO = "Il docente selezionato è stato eliminato.";
+    private static final String ERRORE_INIZIO_PASSATO = "Non si può prenotare con un inizio nel passato.";
+    private static final String ERRORE_DATA_TERMINE_MANCANTE = "La data di termine della ricorrenza è obbligatoria.";
+    private static final String ERRORE_DATA_TERMINE
+            = "La data di termine deve essere uguale o successiva alla data della prima occorrenza.";
+    private static final String ERRORE_SOVRAPPOSIZIONE = "La prenotazione si sovrappone ad altre prenotazioni.";
+    private static final String ERRORE_CANCELLAZIONE = "Si possono cancellare solo le prenotazioni non ancora iniziate.";
+    private static final String ERRORE_NON_IN_SERIE = "La prenotazione non appartiene a una serie ricorrente.";
+
+    private final Archivio archivio;
+    private final Persistenza persistenza;
+    private final Clock orologio;
 
     /**
      * @brief Crea il gestore delle prenotazioni utilizzando l'orologio passato
@@ -48,6 +70,9 @@ public class GestorePrenotazioni {
      */
 
     public GestorePrenotazioni(Archivio archivio, Persistenza persistenza, Clock orologio) {
+        this.archivio = archivio;
+        this.persistenza = persistenza;
+        this.orologio = orologio;
     }
 
     /**
@@ -72,6 +97,15 @@ public class GestorePrenotazioni {
      * @post Se il metodo lancia un'eccezione, l'archivio è invariato.
      */
     public void inserisciSingola(Prenotazione p) throws DatiNonValidiException, OperazioneNonConsentitaException, SovrapposizioneException, PersistenzaException {
+        verificaDatiPrenotazione(p, LocalDateTime.now(orologio));
+        verificaSovrapposizioni(Collections.singletonList(p));
+        archivio.aggiungiPrenotazione(p);
+        try {
+            persistenza.salva(archivio);
+        } catch (PersistenzaException e) {
+            archivio.rimuoviPrenotazione(p);
+            throw e;
+        }
     }
 
     /**
@@ -107,6 +141,30 @@ public class GestorePrenotazioni {
      * l'archivio conserva lo stato precedente.
      */
     public void inserisciRicorrente(Prenotazione prima, LocalDate dataTermine) throws DatiNonValidiException, OperazioneNonConsentitaException, SovrapposizioneException, PersistenzaException {
+    verificaDatiPrenotazione(prima, LocalDateTime.now(orologio));
+        if (dataTermine == null) {
+            throw new DatiNonValidiException(ERRORE_DATA_TERMINE_MANCANTE);
+        }
+        if (dataTermine.isBefore(prima.getInizio().toLocalDate())) {
+            throw new DatiNonValidiException(ERRORE_DATA_TERMINE);
+        }
+        List<Prenotazione> occorrenze = generaOccorrenze(prima, dataTermine);
+        verificaSovrapposizioni(occorrenze);
+
+        SerieRicorrente serie = new SerieRicorrente(dataTermine);
+        for (Prenotazione occorrenza : occorrenze) {
+            occorrenza.setSerie(serie);
+        }
+        archivio.aggiungiPrenotazioni(occorrenze);
+        try {
+            persistenza.salva(archivio);
+        } catch (PersistenzaException e) {
+            archivio.rimuoviPrenotazioni(occorrenze);
+            for (Prenotazione occorrenza : occorrenze) {
+                occorrenza.setSerie(null);
+            }
+            throw e;
+        }
     }
 
     /**
@@ -129,7 +187,18 @@ public class GestorePrenotazioni {
      * invariate e l'archivio è stato salvato.
      */
     public void cancella(Prenotazione p) throws OperazioneNonConsentitaException, PersistenzaException {
+    if (p.getStato(LocalDateTime.now(orologio)) != StatoPrenotazione.FUTURA) {
+            throw new OperazioneNonConsentitaException(ERRORE_CANCELLAZIONE);
+        }
+        archivio.rimuoviPrenotazione(p);
+        try {
+            persistenza.salva(archivio);
+        } catch (PersistenzaException e) {
+            archivio.aggiungiPrenotazione(p);
+            throw e;
+        }
     }
+
 
     /**
      *
@@ -147,7 +216,15 @@ public class GestorePrenotazioni {
      * @pre p != null e p.getSerie() != null
      */
     public List<Prenotazione> getOccorrenzeFuture(Prenotazione p) {
-        throw new UnsupportedOperationException("Not supported yet.");
+    LocalDateTime adesso = LocalDateTime.now(orologio);
+        List<Prenotazione> risultato = new ArrayList<>();
+        for (Prenotazione altra : archivio.getPrenotazioni()) {
+            if (altra.getSerie() == p.getSerie() && altra.getInizio().isAfter(adesso)) {
+                risultato.add(altra);
+            }
+        }
+        risultato.sort(Comparator.comparing(Prenotazione::getInizio));
+        return risultato;
     }
 
     /**
@@ -167,7 +244,46 @@ public class GestorePrenotazioni {
      * @pre p != null
      */
     private void verificaDatiPrenotazione(Prenotazione p, LocalDateTime istanteCorrente) throws DatiNonValidiException, OperazioneNonConsentitaException {
+        List<String> mancanti = new ArrayList<>();
+        if (p.getAula() == null) {
+            mancanti.add("aula");
+        }
+        if (p.getDocente() == null) {
+            mancanti.add("docente");
+        }
+        if (p.getTipo() == null) {
+            mancanti.add("tipo di attività");
+        }
+        if (p.getDenominazione() == null || p.getDenominazione().trim().isEmpty()) {
+            mancanti.add("denominazione dell'attività");
+        }
+        if (p.getInizio() == null) {
+            mancanti.add("data e ora di inizio");
+        }
+        if (p.getFine() == null) {
+            mancanti.add("data e ora di fine");
+        }
+        if (!mancanti.isEmpty()) {
+            throw new DatiNonValidiException(ERRORE_CAMPI_OBBLIGATORI + String.join(", ", mancanti) + ".");
+        }
+        if (!p.getFine().isAfter(p.getInizio())) {
+            throw new DatiNonValidiException(ERRORE_INTERVALLO);
+        }
+        if (Duration.between(p.getInizio(), p.getFine()).compareTo(DURATA_MASSIMA) >= 0) {
+            throw new DatiNonValidiException(ERRORE_DURATA);
+        }
+        if (p.getAula().isEliminata()) {
+            throw new DatiNonValidiException(ERRORE_AULA_ELIMINATA);
+        }
+        if (p.getDocente().isEliminato()) {
+            throw new DatiNonValidiException(ERRORE_DOCENTE_ELIMINATO);
+        }
+        if (p.getInizio().isBefore(istanteCorrente)) {
+            throw new OperazioneNonConsentitaException(ERRORE_INIZIO_PASSATO);
+        }
     }
+
+
 
     /**
      * @brief Cancella tutte le occorrenze future di una serie e salva l'archivio. 
@@ -195,7 +311,21 @@ public class GestorePrenotazioni {
      * l'archivio non viene modificato né salvato.
      */
     public int cancellaOccorrenzeFuture(Prenotazione p) throws OperazioneNonConsentitaException, PersistenzaException {
-        throw new UnsupportedOperationException("Not supported yet.");
+            if (p.getSerie() == null) {
+            throw new OperazioneNonConsentitaException(ERRORE_NON_IN_SERIE);
+        }
+        List<Prenotazione> future = getOccorrenzeFuture(p);
+        if (future.isEmpty()) {
+            return 0;
+        }
+        archivio.rimuoviPrenotazioni(future);
+        try {
+            persistenza.salva(archivio);
+        } catch (PersistenzaException e) {
+            archivio.aggiungiPrenotazioni(future);
+            throw e;
+        }
+        return future.size();
     }
 
     /**
@@ -216,7 +346,17 @@ public class GestorePrenotazioni {
      * di inizio di prima
      */
     private List<Prenotazione> generaOccorrenze(Prenotazione prima, LocalDate dataTermine) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        List<Prenotazione> occorrenze = new ArrayList<>();
+        occorrenze.add(prima);
+        LocalDateTime inizio = prima.getInizio().plusDays(GIORNI_SETTIMANA);
+        LocalDateTime fine = prima.getFine().plusDays(GIORNI_SETTIMANA);
+        while (!inizio.toLocalDate().isAfter(dataTermine)) {
+            occorrenze.add(new Prenotazione(prima.getAula(), prima.getDocente(), prima.getTipo(),
+                    prima.getDenominazione(), inizio, fine));
+            inizio = inizio.plusDays(GIORNI_SETTIMANA);
+            fine = fine.plusDays(GIORNI_SETTIMANA);
+        }
+        return occorrenze;
     }
 
     /**
@@ -235,5 +375,26 @@ public class GestorePrenotazioni {
      * @pre nuove != null e ogni elemento della lista è diverso da null
      */
     private void verificaSovrapposizioni(List<Prenotazione> nuove) throws SovrapposizioneException {
+    Set<Prenotazione> conflittiAula = new LinkedHashSet<>();
+        Set<Prenotazione> conflittiDocente = new LinkedHashSet<>();
+        for (Prenotazione nuova : nuove) {
+            for (Prenotazione esistente : archivio.getPrenotazioni()) {
+                if (esistente.siSovrappone(nuova.getInizio(), nuova.getFine())) {
+                    if (esistente.getAula().equals(nuova.getAula())) {
+                        conflittiAula.add(esistente);
+                    }
+                    if (esistente.getDocente().equals(nuova.getDocente())) {
+                        conflittiDocente.add(esistente);
+                    }
+                }
+            }
+        }
+        if (!conflittiAula.isEmpty() || !conflittiDocente.isEmpty()) {
+            List<Prenotazione> listaAula = new ArrayList<>(conflittiAula);
+            List<Prenotazione> listaDocente = new ArrayList<>(conflittiDocente);
+            listaAula.sort(Comparator.comparing(Prenotazione::getInizio));
+            listaDocente.sort(Comparator.comparing(Prenotazione::getInizio));
+            throw new SovrapposizioneException(ERRORE_SOVRAPPOSIZIONE, listaAula, listaDocente);
+        }
     }
 }
