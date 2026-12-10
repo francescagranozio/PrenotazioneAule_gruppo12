@@ -4,8 +4,11 @@
  */
 package gui;
 
+import java.io.IOException;
+import java.io.UncheckedIOException;
 import java.time.Clock;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Tab;
 import javafx.scene.control.TabPane;
 import service.ConsultazionePrenotazioni;
@@ -52,6 +55,8 @@ public class FinestraPrincipaleController {
      */
     @FXML
     private void initialize() {
+        tabPane.getSelectionModel().selectedItemProperty().addListener(
+                (osservato, prima, scheda) -> aggiornaScheda(scheda));
     }
 
     /**
@@ -71,6 +76,21 @@ public class FinestraPrincipaleController {
      */
     public void inizializza(GestoreAule gestoreAule, GestoreDocenti gestoreDocenti,GestorePrenotazioni gestorePrenotazioni,
             ConsultazionePrenotazioni consultazione, Clock orologio) {
+        FXMLLoader loader = new FXMLLoader(getClass().getResource(VISTA_FORM));
+        try {
+            loader.load();
+        } catch (IOException e) {
+            throw new UncheckedIOException(ERRORE_FORM, e);
+        }
+        FormPrenotazioneController form = loader.getController();
+        form.inizializza(gestorePrenotazioni, gestoreAule, gestoreDocenti);
+
+        auleController.inizializza(gestoreAule, consultazione);
+        docentiController.inizializza(gestoreDocenti, consultazione);
+        prenotazioniController.inizializza(consultazione, gestorePrenotazioni, form, orologio);
+        disponibilitaController.inizializza(consultazione, form);
+        auleController.aggiorna();
+
     }
 
     /**
@@ -84,6 +104,15 @@ public class FinestraPrincipaleController {
      * @param[in] scheda la scheda selezionata
      */
     private void aggiornaScheda(Tab scheda) {
+        if (scheda == tabAule) {
+            auleController.aggiorna();
+        } else if (scheda == tabDocenti) {
+            docentiController.aggiorna();
+        } else if (scheda == tabPrenotazioni) {
+            prenotazioniController.aggiorna();
+        }
     }
 
-}
+
+    }
+
