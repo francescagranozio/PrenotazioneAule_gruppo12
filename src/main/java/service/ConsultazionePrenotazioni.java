@@ -48,9 +48,9 @@ public class ConsultazionePrenotazioni {
      * @pre archivio != null e orologio != null
      */
     public ConsultazionePrenotazioni(Archivio archivio, Clock orologio) {
-    }
     this.archivio= archivio;
     this.orologio= orologio;
+    }
 
     /**
      * @brief Restituisce tutte le prenotazioni dell'archivio in ordine

@@ -15,6 +15,7 @@ import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 import model.Docente;
+import model.Prenotazione;
 import persistence.PersistenzaException;
 import service.ConsultazionePrenotazioni;
 import service.DatiNonValidiException;
