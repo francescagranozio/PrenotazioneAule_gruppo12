@@ -4,16 +4,25 @@
  */
 package gui;
 
+import java.util.ArrayList;
 import java.util.List;
+import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.control.cell.PropertyValueFactory;
 import model.Aula;
+import model.Prenotazione;
+import persistence.PersistenzaException;
 import service.ConsultazionePrenotazioni;
+import service.DatiNonValidiException;
+import service.DuplicatoException;
 import service.GestoreAule;
+import service.OperazioneNonConsentitaException;
+
 
 /**
  * @brief Controller della schermata AuleView.fxml: gestisce le azioni
