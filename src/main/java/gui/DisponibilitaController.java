@@ -4,21 +4,31 @@
  */
 package gui;
 
+import java.time.LocalTime;
+import java.time.format.DateTimeParseException;
 import java.util.List;
+import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.control.cell.PropertyValueFactory;
 import model.Aula;
 import service.ConsultazionePrenotazioni;
+import service.DatiNonValidiException;
 
 /**
  * @brief Controller della schermata DisponibilitaView.fxml: gestisce la ricerca
  * delle aule disponibili e la prenotazione dell'aula scelta tra i risultati.
  */
 public class DisponibilitaController {
+    
+    private static final String ERRORE_ORARI
+            = "Ora di inizio e ora di fine vanno scritte nel formato hh:mm, ad esempio 09:30.";
+    private static final String ERRORE_CAPIENZA_MINIMA = "La capienza minima deve essere un numero intero positivo.";
+    private static final String NESSUN_RISULTATO = "Nessuna aula è disponibile con i criteri indicati.";
 
     @FXML
     private DatePicker dpData;                     ///< data della ricerca
@@ -73,6 +83,16 @@ public class DisponibilitaController {
      */
     @FXML
     private void initialize() {
+        colCodice.setCellValueFactory(new PropertyValueFactory<>("codice"));
+        colNome.setCellValueFactory(new PropertyValueFactory<>("nome"));
+        colEdificio.setCellValueFactory(new PropertyValueFactory<>("edificio"));
+        colPiano.setCellValueFactory(new PropertyValueFactory<>("piano"));
+        colCapienza.setCellValueFactory(new PropertyValueFactory<>("capienza"));
+
+        btnCerca.disableProperty().bind(dpData.valueProperty().isNull()
+                .or(tfdOraInizio.textProperty().isEmpty())
+                .or(tfdOraFine.textProperty().isEmpty()));
+        btnPrenota.disableProperty().bind(tblAuleDisponibili.getSelectionModel().selectedItemProperty().isNull());
     }
 
     /**
@@ -87,6 +107,35 @@ public class DisponibilitaController {
      */
     @FXML
     private void cercaAuleDisponibili() {
+        LocalTime oraInizio;
+        LocalTime oraFine;
+        try {
+            oraInizio = LocalTime.parse(tfdOraInizio.getText().trim());
+            oraFine = LocalTime.parse(tfdOraFine.getText().trim());
+        } catch (DateTimeParseException e) {
+            Avvisi.mostraErrore(ERRORE_ORARI);
+            return;
+        }
+        String capienza = tfdCapienzaMinima.getText().trim();
+        List<Aula> aule;
+        try {
+            if (capienza.isEmpty()) {
+                aule = consultazione.cercaAuleDisponibili(dpData.getValue(), oraInizio, oraFine);
+            } else {
+                aule = consultazione.cercaAuleDisponibili(dpData.getValue(), oraInizio, oraFine,
+                        Integer.parseInt(capienza));
+            }
+        } catch (NumberFormatException e) {
+            Avvisi.mostraErrore(ERRORE_CAPIENZA_MINIMA);
+            return;
+        } catch (DatiNonValidiException e) {
+            Avvisi.mostraErrore(e.getMessage());
+            return;
+        }
+        mostraAule(aule);
+        if (aule.isEmpty()) {
+            Avvisi.mostraInfo(NESSUN_RISULTATO);
+        }
     }
 
     /**
@@ -97,6 +146,11 @@ public class DisponibilitaController {
      */
     @FXML
     private void prenotaAulaSelezionata() {
+        
+        Aula aula = tblAuleDisponibili.getSelectionModel().getSelectedItem();
+        if (formController.apri(aula)) {
+            cercaAuleDisponibili();
+        }
     }
 
     /**
@@ -104,6 +158,7 @@ public class DisponibilitaController {
      * @param[in] aule le aule da mostrare
      */
     private void mostraAule(List<Aula> aule) {
+        tblAuleDisponibili.setItems(FXCollections.observableArrayList(aule));
     }
 
 }
