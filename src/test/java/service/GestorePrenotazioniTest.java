@@ -34,7 +34,8 @@ public class GestorePrenotazioniTest {
     private Aula p4;
     private Docente rossi;
     private Docente verdi;
-public GestorePrenotazioniTest() {
+    
+    public GestorePrenotazioniTest() {
 
     }
 
