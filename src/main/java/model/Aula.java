@@ -10,16 +10,24 @@ import java.io.Serializable;
  * @brief Aula del dipartimento che può essere prenotata.
  *
  * Il codice identificativo è univoco tra tutte le aule presenti nell'archivio,
- * comprese quelle eliminate, senza distinzione tra maiuscole e minuscole.
+ * comprese quelle eliminate, senza distinzione tra maiuscole e minuscole.  Viene
+ * assegnato alla creazione e non può essere modificato.
  *
  * Un'aula eliminata che ha prenotazioni concluse resta nell'archivio, marcata
  * come eliminata, per consentire la consultazione dello storico.
  *
+ * Due aule sono uguali se hanno lo stesso codice, senza distinzione tra
+ * maiuscole e minuscole: equals() e hashCode() usano soltanto il codice, che è
+ * l'attributo discriminante. Poiché il codice non cambia, anche il risultato di
+ * equals() e hashCode() resta lo stesso per tutta la vita dell'oggetto.
+ * 
  * La classe non verifica la validità dei dati ricevuti dal costruttore e dai
  * setter: i controlli sono svolti da service::GestoreAule. Le modifiche ai dati
  * delle aule registrate devono essere coordinate dal gestore.
  */
 public class Aula implements Serializable {
+    
+    private static final long serialVersionUID = 1L;
 
     private String codice;
     private String nome;
@@ -42,6 +50,12 @@ public class Aula implements Serializable {
      * @post isEliminata() == false
      */
     public Aula(String codice, String nome, String edificio, int piano, int capienza) {
+        this.codice = codice;
+        this.nome = nome;
+        this.edificio = edificio;
+        this.piano = piano;
+        this.capienza = capienza;
+        this.eliminata = false;
     }
 
     /**
@@ -49,7 +63,7 @@ public class Aula implements Serializable {
      * @return Il codice identificativo dell'aula.
      */
     public String getCodice() {
-        throw new UnsupportedOperationException("Not supported yet.");
+        return codice;
     }
 
     /**
@@ -58,6 +72,8 @@ public class Aula implements Serializable {
      * @param[in] codice Il nuovo codice identificativo.
      */
     public void setCodice(String codice) {
+        this.codice = codice;
+    
     }
 
     /**
@@ -66,7 +82,7 @@ public class Aula implements Serializable {
      * @return Il nome dell'aula.
      */
     public String getNome() {
-        throw new UnsupportedOperationException("Not supported yet.");
+        return nome;
     }
 
     /**
@@ -75,6 +91,7 @@ public class Aula implements Serializable {
      * @param[in] nome Il nuovo nome.
      */
     public void setNome(String nome) {
+        this.nome=nome;
     }
 
     /**
@@ -83,7 +100,7 @@ public class Aula implements Serializable {
      * @return Il piano dell'edificio in cui si trova l'aula.
      */
     public int getPiano() {
-        throw new UnsupportedOperationException("Not supported yet.");
+        return piano;
     }
 
     /**
@@ -92,6 +109,7 @@ public class Aula implements Serializable {
      * @param[in] piano Il nuovo piano.
      */
     public void setPiano(int piano) {
+        this.piano = piano;
     }
 
     /**
@@ -100,7 +118,7 @@ public class Aula implements Serializable {
      * @return Il numero massimo di posti dell'aula.
      */
     public int getCapienza() {
-        throw new UnsupportedOperationException("Not supported yet.");
+        return capienza;
     }
 
     /**
@@ -109,6 +127,7 @@ public class Aula implements Serializable {
      * @param[in] capienza Il nuovo numero massimo di posti.
      */
     public void setCapienza(int capienza) {
+        this.capienza = capienza;
     }
 
     /**
@@ -118,7 +137,7 @@ public class Aula implements Serializable {
      * altrimenti.
      */
     public boolean isEliminata() {
-        throw new UnsupportedOperationException("Not supported yet.");
+        return eliminata;
     }
 
     /**
@@ -127,7 +146,7 @@ public class Aula implements Serializable {
      * @return Il nome dell'edificio.
      */
     public String getEdificio() {
-        throw new UnsupportedOperationException("Not supported yet.");
+        return edificio;
     }
 
     /**
@@ -136,6 +155,7 @@ public class Aula implements Serializable {
      * @param[in] edificio Il nuovo edificio.
      */
     public void setEdificio(String edificio) {
+        this.edificio = edificio;
     }
 
     /**
@@ -149,5 +169,51 @@ public class Aula implements Serializable {
      * @post isEliminata() == eliminata
      */
     public void setEliminata(boolean eliminata) {
+        this.eliminata = eliminata;
+    }
+    
+    /**
+     * @brief Verifica se questa aula è uguale all'oggetto ricevuto.
+     *
+     * Due aule sono uguali se hanno lo stesso codice, senza distinzione tra
+     * maiuscole e minuscole.
+     *
+     * @param[in] obj L'oggetto da confrontare con questa aula.
+     *
+     * @return true se obj è un'aula con lo stesso codice, false altrimenti.
+     *
+     * @pre Il codice di questa aula è diverso da null.
+     */
+    @Override
+    public boolean equals(Object obj) {
+        if (obj == null) return false;
+        if (this == obj) return true;
+        if (this.getClass() != obj.getClass()) return false;
+        Aula a = (Aula) obj;
+        return this.codice.equalsIgnoreCase(a.codice);
+    }
+
+    /**
+     * @brief Restituisce il codice hash dell'aula, coerente con equals().
+     *
+     * Usa lo stesso attributo di equals(). Il codice viene convertito in
+     * minuscolo perché equals() non distingue tra maiuscole e minuscole: due
+     * aule uguali devono avere lo stesso codice hash.
+     *
+     * @return Il codice hash calcolato sul codice dell'aula.
+     */
+    @Override
+    public int hashCode() {
+        return this.codice == null ? 0 : 31 * this.codice.toLowerCase().hashCode();
+    }
+
+    /**
+     * @brief Restituisce una descrizione testuale dell'aula.
+     *
+     * @return Codice, nome, edificio, piano e capienza dell'aula.
+     */
+    @Override
+    public String toString() {
+        return codice + " - " + nome + " (" + edificio + ", piano " + piano + ", " + capienza + " posti)";
     }
 }
