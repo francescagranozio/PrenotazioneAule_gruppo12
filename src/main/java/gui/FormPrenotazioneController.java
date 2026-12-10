@@ -4,20 +4,34 @@
  */
 package gui;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
+import java.time.format.DateTimeParseException;
+import java.util.ArrayList;
+import java.util.List;
+import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.VBox;
+import javafx.stage.Modality;
 import javafx.stage.Stage;
 import model.Aula;
 import model.Docente;
+import model.Prenotazione;
 import model.TipoAttivita;
+import persistence.PersistenzaException;
+import service.DatiNonValidiException;
 import service.GestoreAule;
 import service.GestoreDocenti;
 import service.GestorePrenotazioni;
+import service.OperazioneNonConsentitaException;
+import service.SovrapposizioneException;
 
 /**
  * @brief Controller della schermata FormPrenotazioneView.fxml: apre il form di
@@ -31,6 +45,16 @@ import service.GestorePrenotazioni;
  */
 public class FormPrenotazioneController {
 
+    private static final String TITOLO = "Nuova prenotazione";
+    private static final String ERRORE_DATA = "Campo obbligatorio non compilato: data di inizio.";
+    private static final String ERRORE_DATA_FINE = "Campo obbligatorio non compilato: data di fine.";
+    private static final String ERRORE_ORARI
+            = "Ora di inizio e ora di fine sono obbligatorie e vanno scritte nel formato hh:mm, ad esempio 09:30.";
+    private static final String ERRORE_SALVATAGGIO = "Salvataggio non riuscito, l'operazione è stata annullata.\n";
+    private static final String CONFLITTO_AULA_E_DOCENTE = "Conflitto con l'aula e con il docente:";
+    private static final String CONFLITTO_AULA = "Conflitto con l'aula:";
+    private static final String CONFLITTO_DOCENTE = "Conflitto con il docente:";
+
     @FXML
     private VBox root;                        ///< radice del form, messa nella finestra modale
     @FXML
@@ -42,11 +66,13 @@ public class FormPrenotazioneController {
     @FXML
     private TextField tfdDenominazione;       ///< denominazione dell'attività
     @FXML
-    private DatePicker dpData;                ///< data della prenotazione
+    private DatePicker dpData;                ///< data di inizio della prenotazione
     @FXML
     private TextField tfdOraInizio;           ///< ora di inizio (hh:mm)
     @FXML
     private TextField tfdOraFine;             ///< ora di fine (hh:mm)
+    @FXML
+    private DatePicker dpDataFine;            ///< data di fine, di solito uguale a quella di inizio
     @FXML
     private CheckBox chkRicorrente;           ///< attiva la ricorrenza settimanale
     @FXML
@@ -72,7 +98,8 @@ public class FormPrenotazioneController {
      * selezionabili
      * @pre nessun parametro è null
      */
-    public void inizializza(GestorePrenotazioni gestore, GestoreAule gestoreAule,GestoreDocenti gestoreDocenti) {
+    public void inizializza(GestorePrenotazioni gestore, GestoreAule gestoreAule,
+            GestoreDocenti gestoreDocenti) {
         this.gestore = gestore;
         this.gestoreAule = gestoreAule;
         this.gestoreDocenti = gestoreDocenti;
@@ -85,9 +112,22 @@ public class FormPrenotazioneController {
      * abilita dpDataTermine solo quando chkRicorrente è selezionato e imposta
      * btnConferma come pulsante predefinito (setDefaultButton), così il tasto
      * Invio conferma la prenotazione.
+     *
+     * Quando l'utente sceglie la data di inizio, la stessa data viene proposta
+     * come data di fine, a meno che l'utente non ne abbia già scelta un'altra:
+     * di solito una prenotazione finisce nello stesso giorno, ma può durare
+     * anche più giorni.
      */
     @FXML
     private void initialize() {
+        cmbTipo.setItems(FXCollections.observableArrayList(TipoAttivita.values()));
+        dpData.valueProperty().addListener((osservato, prima, data) -> {
+            if (dpDataFine.getValue() == null || dpDataFine.getValue().equals(prima)) {
+                dpDataFine.setValue(data);
+            }
+        });
+        dpDataTermine.disableProperty().bind(chkRicorrente.selectedProperty().not());
+        btnConferma.setDefaultButton(true);
     }
 
     /**
@@ -101,13 +141,26 @@ public class FormPrenotazioneController {
      * se deve aggiornare la sua lista
      */
     public boolean apri(Aula aulaPreselezionata) {
-        throw new UnsupportedOperationException("Not supported yet.");
+        if (finestra == null) {
+            finestra = new Stage();
+            finestra.initModality(Modality.APPLICATION_MODAL);
+            finestra.setTitle(TITOLO);
+            finestra.setScene(new Scene(root));
+        }
+        svuota();
+        cmbAula.setItems(FXCollections.observableArrayList(gestoreAule.getAule()));
+        cmbDocente.setItems(FXCollections.observableArrayList(gestoreDocenti.getDocentiOrdinati()));
+        cmbAula.setValue(aulaPreselezionata);
+        prenotazioneInserita = false;
+        finestra.showAndWait();
+        return prenotazioneInserita;
     }
 
     /**
      * @brief Crea la prenotazione con i dati del form e la inoltra al gestore.
      *
-     * Chiama inserisciSingola oppure inserisciRicorrente in base alla
+     * L'inizio è dato da dpData e tfdOraInizio, la fine da dpDataFine e
+     * tfdOraFine. Chiama inserisciSingola oppure inserisciRicorrente in base a
      * chkRicorrente. In caso di SovrapposizioneException mostra le prenotazioni
      * in conflitto indicando se il conflitto riguarda l'aula, il docente o
      * entrambi, usando getConflittiAula e getConflittiDocente, e lascia il form
@@ -115,6 +168,42 @@ public class FormPrenotazioneController {
      */
     @FXML
     private void confermaPrenotazione() {
+        LocalDate data = dpData.getValue();
+        LocalDate dataFine = dpDataFine.getValue();
+        LocalTime oraInizio;
+        LocalTime oraFine;
+        if (data == null) {
+            Avvisi.mostraErrore(ERRORE_DATA);
+            return;
+        }
+        if (dataFine == null) {
+            Avvisi.mostraErrore(ERRORE_DATA_FINE);
+            return;
+        }
+        try {
+            oraInizio = LocalTime.parse(tfdOraInizio.getText().trim());
+            oraFine = LocalTime.parse(tfdOraFine.getText().trim());
+        } catch (DateTimeParseException e) {
+            Avvisi.mostraErrore(ERRORE_ORARI);
+            return;
+        }
+        Prenotazione p = new Prenotazione(cmbAula.getValue(), cmbDocente.getValue(), cmbTipo.getValue(),
+                tfdDenominazione.getText().trim(), LocalDateTime.of(data, oraInizio), LocalDateTime.of(dataFine, oraFine));
+        try {
+            if (chkRicorrente.isSelected()) {
+                gestore.inserisciRicorrente(p, dpDataTermine.getValue());
+            } else {
+                gestore.inserisciSingola(p);
+            }
+            prenotazioneInserita = true;
+            finestra.close();
+        } catch (SovrapposizioneException e) {
+            Avvisi.mostraErrore(descriviConflitti(e));
+        } catch (DatiNonValidiException | OperazioneNonConsentitaException e) {
+            Avvisi.mostraErrore(e.getMessage());
+        } catch (PersistenzaException e) {
+            Avvisi.mostraErrore(ERRORE_SALVATAGGIO + e.getMessage());
+        }
     }
 
     /**
@@ -122,11 +211,62 @@ public class FormPrenotazioneController {
      */
     @FXML
     private void annulla() {
+        finestra.close();
     }
 
     /**
      * @brief Svuota tutti i campi del form.
      */
     private void svuota() {
+        cmbAula.setValue(null);
+        cmbDocente.setValue(null);
+        cmbTipo.setValue(null);
+        tfdDenominazione.clear();
+        dpData.setValue(null);
+        tfdOraInizio.clear();
+        tfdOraFine.clear();
+        dpDataFine.setValue(null);
+        chkRicorrente.setSelected(false);
+        dpDataTermine.setValue(null);
+    }
+
+    /**
+     * @brief Descrive i conflitti di una prenotazione rifiutata.
+     *
+     * Divide le prenotazioni in conflitto in tre gruppi: quelle che occupano
+     * sia l'aula sia il docente, quelle che occupano solo l'aula e quelle che
+     * occupano solo il docente.
+     *
+     * @param[in] e l'eccezione con le prenotazioni in conflitto
+     * @return il testo da mostrare all'utente
+     */
+    private String descriviConflitti(SovrapposizioneException e) {
+        List<Prenotazione> entrambi = new ArrayList<>(e.getConflittiAula());
+        entrambi.retainAll(e.getConflittiDocente());
+        List<Prenotazione> soloAula = new ArrayList<>(e.getConflittiAula());
+        soloAula.removeAll(entrambi);
+        List<Prenotazione> soloDocente = new ArrayList<>(e.getConflittiDocente());
+        soloDocente.removeAll(entrambi);
+
+        StringBuilder testo = new StringBuilder(e.getMessage());
+        aggiungiGruppo(testo, CONFLITTO_AULA_E_DOCENTE, entrambi);
+        aggiungiGruppo(testo, CONFLITTO_AULA, soloAula);
+        aggiungiGruppo(testo, CONFLITTO_DOCENTE, soloDocente);
+        return testo.toString();
+    }
+
+    /**
+     * @brief Aggiunge al testo un gruppo di conflitti, se non è vuoto.
+     * @param[in,out] testo il testo da completare
+     * @param[in] titolo il titolo del gruppo
+     * @param[in] prenotazioni le prenotazioni del gruppo
+     */
+    private void aggiungiGruppo(StringBuilder testo, String titolo, List<Prenotazione> prenotazioni) {
+        if (!prenotazioni.isEmpty()) {
+            testo.append("\n\n").append(titolo);
+            for (Prenotazione p : prenotazioni) {
+                testo.append("\n- ").append(Avvisi.descrivi(p));
+            }
+        }
     }
 }
