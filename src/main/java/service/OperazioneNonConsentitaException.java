@@ -4,6 +4,8 @@
  */
 package service;
 
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import model.Prenotazione;
 
@@ -21,6 +23,7 @@ import model.Prenotazione;
  */
 public class OperazioneNonConsentitaException extends Exception {
 
+    private static final long serialVersionUID = 1L;
     private List<Prenotazione> prenotazioniCoinvolte;
 
     /**
@@ -36,6 +39,7 @@ public class OperazioneNonConsentitaException extends Exception {
      */
     public OperazioneNonConsentitaException(String messaggio) {
         super(messaggio);
+        this.prenotazioniCoinvolte = Collections.emptyList();
     }
 
     /**
@@ -53,6 +57,7 @@ public class OperazioneNonConsentitaException extends Exception {
      */
     public OperazioneNonConsentitaException(String messaggio, List<Prenotazione> prenotazioniCoinvolte) {
         super(messaggio);
+        this.prenotazioniCoinvolte = Collections.unmodifiableList(new ArrayList<>(prenotazioniCoinvolte));
     }
 
     /**
@@ -62,6 +67,6 @@ public class OperazioneNonConsentitaException extends Exception {
      * eventualmente vuota.
      */
     public List<Prenotazione> getPrenotazioniCoinvolte() {
-        throw new UnsupportedOperationException("Not supported yet.");
+        return prenotazioniCoinvolte;
     }
 }
