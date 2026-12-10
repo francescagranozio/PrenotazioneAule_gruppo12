@@ -4,6 +4,8 @@
  */
 package service;
 
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import model.Prenotazione;
 
@@ -20,6 +22,8 @@ import model.Prenotazione;
  * @invariant conflittiDocente != null
  */
 public class SovrapposizioneException extends Exception {
+
+    private static final long serialVersionUID = 1L;    
 
     private List<Prenotazione> conflittiAula;
 
@@ -39,6 +43,8 @@ public class SovrapposizioneException extends Exception {
      */
     public SovrapposizioneException(String messaggio, List<Prenotazione> conflittiAula, List<Prenotazione> conflittiDocente) {
         super(messaggio);
+        this.conflittiAula = Collections.unmodifiableList(new ArrayList<>(conflittiAula));
+        this.conflittiDocente = Collections.unmodifiableList(new ArrayList<>(conflittiDocente));
     }
 
     /**
@@ -47,7 +53,7 @@ public class SovrapposizioneException extends Exception {
      * @return Una lista non modificabile, eventualmente vuota.
      */
     public List<Prenotazione> getConflittiAula() {
-        throw new UnsupportedOperationException("Not supported yet.");
+        return conflittiAula;
     }
 
     /**
@@ -56,6 +62,6 @@ public class SovrapposizioneException extends Exception {
      * @return Una lista non modificabile, eventualmente vuota.
      */
     public List<Prenotazione> getConflittiDocente() {
-        throw new UnsupportedOperationException("Not supported yet.");
+        return conflittiDocente;
     }
 }
