@@ -29,7 +29,7 @@ public class Aula implements Serializable {
     
     private static final long serialVersionUID = 1L;
 
-    private String codice;
+    private final String codice;
     private String nome;
     private String edificio;
     private int piano;
@@ -65,17 +65,6 @@ public class Aula implements Serializable {
     public String getCodice() {
         return codice;
     }
-
-    /**
-     * @brief Imposta il codice identificativo dell'aula.
-     *
-     * @param[in] codice Il nuovo codice identificativo.
-     */
-    public void setCodice(String codice) {
-        this.codice = codice;
-    
-    }
-
     /**
      * @brief Restituisce il nome dell'aula.
      *
