@@ -34,12 +34,12 @@ public class Prenotazione implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
-    private Aula aula;
-    private Docente docente;
-    private TipoAttivita tipo;
-    private String denominazione;
-    private LocalDateTime inizio;
-    private LocalDateTime fine;
+    private final Aula aula;
+    private final Docente docente;
+    private final TipoAttivita tipo;
+    private final String denominazione;
+    private final LocalDateTime inizio;
+    private final LocalDateTime fine;
     private SerieRicorrente serie;
 
     /**

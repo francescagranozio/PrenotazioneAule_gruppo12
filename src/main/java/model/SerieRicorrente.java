@@ -25,7 +25,7 @@ public class SerieRicorrente implements Serializable {
 
     private static final long serialVersionUID = 1L;
 
-    private LocalDate dataTermine;
+    private final LocalDate dataTermine;
 
     /**
      * @brief Crea una serie ricorrente.
