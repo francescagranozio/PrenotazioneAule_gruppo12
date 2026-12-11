@@ -187,7 +187,7 @@ public class ConsultazionePrenotazioni {
      * @param[in] oraFine Orario di fine della fascia.
      *
      * @return Le aule non eliminate libere nella fascia indicata. Restituisce
-     * una lista vuota se nessuna aula risulta disponibile
+     * una lista vuota se nessuna aula risulta disponibile.
      *
      * @throws DatiNonValidiException Se un parametro è null o se oraFine non
      * segue oraInizio.
@@ -215,7 +215,7 @@ public class ConsultazionePrenotazioni {
      * @brief Restituisce le aule selezionabili nel filtro per aula.
      *
      * @return Tutte le aule dell'archivio, comprese quelle eliminate conservate
-     * nello storico.Restituisce una lista vuota se l'archivio non contiene
+     * nello storico. Restituisce una lista vuota se l'archivio non contiene
      * aule.
      */
     public List<Aula> getAulePerFiltro() {
@@ -227,7 +227,8 @@ public class ConsultazionePrenotazioni {
      * @brief Restituisce i docenti selezionabili nel filtro per docente.
      *
      * @return Tutti i docenti dell'archivio, compresi quelli eliminati
-     * conservati nello storico.Restituisce una lista vuota se l'archivio non
+     * conservati nello storico , ordinati per cognome e nome con
+     * CognomeNomeComparator. Restituisce una lista vuota se l'archivio non
      * contiene docenti.
      */
     public List<Docente> getDocentiPerFiltro() {

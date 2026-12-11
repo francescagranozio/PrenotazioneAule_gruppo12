@@ -34,10 +34,11 @@ import persistence.*;
  * test possono fissarlo e verificare i comportamenti che dipendono dall'istante
  * corrente
  * @invariant archivio != null e persistenza != null e orologio != null
+ * 
  */
 public class GestorePrenotazioni {
 
- /** Durata massima esclusa di una prenotazione, e passo della ricorrenza. */
+    /** Durata massima esclusa di una prenotazione, e passo della ricorrenza. */
     private static final int GIORNI_SETTIMANA = 7;
     private static final Duration DURATA_MASSIMA = Duration.ofDays(GIORNI_SETTIMANA);
 
@@ -64,10 +65,11 @@ public class GestorePrenotazioni {
      *
      * @param[in] archivio Archivio su cui operare.
      * @param[in] persistenza Meccanismo di salvataggio dell'archivio.
-     * @param[in] orologio Orologio da cui leggere l'istante corrente
+     * @param[in] orologio Orologio da cui leggere l'istante corrente.
+     * 
      * @pre archivio != null e persistenza != null e orologio != null
-     * @post Il gestore utilizza l'archivio e il meccanismo di persistenza e
-     * l'orologio ricevuti come parametri
+     * @post Il gestore utilizza l'archivio, il meccanismo di persistenza e
+     * l'orologio ricevuti come parametri.
      */
 
     public GestorePrenotazioni(Archivio archivio, Persistenza persistenza, Clock orologio) {
@@ -116,9 +118,9 @@ public class GestorePrenotazioni {
      * con stessa aula, docente, tipo e denominazione, finché la data di inizio
      * è uguale o precedente alla data di termine. Se anche una sola occorrenza
      * è in conflitto, l'intera serie viene rifiutata e l'archivio non cambia.
-     *
+     * 
      * @param[in] prima La prima occorrenza della serie. Se l'operazione ha
-     * successo, risulta associata alla serie ed è presente nell'archivio
+     * successo, risulta associata alla serie ed è presente nell'archivio.
      * @param[in] dataTermine Data di termine della ricorrenza, inclusa.
      *
      * @throws DatiNonValidiException Se i dati della prima occorrenza non sono
@@ -202,7 +204,6 @@ public class GestorePrenotazioni {
 
 
     /**
-     *
      * @brief Restituisce le occorrenze future della serie a cui appartiene una
      * prenotazione.
      *

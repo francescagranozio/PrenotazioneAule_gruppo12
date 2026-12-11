@@ -33,11 +33,11 @@ public class GestoreDocenti {
     private static final String ERRORE_ELIMINAZIONE
             = "Il docente non può essere eliminato perché ha prenotazioni future o in corso.";
     
-    private Archivio archivio;
+    private final Archivio archivio;
 
-    private Persistenza persistenza;
+    private final Persistenza persistenza;
 
-    private ConsultazionePrenotazioni consultazione;
+    private final ConsultazionePrenotazioni consultazione;
 
     /**
      * @brief Crea il gestore dei docenti.
@@ -66,23 +66,23 @@ public class GestoreDocenti {
      * modifica non può creare duplicati e non serve ricontrollare l'unicità
      * dell'e-mail.
      * 
-     * 
      * @param[in] docente Il docente da modificare.
      * @param[in] nuoviDati Oggetto che contiene i nuovi valori dei campi.
      *
-     * @throws DatiNonValidiException Se un campo obbligatorio è vuoto o
-     * l'e-mail non ha un formato valido.
-     * @throws DuplicatoException Se la nuova e-mail è già usata da un altro
-     * docente, anche eliminato.
+     * @throws DatiNonValidiException Se il nome o il cognome sono null, vuoti
+     * o contengono soltanto spazi.
      * @throws PersistenzaException Se il salvataggio fallisce; in questo caso
      * il docente conserva i dati precedenti.
      *
      * @pre docente != null, nuoviDati != null e docente è registrato e non
      * eliminato
-     * @post Se il metodo termina normalmente, docente ha i valori di nuoviDati
-     * e l'archivio è stato salvato.
+     * @pre nuoviDati.equals(docente): nuoviDati ha la stessa e-mail del
+     * docente.
+     * @post Se il metodo termina normalmente, il nome e il cognome di docente
+     * assumono i valori di nuoviDati, l'e-mail resta invariata e l'archivio è
+     * stato salvato.
      */
-    public void modifica(Docente docente, Docente nuoviDati) throws DatiNonValidiException, DuplicatoException, PersistenzaException {
+    public void modifica(Docente docente, Docente nuoviDati) throws DatiNonValidiException, PersistenzaException {
         verificaDatiDocente(nuoviDati);
         String vecchioNome = docente.getNome();
         String vecchioCognome = docente.getCognome();
@@ -143,7 +143,7 @@ public class GestoreDocenti {
      * @brief Restituisce i docenti registrati in ordine alfabetico.
      *
      *  L'ordinamento è per cognome e, a parità di cognome, per nome, senza
-     * distinzione tra maiuscole e minuscole. Usa CognomeNomeComparator,
+     * distinzione tra maiuscole e minuscole. Usa model::CognomeNomeComparator,
      * perché l'ordinamento naturale di Docente è per e-mail.
      *
      * @return I docenti non eliminati, ordinati.
@@ -218,10 +218,8 @@ public class GestoreDocenti {
      * modificabile.
      *
      * @param[in] email L'indirizzo da verificare.
-     * @param[in] escluso Docente da non considerare nel confronto (il docente
-     * in modifica), oppure null durante l'inserimento.
      *
-     * @throws DuplicatoException Se un docente diverso da escluso ha già
+     * @throws DuplicatoException Se un docente dell'archivio ha già
      * quell'indirizzo.
      */
     private void verificaUnicitaEmail(String email) throws DuplicatoException {

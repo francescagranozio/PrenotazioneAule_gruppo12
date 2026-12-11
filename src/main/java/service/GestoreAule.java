@@ -139,7 +139,7 @@ public class GestoreAule {
      * @param[in] aula L'aula da modificare.
      * @param[in] nuoviDati Oggetto che contiene i nuovi valori dei campi.
      *
-     * @throws DatiNonValidiException Se codice, nome o edificio sono null,
+     * @throws DatiNonValidiException Se nome o edificio sono null,
      * vuoti o contengono soltanto spazi, oppure se la capienza è minore o
      * uguale a zero.
      *

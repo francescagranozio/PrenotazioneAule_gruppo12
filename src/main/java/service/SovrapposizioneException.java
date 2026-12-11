@@ -25,7 +25,7 @@ public class SovrapposizioneException extends Exception {
 
     private static final long serialVersionUID = 1L;    
 
-    private List<Prenotazione> conflittiAula;
+    private final List<Prenotazione> conflittiAula;
 
     private List<Prenotazione> conflittiDocente;
 

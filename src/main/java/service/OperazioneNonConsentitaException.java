@@ -24,7 +24,7 @@ import model.Prenotazione;
 public class OperazioneNonConsentitaException extends Exception {
 
     private static final long serialVersionUID = 1L;
-    private List<Prenotazione> prenotazioniCoinvolte;
+    private final List<Prenotazione> prenotazioniCoinvolte;
 
     /**
      * @brief Crea l'eccezione con un messaggio descrittivo. Si utilizza quando
