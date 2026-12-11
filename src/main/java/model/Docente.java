@@ -19,7 +19,7 @@ import java.io.Serializable;
  * Due docenti sono uguali se hanno la stessa e-mail, senza distinzione tra
  * maiuscole e minuscole: equals() e hashCode() usano soltanto l'e-mail, che è
  * l'attributo discriminante. Poiché l'e-mail non cambia, anche il risultato di
- * equals(), hashCode() e compareTo() resta sempre lo stesso.
+ * equals(), hashCode() e compareTo() resta lo stesso per tutta la vita dell'oggetto.
  *
  * L'ordinamento naturale è per e-mail, coerente con equals(). Per ordinare per
  * cognome e nome si usa CognomeNomeComparator.
@@ -30,7 +30,7 @@ import java.io.Serializable;
  */
 public class Docente implements Comparable<Docente>, Serializable {
     private static final long serialVersionUID = 1L;
-    private String email;
+    private final String email;
     private String nome;
     private String cognome;
     private boolean eliminato;
@@ -164,17 +164,17 @@ public class Docente implements Comparable<Docente>, Serializable {
      * Il confronto non distingue tra maiuscole e minuscole ed è coerente con
      * equals():  restituisce zero se e solo se i due docenti sono uguali.
      *
-     * @param[in] other Il docente con cui confrontare questo docente.
+     * @param[in] altro Il docente con cui confrontare questo docente.
      *
      * @return Un valore negativo, zero o positivo se questo docente precede, è
-     * equivalente o segue other nell'ordinamento.
+     * equivalente o segue altro nell'ordinamento.
      *
-     * @pre other != null
-     * @pre Il nome e il cognome di entrambi i docenti sono diversi da null.
+     * @pre altro != null
+     * @pre L'email di entrambi i docenti è diversi da null.
      */
     @Override
-    public int compareTo(Docente other) {
-        return this.email.compareToIgnoreCase(other.email);
+    public int compareTo(Docente altro) {
+        return this.email.compareToIgnoreCase(altro.email);
     }
     
     /**
