@@ -211,7 +211,7 @@ public class DocentiController {
             gestore.modifica(docente, nuoviDati);
             aggiorna();
             Avvisi.mostraInfo(ESITO_MODIFICA);
-        } catch (DatiNonValidiException | DuplicatoException e) {
+        }catch (DatiNonValidiException e) {
             Avvisi.mostraErrore(e.getMessage());
         } catch (PersistenzaException e) {
             Avvisi.mostraErrore(ERRORE_SALVATAGGIO + e.getMessage());
@@ -254,6 +254,7 @@ public class DocentiController {
      */
     @FXML
     private void annulla() {
+        svuotaForm();
     }
 
     /**
@@ -261,12 +262,20 @@ public class DocentiController {
      * @param[in] docenti i docenti da mostrare
      */
     private void mostraDocenti(List<Docente> docenti) {
+        tblDocenti.setItems(FXCollections.observableArrayList(docenti)); 
+        
     }
+    /**  @brief Rende di nuovo modificabile tfdEmail, per l'inserimento di un nuovo docente.
 
     /**
      * @brief Svuota i campi del form e toglie la selezione dalla tabella.
      */
     private void svuotaForm() {
+        tblDocenti.getSelectionModel().clearSelection();
+        tfdEmail.clear();
+        tfdNome.clear(); 
+        tfdCognome.clear(); 
+        tfdEmail.setEditable(true);
     }
 
 }
