@@ -319,14 +319,6 @@ public class AuleController {
     }
 
     /**
-     * @brief Mostra in tblAule le aule ricevute.
-     * @param[in] aule le aule da mostrare
-     */
-    private void mostraAule(List<Aula> aule) {
-        tblAule.setItems(FXCollections.observableArrayList(aule));
-    }
-
-    /**
      * @brief Svuota i campi del form e toglie la selezione dalla tabella.
      ** Rende di nuovo modificabile tfdCodice, per l'inserimento di una nuova
      * aula.

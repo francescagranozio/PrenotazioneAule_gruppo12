@@ -28,6 +28,10 @@ import service.GestorePrenotazioni;
  */
 public class FinestraPrincipaleController {
 
+    /** Percorso del file FXML del form di prenotazione, tra le risorse. */
+    private static final String VISTA_FORM = "/gui/FormPrenotazioneView.fxml";
+    private static final String ERRORE_FORM = "Impossibile caricare il form di prenotazione";
+
     @FXML
     private TabPane tabPane;                                ///< contenitore delle quattro schede
     @FXML
@@ -112,7 +116,5 @@ public class FinestraPrincipaleController {
             prenotazioniController.aggiorna();
         }
     }
-
-
-    }
+}
 
