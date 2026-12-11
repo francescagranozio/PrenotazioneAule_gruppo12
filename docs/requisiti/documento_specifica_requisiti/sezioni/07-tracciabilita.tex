@@ -10,7 +10,7 @@ La matrice di tracciabilità consente di tenere traccia dei requisiti durante l'
   FI1.2 & Campi obbligatori dell'aula & BF1, BF2, ED1.2, ED4.1, IU4.1 & GestoreAule.aggiungi / modifica, verificaDatiAula (privato); DatiNonValidiException &  &  \\ \hline
   FI1.3 & Validazione della capienza & BF1, BF2, ED1.4, IU4.1 & GestoreAule.verificaDatiAula (privato); DatiNonValidiException; AuleController.inserisciAula (conversione del testo) &  &  \\ \hline
   FI1.4 & Validazione del piano & BF1, BF2, ED1.5, IU4.1 & GestoreAule.verificaDatiAula (privato); DatiNonValidiException; AuleController.inserisciAula (conversione del testo)  &  &  \\ \hline
-  FI1.5 & Unicità del codice identificativo dell'aula & BF1, BF2, ED1.3, IU4.1 & GestoreAule.verificaUnicitaCodice (privato); DuplicatoException &  &  \\ \hline
+  FI1.5 & Unicità del codice identificativo dell'aula & BF1, ED1.3, IU4.1 & GestoreAule.verificaUnicitaCodice (privato); DuplicatoException &  &  \\ \hline
   FI1.6 & Modifica dei dati di un'aula & BF2, ED1.1, IU1.5, IU2.3, IU4.8 & GestoreAule.verificaModifica, modifica; AuleController.modificaAula(); AuleView.fxml &  &  \\ \hline
   FI1.7 & Conservazione delle prenotazioni associate a un'aula modificata & BF2, IU4.8, IU4.9 & GestoreAule.modifica (copia dei nuovi dati nello stesso oggetto Aula); ConsultazionePrenotazioni.getPrenotazioniNonConcluse(Aula) &  &  \\ \hline
   FI1.8 & Eliminazione di un'aula & BF9, ED5.1, ED5.2, IU4.6 & GestoreAule.elimina(Aula); Aula.setEliminata; Archivio.rimuoviAula; AuleController.eliminaAula() (SD03)  &  &  \\ \hline
@@ -29,10 +29,11 @@ Prenotazione.getStato; OperazioneNonConsentitaException (SD03) &  &  \\ \hline
   FI1.20 & Parametri obbligatori della ricerca per capienza & BF2, ED6.3, IU4.1 & AuleController.cercaAule(); GestoreAule.cercaPerCapienzaMinima &  &  \\ \hline
   FI1.21 & Esclusione delle aule eliminate & BF9 & GestoreAule.getAule, cercaPerNome, cercaPerCodice, cercaPerCapienzaMinima; Aula.isEliminata &  &  \\ \hline
   FI1.22 & Validazione dei valori di ricerca testuali delle aule & ED6.4, IU4.1 & GestoreAule.cercaPerNome, cercaPerCodice (DatiNonValidiException) &  &  \\ \hline
+  FI1.23 & Immutabilità del codice identificativo dell'aula & BF2, ED1.3, IU1.5 & Aula (codice final, nessun setCodice); GestoreAule.modifica (copia nome, edificio, piano e capienza); AuleController (tfdCodice di sola lettura in modifica) &  &  \\ \hline
   FI2.1 & Registrazione nuovo docente & BF1, ED2.1, IU1.4, IU2.2 & GestoreDocenti.aggiungi(Docente); Archivio.aggiungiDocente; DocentiController.inserisciDocente(); DocentiView.fxml &  &  \\ \hline
   FI2.2 & Campi obbligatori del docente & BF1, BF3, ED2.2, ED4.1, IU4.1 & GestoreDocenti.verificaDatiDocente (privato); DatiNonValidiException &  &  \\ \hline
-  FI2.3 & Validazione dell'indirizzo e-mail istituzionale & BF1, BF3, ED2.3, IU4.1 & GestoreDocenti.verificaDatiDocente (privato); DatiNonValidiException &  &  \\ \hline
-  FI2.4 & Unicità dell'indirizzo e-mail istituzionale & BF1, BF3, ED2.4, IU4.1 & GestoreDocenti.verificaUnicitaEmail (privato); DuplicatoException &  &  \\ \hline
+  FI2.3 & Validazione dell'indirizzo e-mail istituzionale & BF1, ED2.3, IU4.1 & GestoreDocenti.verificaDatiDocente (privato); DatiNonValidiException &  &  \\ \hline
+  FI2.4 & Unicità dell'indirizzo e-mail istituzionale & BF1, ED2.4, IU4.1 & GestoreDocenti.verificaUnicitaEmail (privato); DuplicatoException &  &  \\ \hline
   FI2.5 & Modifica dei dati di un docente & BF3, ED2.1, IU1.5, IU2.3 & GestoreDocenti.modifica; DocentiController.modificaDocente(); DocentiView.fxml &  &  \\ \hline
   FI2.6 & Conservazione delle prenotazioni associate a un docente modificato & BF3 & GestoreDocenti.modifica (copia dei nuovi dati nello stesso oggetto Docente) &  &  \\ \hline
   FI2.7 & Eliminazione di un docente & BF10, ED5.1, ED5.3, IU4.6 & GestoreDocenti.elimina(Docente); Docente.setEliminato; Archivio.rimuoviDocente; DocentiController.eliminaDocente() &  &  \\ \hline
@@ -41,14 +42,15 @@ Prenotazione.getStato; OperazioneNonConsentitaException (SD03) &  &  \\ \hline
   FI2.10 & Rimozione definitiva di un docente senza prenotazioni & BF10, ED2.4 & GestoreDocenti.elimina; Archivio.rimuoviDocente (docente senza prenotazioni) &  &  \\ \hline
   FI2.11 & Visualizzazione dell'elenco dei docenti & BF3, IU1.3, IU2.5 & GestoreDocenti.getDocentiOrdinati(); DocentiController.aggiorna(), mostraTutti(), mostraDocenti (privato) &  &  \\ \hline
   FI2.12 & Visualizzazione dei dettagli di un docente & BF3, ED2.1, IU2.1, IU2.5 & DocentiController: docente selezionato in tblDocenti, dati mostrati nel form di DocentiView.fxml &  &  \\ \hline
-  FI2.13 & Ordinamento dei docenti per cognome & BF3 & Docente.compareTo (cognome, poi nome); GestoreDocenti.getDocentiOrdinati &  &  \\ \hline
-  FI2.14 & Ordinamento dei docenti per nome & BF3 & Docente.compareTo (cognome, poi nome); GestoreDocenti.getDocentiOrdinati &  &  \\ \hline
+  FI2.13 & Ordinamento dei docenti per cognome & BF3 & CognomeNomeComparator (cognome, poi nome); GestoreDocenti.getDocentiOrdinati &  &  \\ \hline
+  FI2.14 & Ordinamento dei docenti per nome & BF3 & CognomeNomeComparator (cognome, poi nome); GestoreDocenti.getDocentiOrdinati &  &  \\ \hline
   FI2.15 & Ricerca dei docenti per cognome & BF3, ED4.5, IU2.5, IU2.7, IU4.3 & GestoreDocenti.cercaPerCognome; DocentiController.cercaDocenti() &  &  \\ \hline
   FI2.16 & Ricerca dei docenti per cognome senza distinzione tra maiuscole e minuscole & BF3 & GestoreDocenti.cercaPerCognome &  &  \\ \hline
   FI2.17 & Ricerca di un docente per e-mail istituzionale & BF3, ED2.5, ED4.5, IU2.5, IU2.7, IU4.3 & GestoreDocenti.cercaPerEmail; DocentiController.cercaDocenti() &  &  \\ \hline
   FI2.18 & Ricerca dei docenti per e-mail senza distinzione tra maiuscole e minuscole & BF3 & GestoreDocenti.cercaPerEmail &  &  \\ \hline
   FI2.19 & Esclusione dei docenti eliminati & BF10 & GestoreDocenti.getDocentiOrdinati, cercaPerCognome, cercaPerEmail; Docente.isEliminato &  &  \\ \hline
   FI2.20 & Validazione dei valori di ricerca testuali dei docenti & ED6.4, IU4.1 &  GestoreDocenti.cercaPerCognome, cercaPerEmail (DatiNonValidiException) &  &  \\ \hline
+  FI2.21 & Immutabilità dell'indirizzo e-mail istituzionale & BF3, ED2.4, IU1.5 & Docente (email final, nessun setEmail); GestoreDocenti.modifica (copia nome e cognome); DocentiController (tfdEmail di sola lettura in modifica) &  &  \\ \hline
   FI3.1 & Ricerca delle aule disponibili & BF4, ED6.1, IU3.1, IU3.2, IU4.3 & ConsultazionePrenotazioni.cercaAuleDisponibili(data, oraInizio, oraFine); DisponibilitaController.cercaAuleDisponibili(), mostraAule (privato); DisponibilitaView.fxml (SD04) &  &  \\ \hline
   FI3.2 & Parametri obbligatori della ricerca & BF4, ED6.1, IU4.1 & ConsultazionePrenotazioni.cercaAuleDisponibili (DatiNonValidiException); DisponibilitaController.cercaAuleDisponibili() &  &  \\ \hline
   FI3.3 & Validazione della fascia oraria & BF4, ED4.2--ED4.4, IU4.1 & ConsultazionePrenotazioni.cercaAuleDisponibili; DisponibilitaController.cercaAuleDisponibili() (conversione hh:mm) &  &  \\ \hline
@@ -92,8 +94,8 @@ Prenotazione.getStato; OperazioneNonConsentitaException (SD03) &  &  \\ \hline
 \subsection{Business flow}
 \begin{tabellatracciabilita}
   BF1 & Configurazione iniziale dell'archivio & FI1.1--FI1.5, FI2.1--FI2.4, FI5.2, FI5.3 & GestoreAule.aggiungi; GestoreDocenti.aggiungi; PersistenzaSuFile.carica (archivio vuoto se il file non esiste); App.start &  &  \\ \hline
-  BF2 & Aggiornamento dei dati di un'aula & FI1.2, FI1.3, FI1.4, FI1.5, FI1.6, FI1.7, FI1.12, FI1.13, FI1.14, FI1.15, FI1.16, FI1.17, FI1.18, FI1.19, FI1.20 & GestoreAule; AuleController; AuleView.fxml &  &  \\ \hline
-  BF3 & Aggiornamento dei dati di un docente & FI2.2--FI2.6, FI2.11--FI2.18 & GestoreDocenti; DocentiController; DocentiView.fxml &  &  \\ \hline
+  BF2 & Aggiornamento dei dati di un'aula & FI1.2, FI1.3, FI1.4, FI1.6, FI1.7, FI1.12, FI1.13, FI1.14, FI1.15, FI1.16, FI1.17, FI1.18, FI1.19, FI1.20, FI1.23 & GestoreAule; AuleController; AuleView.fxml &  &  \\ \hline
+  BF3 & Aggiornamento dei dati di un docente & FI2.2, FI2.5, FI2.6, FI2.11--FI2.18, FI2.21 & GestoreDocenti; DocentiController; DocentiView.fxml &  &  \\ \hline
   BF4 & Prenotazione singola di un'aula & FI3.1--FI3.7, FI4.1--FI4.4, FI4.11, FI4.12, FI4.14, FI4.24, FI4.25 & ConsultazionePrenotazioni.cercaAuleDisponibili; DisponibilitaController.cercaAuleDisponibili(), prenotaAulaSelezionata(); FormPrenotazioneController; GestorePrenotazioni.inserisciSingola &  &  \\ \hline
   BF5 & Pianificazione di una serie ricorrente & FI4.5--FI4.14, FI4.24, FI4.25 & GestorePrenotazioni.inserisciRicorrente; SerieRicorrente; FormPrenotazioneController (SD01) &  &  \\ \hline
   BF6 & Consultazione delle prenotazioni di un'aula o di un docente & FI4.15--FI4.20 & ConsultazionePrenotazioni.getPrenotazioniOrdinate, filtraPerAula, filtraPerDocente; PrenotazioniController; PrenotazioniView.fxml &  &  \\ \hline
@@ -108,13 +110,13 @@ Prenotazione.getStato; OperazioneNonConsentitaException (SD03) &  &  \\ \hline
 \begin{tabellatracciabilita}
   ED1.1 & Informazioni dell'aula & FI1.1, FI1.6, FI1.13 & Aula (codice, nome, edificio, piano, capienza) &  &  \\ \hline
   ED1.2 & Obbligatorietà delle informazioni dell'aula & FI1.2, IU1.7 & GestoreAule.verificaDatiAula (privato) &  &  \\ \hline
-  ED1.3 & Univocità del codice identificativo & ED4.5, ED5.2, FI1.5, FI1.11 & GestoreAule.verificaUnicitaCodice (privato), anche tra le aule eliminate &  &  \\ \hline
+  ED1.3 & Univocità del codice identificativo & ED4.5, ED5.2, FI1.5, FI1.11, FI1.23 & GestoreAule.verificaUnicitaCodice (privato), anche tra le aule eliminate &  &  \\ \hline
   ED1.4 & Validità della capienza & FI1.3 & GestoreAule.verificaDatiAula (capienza maggiore di zero) &  &  \\ \hline
   ED1.5 & Validità del piano & FI1.4 & GestoreAule.verificaDatiAula (piano) &  &  \\ \hline
   ED2.1 & Informazioni del docente & FI2.1, FI2.5, FI2.12 & Docente (email, nome, cognome) &  &  \\ \hline
   ED2.2 & Obbligatorietà delle informazioni del docente & FI2.2, IU1.7 & GestoreDocenti.verificaDatiDocente (privato) &  &  \\ \hline
   ED2.3 & Validità dell'indirizzo e-mail & FI2.3 & GestoreDocenti.verificaDatiDocente (formato dell'e-mail) &  &  \\ \hline
-  ED2.4 & Univocità dell'indirizzo e-mail istituzionale & ED4.5, ED5.3, FI2.4, FI2.10 & GestoreDocenti.verificaUnicitaEmail (privato), anche tra i docenti eliminati &  &  \\ \hline
+  ED2.4 & Univocità dell'indirizzo e-mail istituzionale & ED4.5, ED5.3, FI2.4, FI2.10, FI2.21 & GestoreDocenti.verificaUnicitaEmail (privato), anche tra i docenti eliminati &  &  \\ \hline
   ED2.5 & Identificativo del docente & FI2.17 & Docente.getEmail; GestoreDocenti.cercaPerEmail &  &  \\ \hline
   ED3.1 & Informazioni della prenotazione & FI4.1, FI4.18 & Prenotazione (aula, docente, tipo, denominazione, inizio, fine, serie) &  &  \\ \hline
   ED3.2 & Obbligatorietà delle informazioni della prenotazione & FI4.2, IU1.7 & GestorePrenotazioni.verificaDatiPrenotazione (privato) &  &  \\ \hline
@@ -125,7 +127,7 @@ Prenotazione.getStato; OperazioneNonConsentitaException (SD03) &  &  \\ \hline
   ED3.7 & Associazione tra prenotazione e aula & FI4.3, IU3.4 & Associazione Prenotazione verso Aula (Prenotazione.getAula) &  &  \\ \hline
   ED3.8 & Associazione tra prenotazione e docente & FI4.4, IU3.5 & Associazione Prenotazione verso Docente (Prenotazione.getDocente) &  &  \\ \hline
   ED4.1 & Campi di testo & FI1.2, FI2.2, FI4.2 & GestoreAule.verificaDatiAula; GestoreDocenti.verificaDatiDocente; GestorePrenotazioni.verificaDatiPrenotazione &  &  \\ \hline
-  ED4.2 & Validità delle date & FI3.3, FI4.7, FI4.24, IU1.8 & LocalDate; DatePicker nei file FXML (dpData, dpDataTermine); GestorePrenotazioni.inserisciRicorrente &  &  \\ \hline
+  ED4.2 & Validità delle date & FI3.3, FI4.7, FI4.24, IU1.8 & LocalDate; DatePicker nei file FXML (dpData, dpDataFine, dpDataTermine); GestorePrenotazioni.inserisciRicorrente &  &  \\ \hline
   ED4.3 & Validità degli orari & FI3.3, FI4.24, IU1.8 & LocalTime; conversione hh:mm in DisponibilitaController e FormPrenotazioneController &  &  \\ \hline
   ED4.4 & Validità degli intervalli temporali & FI3.3, FI4.24 & GestorePrenotazioni.verificaDatiPrenotazione; ConsultazionePrenotazioni.cercaAuleDisponibili &  &  \\ \hline
   ED4.5 & Spazi iniziali e finali & ED1.3, ED2.4, FI1.14, FI1.16, FI2.15, FI2.17 & GestoreAule e GestoreDocenti (spazi iniziali e finali ignorati in validazione e confronti) &  &  \\ \hline
@@ -146,7 +148,7 @@ Prenotazione.getStato; OperazioneNonConsentitaException (SD03) &  &  \\ \hline
   IU1.2 & Organizzazione dell'interfaccia & IU1.1, IU2.4, IU2.5, IU3.11 & FinestraPrincipaleView.fxml (TabPane con quattro schede incluse con fx:include); FinestraPrincipaleController &  &  \\ \hline
   IU1.3 & Aggiornamento degli elenchi & FI1.12, FI2.11, FI4.15 & Metodi aggiorna() dei controller; FinestraPrincipaleController.aggiornaScheda(Tab) &  &  \\ \hline
   IU1.4 & Annullamento dell'inserimento & FI1.1, FI2.1, FI4.1, FI4.5 & AuleController.annulla(); DocentiController.annulla(); FormPrenotazioneController.annulla() &  &  \\ \hline
-  IU1.5 & Annullamento della modifica & FI1.6, FI2.5 & AuleController.annulla(); DocentiController.annulla() &  &  \\ \hline
+  IU1.5 & Annullamento della modifica & FI1.6, FI1.23, FI2.5, FI2.21 & AuleController.annulla(); DocentiController.annulla() &  &  \\ \hline
   IU1.6 & Identificazione dei campi & IU1.7, IU1.8 & Etichette dei campi in AuleView.fxml, DocentiView.fxml, DisponibilitaView.fxml, FormPrenotazioneView.fxml &  &  \\ \hline
   IU1.7 & Identificazione dei campi obbligatori & ED1.2, ED2.2, ED3.2, ED6.1, ED6.3, IU1.6 & Etichette dei campi obbligatori nei file FXML (contrassegno *) &  &  \\ \hline
   IU1.8 & Formato delle informazioni & ED4.2, ED4.3, IU1.6 & Indicazione del formato hh:mm e DatePicker in DisponibilitaView.fxml e FormPrenotazioneView.fxml &  &  \\ \hline
@@ -192,6 +194,18 @@ Prenotazione.getStato; OperazioneNonConsentitaException (SD03) &  &  \\ \hline
 \end{tabellatracciabilita}
 
 \Needspace*{14\baselineskip}
+\subsection{Requisiti non funzionali}
+\begin{tabellatracciabilita}
+  NF1 & Esecuzione locale & FI5.1, FI5.2 & Applicazione desktop JavaFX; PersistenzaSuFile (file locale archivio.dat, App.PERCORSO\_FILE) &  &  \\ \hline
+  NF2 & Integrità dell'archivio & FI5.5, IU4.13 & Ripristino nei gestori; PersistenzaSuFile.salva (file temporaneo poi sostituito a quello dell'archivio) &  &  \\ \hline
+  NF3 & Compilazione tramite Maven & NF4 & pom.xml (Maven, Java 1.8) &  &  \\ \hline
+  NF4 & Esecuzione dei test tramite Maven & NF3, NF5, NF6 & pom.xml (maven-surefire-plugin) &  &  \\ \hline
+  NF5 & Test unitari & NF4, NF6 & Test JUnit per i package model, service e persistence; Clock fisso nei service &  &  \\ \hline
+  NF6 & Superamento dei test & NF4, NF5 & Test JUnit eseguiti con mvn test &  &  \\ \hline
+  NF7 & Documentazione delle interfacce & NF8 & Commenti Doxygen (@brief, @param, @return, @throws, @pre, @post, @invariant) &  &  \\ \hline
+  NF8 & Generazione della documentazione & NF7 & Doxyfile nella radice del progetto &  &  \\
+\end{tabellatracciabilita}
+
 \subsection{Requisiti non funzionali}
 \begin{tabellatracciabilita}
   NF1 & Esecuzione locale & FI5.1, FI5.2 & Applicazione desktop JavaFX; PersistenzaSuFile (file locale archivio.dat, App.PERCORSO\_FILE) &  &  \\ \hline
