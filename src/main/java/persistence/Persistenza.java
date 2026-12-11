@@ -15,6 +15,10 @@ import model.Archivio;
  */
 public interface Persistenza {
 
+    // I metodi di un'interfaccia sono implicitamente public e abstract.
+    // L'eccezione controllata è dichiarata qui, perché un'implementazione non
+    // può aggiungere eccezioni controllate a quelle dell'interfaccia.
+
     /**
      * @brief Salva l'intero contenuto dell'archivio.
      *
@@ -29,7 +33,7 @@ public interface Persistenza {
      * @post Se il metodo termina normalmente, i dati salvati corrispondono al
      * contenuto dell'archivio.
      */
-    public void salva(Archivio archivio) throws PersistenzaException;
+    void salva(Archivio archivio) throws PersistenzaException;
 
     /**
      * @brief Carica l'archivio salvato in precedenza.
@@ -43,5 +47,5 @@ public interface Persistenza {
      * @post I dati memorizzati non vengono modificati, anche in caso di errore
      * durante il caricamento.
      */
-    public Archivio carica() throws PersistenzaException;
+    Archivio carica() throws PersistenzaException;
 }
