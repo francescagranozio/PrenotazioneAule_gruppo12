@@ -98,6 +98,8 @@ public class PersistenzaSuFile implements Persistenza {
 
     /**
      * @brief Carica l'archivio dal file.
+     * readObject() restituisce un Object: prima del downcast ad Archivio si
+     * verifica il tipo con instanceof.
      *
      * @return L'archivio letto dal file, oppure un archivio vuoto se il file
      * non esiste.
