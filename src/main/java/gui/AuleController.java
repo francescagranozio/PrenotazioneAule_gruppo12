@@ -165,8 +165,10 @@ public class AuleController {
      * @brief Cerca le aule con il criterio scelto in cmbCriterio e il valore
      * inserito.
      *
-     * Chiama cercaPerNome, cercaPerCodice o cercaPerCapienzaMinima. Se non ci
-     * sono risultati lo comunica con Avvisi.mostraInfo.
+     * Chiama cercaPerNome, cercaPerCodice o cercaPerCapienzaMinima. Prima di
+     * mostrare i risultati svuota il form, perché la nuova lista toglie la
+     * selezione dalla tabella. Se non ci sono risultati lo comunica con
+     * Avvisi.mostraInfo.     
      */
     @FXML
     private void cercaAule() {
@@ -189,7 +191,8 @@ public class AuleController {
             return;
         } catch (DatiNonValidiException e) {
             Avvisi.mostraErrore(e.getMessage());
-            return;
+            svuotaForm();
+            mostraAule(risultato);  
         }
         mostraAule(risultato);
         if (risultato.isEmpty()) {
@@ -235,7 +238,7 @@ public class AuleController {
 
     /**
      * @brief Modifica l'aula selezionata con i dati del form.
-     * *
+     * 
      * Il codice non si modifica: nuoviDati è costruito con il codice dell'aula
      * selezionata e con i valori degli altri campi del form.
      *
@@ -320,7 +323,8 @@ public class AuleController {
 
     /**
      * @brief Svuota i campi del form e toglie la selezione dalla tabella.
-     ** Rende di nuovo modificabile tfdCodice, per l'inserimento di una nuova
+     *
+     * Rende di nuovo modificabile tfdCodice, per l'inserimento di una nuova
      * aula.
      */
     private void svuotaForm() {
