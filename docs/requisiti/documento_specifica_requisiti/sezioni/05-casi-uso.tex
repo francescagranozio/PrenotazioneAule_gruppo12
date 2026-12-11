@@ -195,12 +195,11 @@
 \begin{enumerate}
   \item L'utente seleziona l'aula da modificare.
   \item L'utente richiede la modifica.
-  \item Il sistema presenta il modulo precompilato con i dati correnti dell'aula.
-  \item L'utente modifica uno o più dati.
+  \item Il sistema presenta il modulo precompilato con i dati correnti dell'aula. Il codice identificativo è mostrato ma non è modificabile.
+  \item L'utente modifica uno o più dati tra nome, edificio, piano e capienza.
   \item L'utente conferma la modifica.
   \item Il sistema verifica che tutti i campi obbligatori siano compilati.
   \item Il sistema verifica la validità della capienza e del piano.
-  \item Il sistema verifica l'univocità del codice identificativo.
   \item Il sistema verifica se all'aula sono associate prenotazioni future o in corso.
   \item Il sistema aggiorna i dati dell'aula, mantenendo inalterate le associazioni con le prenotazioni.
   \item Il sistema salva l'archivio (UC39).
@@ -210,12 +209,11 @@
 \begin{itemize}
   \item Se uno o più campi obbligatori non sono compilati, il sistema impedisce la modifica e segnala i campi interessati. L'utente corregge i dati e riprende dal punto 5.
   \item Se la capienza o il piano non sono validi, il sistema impedisce la modifica e indica le condizioni da rispettare. L'utente corregge i dati e riprende dal punto 5.
-  \item Se il codice identificativo è già assegnato a un'altra aula presente nell'archivio, anche se eliminata, il sistema impedisce la modifica e lo segnala. L'utente modifica il codice e riprende dal punto 5.
-  \item Se all'aula sono associate prenotazioni future o in corso, si esegue UC32 prima di proseguire dal punto 10.
+  \item Se all'aula sono associate prenotazioni future o in corso, si esegue UC32 prima di proseguire dal punto 9.
   \item Se l'utente annulla l'operazione prima della conferma, si esegue UC33.
   \item Se il salvataggio dell'archivio non va a buon fine (UC39), il caso d'uso termina senza modificare l'archivio.
 \end{itemize}
-\ucfield{Requisiti associati}{ED1.1, ED1.2, ED1.3, ED1.4, ED1.5, ED4.1, ED4.5, FI1.2, FI1.3, FI1.4, FI1.5, FI1.6, FI1.7, FI5.2, IU1.3, IU1.5, IU1.6, IU1.7, IU2.3, IU4.1}
+\ucfield{Requisiti associati}{ED1.1, ED1.2, ED1.4, ED1.5, ED4.1, ED4.5, FI1.2, FI1.3, FI1.4, FI1.6, FI1.7, FI1.23, FI5.2, IU1.3, IU1.5, IU1.6, IU1.7, IU2.3, IU4.1}
 
 \casouso{UC9}{Eliminare aula}
 \ucfield{Attore principale}{Utente}
@@ -417,12 +415,10 @@
 \begin{enumerate}
   \item L'utente seleziona il docente da modificare.
   \item L'utente richiede la modifica.
-  \item Il sistema presenta il modulo precompilato con i dati correnti del docente.
-  \item L'utente modifica uno o più dati.
+  \item Il sistema presenta il modulo precompilato con i dati correnti del docente. L'indirizzo e-mail istituzionale è mostrato ma non è modificabile.
+  \item L'utente modifica il nome, il cognome o entrambi.
   \item L'utente conferma la modifica.
   \item Il sistema verifica che tutti i campi obbligatori siano compilati.
-  \item Il sistema verifica la validità dell'indirizzo e-mail istituzionale.
-  \item Il sistema verifica l'univocità dell'indirizzo e-mail istituzionale.
   \item Il sistema aggiorna i dati del docente, mantenendo inalterate le associazioni con le prenotazioni.
   \item Il sistema salva l'archivio (UC39).
   \item Il sistema aggiorna l'elenco dei docenti e comunica l'esito positivo dell'operazione.
@@ -430,12 +426,10 @@
 \ucfield{Flussi alternativi}{}
 \begin{itemize}
   \item Se uno o più campi obbligatori non sono compilati, il sistema impedisce la modifica e segnala i campi interessati. L'utente corregge i dati e riprende dal punto 5.
-  \item Se l'indirizzo e-mail non è valido, il sistema impedisce la modifica e indica le condizioni da rispettare. L'utente corregge l'indirizzo e riprende dal punto 5.
-  \item Se l'indirizzo e-mail è già assegnato a un altro docente presente nell'archivio, anche se eliminato, il sistema impedisce la modifica e lo segnala. L'utente modifica l'indirizzo e riprende dal punto 5.
   \item Se l'utente annulla l'operazione prima della conferma, si esegue UC33.
   \item Se il salvataggio dell'archivio non va a buon fine (UC39), il caso d'uso termina senza modificare l'archivio.
 \end{itemize}
-\ucfield{Requisiti associati}{ED2.1, ED2.2, ED2.3, ED2.4, ED2.5, ED4.1, ED4.5, FI2.2, FI2.3, FI2.4, FI2.5, FI2.6, FI5.2, IU1.3, IU1.5, IU1.6, IU1.7, IU2.3, IU4.1}
+\ucfield{Requisiti associati}{ED2.1, ED2.2, ED2.5, ED4.1, ED4.5, FI2.2, FI2.5, FI2.6, FI2.21, FI5.2, IU1.3, IU1.5, IU1.6, IU1.7, IU2.3, IU4.1}
 
 \casouso{UC17}{Eliminare docente}
 \ucfield{Attore principale}{Utente}
@@ -878,7 +872,7 @@
 \begin{enumerate}
   \item Il sistema mostra le prenotazioni future e in corso associate all'aula (IU4.9).
   \item Il sistema richiede conferma della modifica (UC31).
-  \item Se l'utente conferma, UC8 riprende dal punto 10.
+  \item Se l'utente conferma, UC8 riprende dal punto 9.
 \end{enumerate}
 \ucfield{Flussi alternativi}{}
 \begin{itemize}
