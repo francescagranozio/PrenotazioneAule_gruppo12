@@ -17,10 +17,10 @@ Il package model contiene le entità del dominio (aule, docenti, prenotazioni e 
 
 \begin{tabella}{>{\raggedright\arraybackslash}p{2.2cm} >{\raggedright\arraybackslash}p{4.2cm} >{\raggedright\arraybackslash}X}{\textbf{Package} & \textbf{Responsabilità} & \textbf{Classi principali} \\ \hline}
 \textbf{app} & Avvio e inizializzazione dell'applicazione. & App \\ \hline
-\textbf{gui} & Presentazione dei dati e interazione con l'utente.        D & FinestraPrincipaleController, AuleController, DocentiController, PrenotazioniController, isponibilitaController, FormPrenotazioneController, Avvisi; schermate FXML: FinestraPrincipaleView.fxml, AuleView.fxml, DocentiView.fxml, PrenotazioniView.fxml, DisponibilitaView.fxml, FormPrenotazioneView.fxml \\ \hline
+\textbf{gui} & Presentazione dei dati e interazione con l'utente. & FinestraPrincipaleController, AuleController, DocentiController, PrenotazioniController, DisponibilitaController, FormPrenotazioneController, Avvisi; schermate FXML: FinestraPrincipaleView.fxml, AuleView.fxml, DocentiView.fxml, PrenotazioniView.fxml, DisponibilitaView.fxml, FormPrenotazioneView.fxml \\ \hline
 \textbf{service} & Operazioni applicative su aule, docenti e prenotazioni. & GestoreAule, GestoreDocenti, GestorePrenotazioni, ConsultazionePrenotazioni e relative eccezioni \\ \hline
 \textbf{persistence} & Salvataggio e caricamento dei dati. & Persistenza, PersistenzaSuFile, PersistenzaException \\ \hline
-\textbf{model} & Entità e concetti del dominio applicativo. & Archivio, Aula, Docente, Prenotazione, SerieRicorrente, StatoPrenotazione, TipoAttivita \\ \hline
+\textbf{model} & Entità e concetti del dominio applicativo. & Archivio, Aula, Docente, CognomeNomeComparator, Prenotazione, SerieRicorrente, StatoPrenotazione, TipoAttivita \\ \hline
 \end{tabella}
 
 \clearpage

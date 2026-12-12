@@ -5,9 +5,9 @@
 
 Abbiamo diviso il diagramma delle classi in due diagrammi distinti. Le classi della GUI sono tante e quasi tutte collegate ai service nello stesso modo: messe insieme alle altre, avrebbero reso il diagramma illeggibile. Per questo il primo diagramma riguarda il fulcro del sistema (model, service e persistence), il secondo l'interfaccia grafica e l'avvio (gui e app).
 
-La Figura\textasciitilde{}\ref{fig:cd01} riporta le classi dei package model, service e persistence, con i loro attributi, i costruttori, i metodi pubblici e le relazioni tra di esse. I metodi privati di validazione sono omessi. Quando un attributo è un riferimento a un'altra classe del diagramma, lo abbiamo rappresentato come associazione e non anche come attributo, per non riportarlo due volte.
+La Figura~\ref{fig:cd01} riporta le classi dei package model, service e persistence, con i loro attributi, i costruttori, i metodi pubblici e le relazioni tra di esse. I metodi privati di validazione sono omessi. Quando un attributo è un riferimento a un'altra classe del diagramma, lo abbiamo rappresentato come associazione e non anche come attributo, per non riportarlo due volte.
 
-La Figura\textasciitilde{}\ref{fig:cd02} riporta i package gui e app. I file FXML sono indicati con lo stereotipo «fxml»: non sono classi Java e quindi non hanno attributi né metodi. Ognuno è collegato al proprio controller con una dipendenza etichettata fx:controller. Nei controller i campi e i metodi annotati con @FXML sono indicati con «FXML»; dei componenti iniettati abbiamo riportato solo i più significativi. I service compaiono senza dettagli, perché sono già descritti nella Figura\textasciitilde{}\ref{fig:cd01}.
+La Figura~\ref{fig:cd02} riporta i package gui e app. I file FXML sono indicati con lo stereotipo «fxml»: non sono classi Java e quindi non hanno attributi né metodi. Ognuno è collegato al proprio controller con una dipendenza etichettata fx:controller. Nei controller i campi e i metodi annotati con @FXML sono indicati con «FXML»; dei componenti iniettati abbiamo riportato solo i più significativi. I service compaiono senza dettagli, perché sono già descritti nella Figura~\ref{fig:cd01}.
 
 \begin{landscape}
 \begin{figure}[p]
@@ -27,13 +27,13 @@ La Figura\textasciitilde{}\ref{fig:cd02} riporta i package gui e app. I file FXM
 \end{figure}
 \end{landscape}
 
-Le classi sono state individuate partendo dai requisiti. I sostantivi principali (aula, docente, prenotazione, ricorrenza) sono diventati le classi del dominio. Le operazioni richieste dall'utente sono state raggruppate in classi di servizio, una per ciascun tipo di dato da gestire. Per le prenotazioni le classi sono due: GestorePrenotazioni per le operazioni che le modificano e ConsultazionePrenotazioni per quelle di sola lettura, come spiegato nella sezione\textasciitilde{}\ref{sec:scelte}.
+Le classi sono state individuate partendo dai requisiti. I sostantivi principali (aula, docente, prenotazione, ricorrenza) sono diventati le classi del dominio. Le operazioni richieste dall'utente sono state raggruppate in classi di servizio, una per ciascun tipo di dato da gestire. Per le prenotazioni le classi sono due: GestorePrenotazioni per le operazioni che le modificano e ConsultazionePrenotazioni per quelle di sola lettura, come spiegato nella sezione~\ref{sec:scelte}.
 
 \subsection{Descrizione delle classi}\label{sec:descrizione-classi}
 
 \sottotitolo{Package model}
 
-\textbf{Aula} rappresenta un'aula del dipartimento. Contiene codice, nome, edificio, piano e capienza e il flag eliminata, di cui parliamo nella sezione\textasciitilde{}\ref{sec:scelte}. Il codice viene assegnato nel costruttore e non si può più cambiare: ha solo il metodo get, mentre gli altri dati hanno get e set. equals e hashCode usano soltanto il codice, senza distinguere maiuscole e minuscole, e toString restituisce una descrizione leggibile dell'aula. La classe non contiene controlli sui dati: la validità della capienza e l'unicità del codice sono verificate dal service, perché per controllare l'unicità bisogna conoscere tutte le altre aule.
+\textbf{Aula} rappresenta un'aula del dipartimento. Contiene codice, nome, edificio, piano e capienza e il flag eliminata, di cui parliamo nella sezione~\ref{sec:scelte}. Il codice viene assegnato nel costruttore e non si può più cambiare: ha solo il metodo get, mentre gli altri dati hanno get e set. equals e hashCode usano soltanto il codice, senza distinguere maiuscole e minuscole, e toString restituisce una descrizione leggibile dell'aula. La classe non contiene controlli sui dati: la validità della capienza e l'unicità del codice sono verificate dal service, perché per controllare l'unicità bisogna conoscere tutte le altre aule.
 
 \textbf{Docente} rappresenta un docente responsabile delle attività prenotate, con e-mail istituzionale, nome, cognome e il flag eliminato. Come il codice dell'aula, l'e-mail viene assegnata nel costruttore e non ha un metodo set. equals e hashCode usano soltanto l'e-mail, senza distinguere maiuscole e minuscole. Docente implementa Comparable\textless Docente\textgreater{} con un ordinamento naturale per e-mail, coerente con equals. Per mostrare l'elenco in ordine alfabetico si usa invece CognomeNomeComparator.
 
