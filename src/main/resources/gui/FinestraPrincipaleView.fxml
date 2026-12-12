@@ -2,29 +2,28 @@
 
 <?import javafx.scene.control.Tab?>
 <?import javafx.scene.control.TabPane?>
-<?import javafx.scene.layout.AnchorPane?>
 
-<TabPane fx:id="tabPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="900.0" tabClosingPolicy="UNAVAILABLE" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/26" fx:controller="gui.FinestraPrincipaleController">
+<TabPane fx:id="tabPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="900.0" tabClosingPolicy="UNAVAILABLE" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="gui.FinestraPrincipaleController">
   <tabs>
-      <Tab fx:id="tabAule" text="Aule">
+    <Tab fx:id="tabAule" text="Aule">
         <content>
-          <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0" />
+            <fx:include fx:id="aule" source="AuleView.fxml" />
         </content>
-      </Tab>
-    <Tab fx:id="tabDocenti" text="Docenti">
-      <content>
-        <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0" />
-      </content>
     </Tab>
-    <Tab fx:id="tabPrenotazioni" text="Prenotazioni">
-      <content>
-        <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0" />
-      </content>
-    </Tab>
-      <Tab fx:id="tabDisponibilita" text="Aule Disponibili">
+    <Tab fx:id="tabDocenti" text="Docenti" >
         <content>
-          <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0" />
+            <fx:include fx:id="docenti" source="DocentiView.fxml" />
         </content>
-      </Tab>
+    </Tab>
+    <Tab fx:id="tabPrenotazioni" text="Prenotazioni" >
+        <content>
+                <fx:include fx:id="prenotazioni" source="PrenotazioniView.fxml" />
+            </content>
+        </Tab>
+      <Tab fx:id="tabDisponibilita" text="Aule Disponibili" >
+        <content>
+                <fx:include fx:id="disponibilita" source="DisponibilitaView.fxml" />
+            </content>
+        </Tab>
   </tabs>
 </TabPane>
