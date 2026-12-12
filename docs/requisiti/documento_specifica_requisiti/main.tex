@@ -29,6 +29,7 @@
 \usepackage{graphicx}
 \usepackage{caption}
 \usepackage{float}
+\usepackage{pdflscape}  % pagine orizzontali per la matrice di tracciabilità
 \captionsetup{font=small,labelfont=bf}
 
 % ---------- collegamenti (indice cliccabile, segnalibri PDF)
@@ -87,12 +88,12 @@
   \footnotesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.3}%
   \setlength{\emergencystretch}{3em}\sloppy%
   \setlength{\LTpost}{0pt}%
-  \xltabular{\textwidth}{@{}|>{\raggedright\arraybackslash\hspace{0pt}}p{1.25cm}|
-                          >{\raggedright\arraybackslash\hspace{0pt}}p{4.1cm}|
-                          >{\raggedright\arraybackslash\hspace{0pt}}p{2.35cm}|
+  \xltabular{\linewidth}{@{}|>{\raggedright\arraybackslash\hspace{0pt}}p{1.25cm}|
+                          >{\raggedright\arraybackslash\hspace{0pt}}p{3.4cm}|
+                          >{\raggedright\arraybackslash\hspace{0pt}}p{2.5cm}|
                           >{\raggedright\arraybackslash\hspace{0pt}}X|
-                          >{\raggedright\arraybackslash\hspace{0pt}}p{1.25cm}|
-                          >{\raggedright\arraybackslash\hspace{0pt}}p{1.4cm}|}
+                          >{\raggedright\arraybackslash\hspace{0pt}}p{4.0cm}|
+                          >{\raggedright\arraybackslash\hspace{0pt}}p{5.4cm}|}
   \hline
   \rowcolor{intestazione}\textbf{ID} & \textbf{Requisito} & \textbf{Requisiti correlati} & \textbf{Design} & \textbf{Codice} & \textbf{Test} \\ \hline
   \endfirsthead
@@ -142,6 +143,9 @@
 \input{sezioni/04-requisiti-non-funzionali}
 \input{sezioni/05-casi-uso}
 \input{sezioni/06-diagrammi}
+\begin{landscape}
 \input{sezioni/07-tracciabilita}
+\end{landscape}
 
 \end{document}
+
