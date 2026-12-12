@@ -140,6 +140,7 @@ public class DocentiController {
     /**
      * @brief Cerca i docenti con il criterio scelto in cmbCriterio e il valore
      * inserito.
+     * 
      * Chiama cercaPerCognome o cercaPerEmail. Prima di mostrare i risultati
      * svuota il form, perché la nuova lista toglie la selezione dalla tabella.
      * Se non ci sono risultati lo comunica con Avvisi.mostraInfo.
@@ -200,6 +201,7 @@ public class DocentiController {
 
     /**
      * @brief Modifica il docente selezionato con i dati del form.
+     * 
      * L'e-mail non si modifica: nuoviDati è costruito con l'e-mail del docente
      * selezionato e con il nome e il cognome presenti nel form.
      */
@@ -265,10 +267,11 @@ public class DocentiController {
         tblDocenti.setItems(FXCollections.observableArrayList(docenti)); 
         
     }
-    /**  @brief Rende di nuovo modificabile tfdEmail, per l'inserimento di un nuovo docente.
-
     /**
      * @brief Svuota i campi del form e toglie la selezione dalla tabella.
+     * 
+     * Rende di nuovo modificabile tfdEmail, per l'inserimento di un nuovo
+     * docente.
      */
     private void svuotaForm() {
         tblDocenti.getSelectionModel().clearSelection();

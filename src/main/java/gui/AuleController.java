@@ -300,8 +300,6 @@ public class AuleController {
         } catch (PersistenzaException e) {
             Avvisi.mostraErrore(ERRORE_SALVATAGGIO + e.getMessage());
         }
-
-
     }
 
     /**
