@@ -58,13 +58,13 @@
             <TextField fx:id="tfdCodice" GridPane.columnIndex="1" />
             <TextField fx:id="tfdNome" GridPane.columnIndex="1" GridPane.rowIndex="1" />
             <TextField fx:id="tfdEdificio" GridPane.columnIndex="1" GridPane.rowIndex="2" />
-            <TextField fx:id="tdfPiano" GridPane.columnIndex="1" GridPane.rowIndex="3" />
-            <TextField fx:id="tdfCapienza" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+            <TextField fx:id="tfdPiano" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+            <TextField fx:id="tfdCapienza" GridPane.columnIndex="1" GridPane.rowIndex="4" />
          </children>
       </GridPane>
-      <Button fx:id="btnInserisci" mnemonicParsing="false" text="Inserisci" />
-      <Button fx:id="btnModifica" mnemonicParsing="false" text="Modifica" />
-      <Button fx:id="btnElimina" mnemonicParsing="false" text="Elimina" />
+      <Button fx:id="btnInserisci" mnemonicParsing="false" onAction="#inserisciAula" text="Inserisci" />
+      <Button fx:id="btnModifica" mnemonicParsing="false" onAction="#modificaAula" text="Modifica" />
+      <Button fx:id="btnElimina" mnemonicParsing="false" onAction="#eliminaAula" text="Elimina" />
       <Button mnemonicParsing="false" onAction="#annulla" text="Annulla" />
    </children>
 </VBox>
