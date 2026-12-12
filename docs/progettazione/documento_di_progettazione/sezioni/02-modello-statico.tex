@@ -33,9 +33,11 @@ Le classi sono state individuate partendo dai requisiti. I sostantivi principali
 
 \sottotitolo{Package model}
 
-\textbf{Aula} rappresenta un'aula del dipartimento. Contiene codice, nome, edificio, piano e capienza, con i relativi metodi get e set, e il flag eliminata, di cui parliamo nella sezione\textasciitilde{}\ref{sec:scelte}. Non contiene controlli sui dati: la validità della capienza o l'unicità del codice sono verificate dal service, perché per controllare l'unicità bisogna conoscere tutte le altre aule.
+\textbf{Aula} rappresenta un'aula del dipartimento. Contiene codice, nome, edificio, piano e capienza e il flag eliminata, di cui parliamo nella sezione\textasciitilde{}\ref{sec:scelte}. Il codice viene assegnato nel costruttore e non si può più cambiare: ha solo il metodo get, mentre gli altri dati hanno get e set. equals e hashCode usano soltanto il codice, senza distinguere maiuscole e minuscole, e toString restituisce una descrizione leggibile dell'aula. La classe non contiene controlli sui dati: la validità della capienza e l'unicità del codice sono verificate dal service, perché per controllare l'unicità bisogna conoscere tutte le altre aule.
 
-\textbf{Docente} rappresenta un docente responsabile delle attività prenotate, con e-mail istituzionale, nome, cognome e il flag eliminato. Implementa Comparable\textless Docente\textgreater: il metodo compareTo confronta i docenti per cognome e, a parità di cognome, per nome, senza distinguere tra maiuscole e minuscole. È questo il criterio usato per mostrare l'elenco dei docenti in ordine alfabetico.
+\textbf{Docente} rappresenta un docente responsabile delle attività prenotate, con e-mail istituzionale, nome, cognome e il flag eliminato. Come il codice dell'aula, l'e-mail viene assegnata nel costruttore e non ha un metodo set. equals e hashCode usano soltanto l'e-mail, senza distinguere maiuscole e minuscole. Docente implementa Comparable\textless Docente\textgreater{} con un ordinamento naturale per e-mail, coerente con equals. Per mostrare l'elenco in ordine alfabetico si usa invece CognomeNomeComparator.
+
+\textbf{CognomeNomeComparator} implementa Comparator\textless Docente\textgreater{} e confronta i docenti per cognome e, a parità di cognome, per nome, senza distinguere tra maiuscole e minuscole. È usato da GestoreDocenti in getDocentiOrdinati.
 
 \textbf{Prenotazione} collega un'aula e un docente a un'attività. Gli attributi sono l'aula, il docente, il tipo di attività, la denominazione, la data e ora di inizio e di fine e l'eventuale serie ricorrente. Oltre ai metodi get offre due operazioni che dipendono solo dal suo intervallo di tempo:
 
@@ -46,9 +48,9 @@ Le classi sono state individuate partendo dai requisiti. I sostantivi principali
   siSovrappone(LocalDateTime inizio, LocalDateTime fine), che indica se la prenotazione si sovrappone, anche solo in parte, a un altro intervallo.
 \end{itemize}
 
-L'unico metodo che modifica una prenotazione dopo la creazione è setSerie, usato quando la si associa a una serie ricorrente.
+L'unico metodo che modifica una prenotazione dopo la creazione è setSerie, usato quando la si associa a una serie ricorrente. Due prenotazioni sono uguali, secondo equals e hashCode, se riguardano la stessa aula e iniziano nello stesso istante. toString restituisce tipo, denominazione, aula, intervallo e docente dell'attività.
 
-\textbf{SerieRicorrente} rappresenta una serie di prenotazioni settimanali e contiene soltanto la data di termine della ricorrenza. Tutte le occorrenze della stessa serie fanno riferimento allo stesso oggetto SerieRicorrente.
+\textbf{SerieRicorrente} rappresenta una serie di prenotazioni settimanali e contiene soltanto la data di termine della ricorrenza. Tutte le occorrenze della stessa serie fanno riferimento allo stesso oggetto SerieRicorrente.  toString restituisce la data di termine della serie.
 
 \textbf{Archivio} contiene in memoria tre liste: aule, docenti e prenotazioni. Ha metodi per aggiungere e rimuovere ogni tipo di elemento, più aggiungiPrenotazioni e rimuoviPrenotazioni, che lavorano su più prenotazioni insieme e servono per le serie ricorrenti. I metodi getAule, getDocenti e getPrenotazioni restituiscono liste non modificabili: chi le riceve può leggerle, ma per cambiarle deve passare dai metodi dell'archivio. È l'oggetto che viene salvato su file.
 
@@ -62,15 +64,14 @@ Per quanto riguarda le relazioni, Prenotazione ha un'associazione verso Aula e u
 
 \textbf{PersistenzaSuFile} implementa l'interfaccia usando la serializzazione Java. Riceve nel costruttore il percorso del file. Se al caricamento il file non esiste, restituisce un archivio vuoto. Al salvataggio scrive prima su un file temporaneo e poi lo sostituisce a quello dell'archivio.
 
-\textbf{PersistenzaException} rappresenta un errore di lettura o scrittura e conserva l'eccezione che l'ha causato.
-
+\textbf{PersistenzaException} rappresenta un errore di lettura o scrittura. Ha tre costruttori: senza argomenti, con il solo messaggio e con messaggio e causa, così può conservare l'eccezione che l'ha provocata.
 \sottotitolo{Package service}
 
 Le classi di questo package ricevono nel costruttore l'Archivio e gli altri oggetti che usano. Hanno tutte la stessa impostazione. I metodi che modificano l'archivio prima controllano i dati, poi applicano la modifica e salvano. Se il salvataggio fallisce, riportano l'archivio allo stato precedente. I metodi che restituiscono un elenco non restituiscono mai null: in assenza di risultati restituiscono una lista vuota.
 
-\textbf{GestoreAule} si occupa di inserimento, modifica, eliminazione e ricerca delle aule. I metodi pubblici sono aggiungi, modifica, verificaModifica, elimina, getAule, cercaPerNome, cercaPerCodice e cercaPerCapienzaMinima. I controlli sui campi e sull'unicità del codice sono nei metodi privati verificaDatiAula e verificaUnicitaCodice, usati sia dall'inserimento sia dalla modifica.
+\textbf{GestoreAule} si occupa di inserimento, modifica, eliminazione e ricerca delle aule. I metodi pubblici sono aggiungi, modifica, verificaModifica, elimina, getAule, cercaPerNome, cercaPerCodice e cercaPerCapienzaMinima. I controlli sui campi sono nel metodo privato verificaDatiAula, usato sia dall'inserimento sia dalla modifica. L'unicità del codice è controllata da verificaUnicitaCodice solo in inserimento: in modifica il codice non cambia, quindi modifica e verificaModifica non lanciano DuplicatoException.
 
-\textbf{GestoreDocenti} ha lo stesso ruolo per i docenti, con i metodi aggiungi, modifica, elimina, getDocentiOrdinati, cercaPerCognome e cercaPerEmail. L'unicità riguarda l'indirizzo e-mail.
+\textbf{GestoreDocenti} ha lo stesso ruolo per i docenti, con i metodi aggiungi, modifica, elimina, getDocentiOrdinati, cercaPerCognome e cercaPerEmail. L'unicità riguarda l'indirizzo e-mail ed è controllata solo in inserimento, perché in modifica l'e-mail non cambia. getDocentiOrdinati ordina i docenti con CognomeNomeComparator.
 
 \textbf{GestorePrenotazioni} gestisce l'inserimento e la cancellazione delle prenotazioni:
 
@@ -174,6 +175,8 @@ Lo stesso vale per i docenti. Un'aula o un docente eliminati non compaiono più 
 
 \textbf{Prenotazioni non modificabili.} Prenotazione non ha metodi set per aula, docente, orari o denominazione. Per cambiare una prenotazione la si cancella e se ne inserisce un'altra. Così ogni prenotazione presente nell'archivio è passata per tutti i controlli di GestorePrenotazioni, e non serve un metodo di modifica che li ripeta.
 
+\textbf{Identificativi non modificabili.} Il codice dell'aula e l'e-mail del docente non si possono modificare dopo la registrazione (requisiti FI1.23 e FI2.21). equals e hashCode si basano proprio su questi valori: se potessero cambiare, lo stesso oggetto cambierebbe identità e collezioni come HashSet e HashMap non lo ritroverebbero più. Per questo i due campi sono final e non hanno metodi set, e in modifica l'interfaccia li mostra in sola lettura. Inizialmente erano modificabili: è un cambiamento introdotto in corso d'opera.
+
 \textbf{Stato calcolato.} Lo stato di una prenotazione cambia con il passare del tempo. Se lo memorizzassimo dovremmo aggiornarlo continuamente, per questo viene calcolato ogni volta da getStato a partire dall'istante corrente.
 
 \textbf{Prenotazioni consecutive.} siSovrappone considera l'istante di fine escluso dall'intervallo: una lezione che finisce alle 11:00 non si sovrappone a una che inizia alle 11:00. Lo stesso metodo è usato sia per i conflitti tra prenotazioni sia per la ricerca delle aule libere, quindi le due funzionalità non possono dare risultati diversi.
@@ -188,6 +191,7 @@ Nella tabella si riportano, per ogni classe, il livello di coesione e il motivo 
 
 \begin{tabella}{>{\raggedright\arraybackslash}p{4.4cm} >{\raggedright\arraybackslash}p{2.6cm} >{\raggedright\arraybackslash}X}{\textbf{Classi} & \textbf{Livello di coesione} & \textbf{Descrizione} \\ \hline}
 Aula, Docente & Funzionale & Attributi e metodi riguardano solo i dati di una singola aula o di un singolo docente. \\ \hline
+CognomeNomeComparator & Funzionale & Ha un solo compito: confrontare due docenti per cognome e nome. \\ \hline
 Prenotazione & Funzionale & Oltre ai propri dati, offre solo le due operazioni che dipendono dal suo intervallo di tempo. \\ \hline
 SerieRicorrente & Funzionale & Identifica una serie e ne conserva la data di termine. \\ \hline
 TipoAttivita, StatoPrenotazione & Funzionale & Ciascuna definisce un insieme chiuso di valori. \\ \hline
@@ -230,7 +234,7 @@ A parte il legame tra un file FXML e il suo controller, descritto in tabella, no
 
 \textbf{Aperto/chiuso (OCP).} Il sistema si può estendere senza modificare le classi esistenti nei punti in cui ci aspettiamo cambiamenti. Per salvare i dati in un altro modo basta una nuova classe che implementi Persistenza; per un nuovo tipo di attività basta un nuovo valore in TipoAttivita.
 
-\textbf{Sostituzione di Liskov (LSP).} Nel progetto non ci sono gerarchie di classi del dominio, quindi il principio entra in gioco solo nelle interfacce. PersistenzaSuFile rispetta il contratto di Persistenza senza aggiungere condizioni ai metodi salva e carica, e Docente rispetta quello di Comparable.
+\textbf{Sostituzione di Liskov (LSP).} Nel progetto non ci sono gerarchie di classi del dominio, quindi il principio entra in gioco solo nelle interfacce. PersistenzaSuFile rispetta il contratto di Persistenza senza aggiungere condizioni ai metodi salva e carica, Docente rispetta quello di Comparable con un ordinamento coerente con equals e CognomeNomeComparator rispetta quello di Comparator.
 
 \textbf{Segregazione delle interfacce (ISP).} L'unica interfaccia del progetto, Persistenza, ha due metodi strettamente collegati. Chi la implementa non è costretto a scrivere metodi che non gli servono.
 
@@ -241,7 +245,7 @@ A parte il legame tra un file FXML e il suo controller, descritto in tabella, no
 
 \begin{itemize}
 \item
-  \emph{Nessuna duplicazione.} Le regole di validazione sono scritte una volta sola, in metodi privati usati sia per l'inserimento sia per la modifica. siSovrappone è usato per i conflitti e per le aule libere, e filtraPerAula è riusato dalla ricerca delle disponibilità. I messaggi all'utente sono costruiti solo in Avvisi, e lo stesso form di prenotazione serve due schermate.
+  \emph{Nessuna duplicazione.} Le regole di validazione sono scritte una volta sola, in metodi privati: quelli che controllano i campi valgono sia per l'inserimento sia per la modifica, quelli sull'unicità solo per l'inserimento. siSovrappone è usato per i conflitti e per le aule libere, e filtraPerAula è riusato dalla ricerca delle disponibilità. I messaggi all'utente sono costruiti solo in Avvisi, e lo stesso form di prenotazione serve due schermate.
 \item
   \emph{Incapsulamento.} Gli attributi sono privati e l'archivio non espone le proprie liste in forma modificabile.
 \item
