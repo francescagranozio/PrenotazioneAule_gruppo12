@@ -27,7 +27,7 @@ public class SovrapposizioneException extends Exception {
 
     private final List<Prenotazione> conflittiAula;
 
-    private List<Prenotazione> conflittiDocente;
+    private final List<Prenotazione> conflittiDocente;
 
     /**
      * @brief Crea l'eccezione con il messaggio e le prenotazioni in conflitto.

@@ -191,14 +191,13 @@ public class AuleController {
             return;
         } catch (DatiNonValidiException e) {
             Avvisi.mostraErrore(e.getMessage());
-            svuotaForm();
-            mostraAule(risultato);  
+            return;
         }
+        svuotaForm(); 
         mostraAule(risultato);
         if (risultato.isEmpty()) {
             Avvisi.mostraInfo(NESSUN_RISULTATO);
         }
-
     }
 
     /**

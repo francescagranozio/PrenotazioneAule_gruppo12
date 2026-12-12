@@ -32,9 +32,9 @@ import persistence.*;
  * inserisce una nuova. L'istante corrente è letto dall'orologio (Clock)
  * ricevuto nel costruttore e non direttamente dall'orologio di sistema, così i
  * test possono fissarlo e verificare i comportamenti che dipendono dall'istante
- * corrente
- * @invariant archivio != null e persistenza != null e orologio != null
+ * corrente.
  * 
+ * @invariant archivio != null e persistenza != null e orologio != null
  */
 public class GestorePrenotazioni {
 

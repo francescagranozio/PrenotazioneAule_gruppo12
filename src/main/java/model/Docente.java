@@ -170,7 +170,7 @@ public class Docente implements Comparable<Docente>, Serializable {
      * equivalente o segue altro nell'ordinamento.
      *
      * @pre altro != null
-     * @pre L'email di entrambi i docenti è diversi da null.
+     * @pre L'email di entrambi i docenti è diversa da null.
      */
     @Override
     public int compareTo(Docente altro) {
