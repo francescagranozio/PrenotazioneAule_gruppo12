@@ -54,6 +54,7 @@ public class DocentiController {
     private static final String NESSUN_RISULTATO = "Nessun docente corrisponde alla ricerca.";
     private static final String ESITO_INSERIMENTO = "Docente registrato.";
     private static final String ESITO_MODIFICA = "Docente modificato.";
+    private static final String ESITO_ELIMINAZIONE = "Docente eliminato.";
 
 
     @FXML
@@ -244,6 +245,7 @@ public class DocentiController {
         try {
             gestore.elimina(docente);
             aggiorna();
+            Avvisi.mostraInfo(ESITO_ELIMINAZIONE);
         } catch (OperazioneNonConsentitaException e) {
             Avvisi.mostraErrore(e.getMessage(), e.getPrenotazioniCoinvolte());
         } catch (PersistenzaException e) {

@@ -52,7 +52,7 @@
         </rowConstraints>
          <children>
             <Label text="Aula:" />
-            <ComboBox fx:id="cbmAula" prefWidth="250.0" GridPane.columnIndex="1" />
+            <ComboBox fx:id="cmbAula" prefWidth="250.0" GridPane.columnIndex="1" />
             <Label text="Docente:" GridPane.rowIndex="1" />
             <ComboBox fx:id="cmbDocente" prefWidth="250.0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
             <Label text="Tipo attività" GridPane.rowIndex="2" />

@@ -63,6 +63,7 @@ public class AuleController {
     private static final String NESSUN_RISULTATO = "Nessuna aula corrisponde alla ricerca.";
     private static final String ESITO_INSERIMENTO = "Aula registrata.";
     private static final String ESITO_MODIFICA = "Aula modificata.";
+    private static final String ESITO_ELIMINAZIONE = "Aula eliminata.";
 
     @FXML
     private ComboBox<Criterio> cmbCriterio;   ///< criterio di ricerca
@@ -294,6 +295,7 @@ public class AuleController {
         try {
             gestore.elimina(aula);
             aggiorna();
+            Avvisi.mostraInfo(ESITO_ELIMINAZIONE);
         } catch (OperazioneNonConsentitaException e) {
             Avvisi.mostraErrore(e.getMessage(), e.getPrenotazioniCoinvolte());
         } catch (PersistenzaException e) {
