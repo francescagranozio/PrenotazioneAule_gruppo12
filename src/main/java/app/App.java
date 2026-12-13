@@ -7,6 +7,7 @@ package app;
 import gui.Avvisi;
 import gui.FinestraPrincipaleController;
 import java.io.IOException;
+import javafx.scene.image.Image;
 import java.time.Clock;
 import javafx.application.Application;
 import javafx.application.Platform;
@@ -73,7 +74,9 @@ public class App extends Application {
      * consultazione) e GestorePrenotazioni(archivio, persistenza, orologio); 
      * -# carica FinestraPrincipaleView.fxml con un FXMLLoader, ne ottiene il
      * controller e gli passa i service con inizializza(); 
-     * -# imposta la scena con primaryStage.setScene(new Scene(root)) e mostra la finestra con
+     * -# imposta la scena con primaryStage.setScene(new Scene(root)), apre la
+     * finestra massimizzata con primaryStage.setMaximized(true), così si adatta
+     * allo schermo e la barra del titolo resta visibile, e la mostra con
      * primaryStage.show().
      *
      * Se carica() lancia PersistenzaException, mostra l'errore con
@@ -119,7 +122,9 @@ public class App extends Application {
         controller.inizializza(gestoreAule, gestoreDocenti, gestorePrenotazioni, consultazione, orologio);
 
         primaryStage.setTitle(TITOLO);
+        primaryStage.getIcons().add(new Image(App.class.getResourceAsStream("/images/logo_unisa.png")));
         primaryStage.setScene(new Scene(root));
+        primaryStage.setMaximized(true);
         primaryStage.show();
     }
 

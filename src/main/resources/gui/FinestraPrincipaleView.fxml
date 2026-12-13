@@ -1,29 +1,96 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.Group?>
+<?import javafx.scene.control.Label?>
 <?import javafx.scene.control.Tab?>
 <?import javafx.scene.control.TabPane?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.SVGPath?>
 
-<TabPane fx:id="tabPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="900.0" tabClosingPolicy="UNAVAILABLE" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="gui.FinestraPrincipaleController">
-  <tabs>
-    <Tab fx:id="tabAule" text="Aule">
-        <content>
-            <fx:include fx:id="aule" source="AuleView.fxml" />
-        </content>
-    </Tab>
-    <Tab fx:id="tabDocenti" text="Docenti" >
-        <content>
-            <fx:include fx:id="docenti" source="DocentiView.fxml" />
-        </content>
-    </Tab>
-    <Tab fx:id="tabPrenotazioni" text="Prenotazioni" >
-        <content>
-                <fx:include fx:id="prenotazioni" source="PrenotazioniView.fxml" />
-            </content>
-        </Tab>
-      <Tab fx:id="tabDisponibilita" text="Aule Disponibili" >
-        <content>
-                <fx:include fx:id="disponibilita" source="DisponibilitaView.fxml" />
-            </content>
-        </Tab>
-  </tabs>
-</TabPane>
+<BorderPane prefHeight="700.0" prefWidth="1040.0" stylesheets="@stile.css" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="gui.FinestraPrincipaleController">
+   <top>
+      <HBox styleClass="intestazione">
+         <children>
+            <ImageView fitHeight="46.0" fitWidth="46.0" pickOnBounds="true" preserveRatio="true" smooth="true">
+               <image>
+                  <Image url="@../images/logo_unisa.png" />
+               </image>
+            </ImageView>
+            <Region styleClass="separatore-verticale" />
+            <VBox alignment="CENTER_LEFT" spacing="2.0">
+               <children>
+                  <Label styleClass="intestazione-titolo" text="DIEM" />
+                  <Label styleClass="intestazione-sottotitolo" text="Dipartimento di Ingegneria dell'Informazione ed Elettrica e Matematica Applicata" />
+               </children>
+            </VBox>
+            <Region minWidth="16.0" HBox.hgrow="ALWAYS" />
+            <VBox alignment="CENTER_RIGHT" spacing="2.0">
+               <children>
+                  <Label styleClass="intestazione-app" text="Sistema di prenotazione aule" />
+                  <Label styleClass="intestazione-sottotitolo" text="A.A. 2026/2027" />
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+   </top>
+   <center>
+      <TabPane fx:id="tabPane" tabClosingPolicy="UNAVAILABLE">
+         <tabs>
+            <Tab fx:id="tabAule" text="Aule">
+               <graphic>
+                  <Group>
+                     <children>
+                        <SVGPath content="M4 21h16M6 21V4h12v17M13 12a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" styleClass="icona" />
+                     </children>
+                  </Group>
+               </graphic>
+               <content>
+                  <fx:include fx:id="aule" source="AuleView.fxml" />
+               </content>
+            </Tab>
+            <Tab fx:id="tabDocenti" text="Docenti">
+               <graphic>
+                  <Group>
+                     <children>
+                        <SVGPath content="M5.5 8a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0 -7 0M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 4.5a3.5 3.5 0 0 1 0 7M21 20c0-2.6-1.6-4.8-4-5.6" styleClass="icona" />
+                     </children>
+                  </Group>
+               </graphic>
+               <content>
+                  <fx:include fx:id="docenti" source="DocentiView.fxml" />
+               </content>
+            </Tab>
+            <Tab fx:id="tabPrenotazioni" text="Prenotazioni">
+               <graphic>
+                  <Group>
+                     <children>
+                        <SVGPath content="M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2H5a2 2 0 0 1 -2 -2V7a2 2 0 0 1 2 -2zM3 10h18M8 3v4M16 3v4" styleClass="icona" />
+                     </children>
+                  </Group>
+               </graphic>
+               <content>
+                  <fx:include fx:id="prenotazioni" source="PrenotazioniView.fxml" />
+               </content>
+            </Tab>
+            <Tab fx:id="tabDisponibilita" text="Aule Disponibili">
+               <graphic>
+                  <Group>
+                     <children>
+                        <SVGPath content="M18 11a7 7 0 1 1 -14 0a7 7 0 1 1 14 0M20 20l-4 -4" styleClass="icona" />
+                     </children>
+                  </Group>
+               </graphic>
+               <content>
+                  <fx:include fx:id="disponibilita" source="DisponibilitaView.fxml" />
+               </content>
+            </Tab>
+         </tabs>
+      </TabPane>
+   </center>
+</BorderPane>
