@@ -1,136 +1,120 @@
+% 04-design-interfaccia.tex
+\section{Design dell'interfaccia utente}\label{sec:design-ui}
 
-\section{Design dell'interfaccia utente}
+\subsection{Descrizione generale}\label{sec:ui-generale}
 
-\subsection{Descrizione generale}
+L'interfaccia è formata da una finestra principale divisa in quattro schede: \textbf{Aule}, \textbf{Docenti}, \textbf{Prenotazioni} e \textbf{Aule Disponibili}. Le prime tre servono a consultare e gestire i dati dell'archivio, l'ultima a cercare le aule libere in una certa fascia oraria. Sopra le schede c'è un'intestazione fissa con il logo dell'università, il nome del dipartimento e l'anno accademico. L'inserimento di una prenotazione avviene invece in una finestra separata, il form di prenotazione, che si può aprire sia dalla scheda Prenotazioni sia dalla scheda Aule Disponibili.
 
-L'interfaccia grafica del sistema Prenotazione Aule
-è stata progettata per consentire una gestione
-semplice e intuitiva delle principali funzionalità
-dell'applicazione.
+Come descritto nella sezione~\ref{sec:architettura}, ogni scheda corrisponde a una coppia formata da un file FXML e dal suo controller (ad esempio AuleView.fxml e AuleController), mentre FinestraPrincipaleView.fxml le raccoglie con fx:include. Quando l'utente cambia scheda, FinestraPrincipaleController chiede al controller della scheda selezionata di ricaricare i dati. In questo modo, se si elimina un docente e poi si passa alla scheda Prenotazioni, i filtri mostrano già il docente come eliminato, senza bisogno di aggiornare a mano. La scheda Aule Disponibili fa eccezione: mostra dei risultati solo dopo una ricerca, quindi non ha niente da ricaricare.
 
-La finestra principale è organizzata in quattro
-sezioni accessibili attraverso una barra di
-navigazione superiore:
+Abbiamo cercato di dare a tutte le schede la stessa disposizione. In alto si trovano i controlli di ricerca o di filtro, al centro una tabella con i dati e in basso i campi del form e i pulsanti delle operazioni. Anche i colori sono gli stessi in tutta l'applicazione: il bordeaux è usato per l'intestazione e per il pulsante dell'operazione principale di ogni schermata, il rosso per le operazioni che cancellano dati. Lo stile è definito in un unico foglio CSS (stile.css), collegato ai file FXML.
 
+Gli esiti delle operazioni, gli errori e le richieste di conferma sono mostrati in finestre di dialogo, create tutte dalla classe Avvisi. Quando un'operazione non è possibile a causa di altre prenotazioni, ad esempio per una sovrapposizione o perché un'aula ha ancora prenotazioni future, il messaggio riporta anche l'elenco delle prenotazioni coinvolte, così l'utente sa subito che cosa deve cambiare.
+
+Le figure di questa sezione sono state ricavate dall'applicazione in esecuzione, con un archivio di prova che contiene lezioni settimanali, esami, seminari e anche un'aula e un docente eliminati.
+
+\subsection{Gestione delle aule}\label{sec:ui-aule}
+
+La scheda Aule (Figura~\ref{fig:ui-aule}) mostra in una tabella tutte le aule registrate, con codice, nome, edificio, piano e capienza. Le aule eliminate non compaiono.
+
+Nella parte alta si può cercare un'aula scegliendo il criterio dal menu \emph{Cerca per}: per nome, anche indicandone solo una parte, per codice oppure per capienza minima. In quest'ultimo caso vengono mostrate le aule che hanno almeno il numero di posti indicato. Il pulsante \emph{Mostra tutte} cancella la ricerca e torna all'elenco completo.
+
+Sotto la tabella si trova il form con i dati dell'aula, che si usa sia per l'inserimento sia per la modifica. Per registrare una nuova aula si compilano i campi con il form vuoto e si preme \emph{Inserisci}. Se invece si seleziona una riga della tabella, il form viene riempito con i dati di quell'aula: a questo punto si possono cambiare nome, edificio, piano e capienza e confermare con \emph{Modifica}. Il campo del codice diventa di sola lettura e appare con il bordo tratteggiato, perché il codice identifica l'aula e non si può modificare. Il pulsante \emph{Annulla} toglie la selezione e svuota il form.
+
+I pulsanti Modifica ed Elimina sono abilitati solo quando nella tabella è selezionata un'aula. Se si preme Inserisci mentre un'aula è selezionata, un messaggio ricorda di premere prima Annulla, così non si rischia di inserire per errore una copia dell'aula selezionata. Quando si modifica un'aula che ha prenotazioni future o in corso, l'applicazione le elenca e chiede conferma, perché anche quelle prenotazioni mostreranno i nuovi dati. L'eliminazione invece non è permessa se l'aula ha prenotazioni future o in corso: in quel caso un messaggio di errore elenca le prenotazioni che la impediscono. Negli altri casi viene chiesta una conferma prima di procedere.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figure/ui/aule.png}
+  \caption{Scheda Aule con un'aula selezionata: il codice è in sola lettura e i pulsanti Modifica ed Elimina sono abilitati}\label{fig:ui-aule}
+\end{figure}
+
+\subsection{Gestione dei docenti}\label{sec:ui-docenti}
+
+La scheda Docenti (Figura~\ref{fig:ui-docenti}) è organizzata come quella delle aule. La tabella riporta cognome, nome ed e-mail istituzionale dei docenti, in ordine alfabetico per cognome e poi per nome. La ricerca può essere fatta per cognome, anche parziale, oppure per e-mail.
+
+Il form contiene cognome, nome ed e-mail. Anche qui, quando si seleziona un docente il campo dell'e-mail diventa di sola lettura, dato che l'e-mail identifica il docente. Inserisci, Elimina e Annulla funzionano come nella scheda Aule, compreso il blocco dell'eliminazione per un docente con prenotazioni future o in corso. La modifica, che può cambiare solo nome e cognome, viene invece salvata senza richiesta di conferma. Nome e cognome non cambiano dove e quando si svolgono le prenotazioni, mentre i dati di un'aula, per esempio la capienza, possono renderla non più adatta alle prenotazioni già fatte.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth]{figure/ui/docenti.png}
+  \caption{Scheda Docenti con un docente selezionato}\label{fig:ui-docenti}
+\end{figure}
+
+\subsection{Consultazione e cancellazione delle prenotazioni}\label{sec:ui-prenotazioni}
+
+La scheda Prenotazioni (Figura~\ref{fig:ui-prenotazioni}) elenca le prenotazioni in ordine cronologico di inizio. Per ognuna sono indicati inizio e fine, aula, docente, tipo di attività e denominazione. La colonna \emph{Stato} dice se la prenotazione è futura, in corso o conclusa: lo stato viene calcolato al momento in cui la lista viene mostrata, come spiegato nella sezione~\ref{sec:stati}. La colonna \emph{Ricorrente} riporta ``Sì'' per le prenotazioni che fanno parte di una serie settimanale. Nella lista restano anche le prenotazioni concluse, che formano lo storico.
+
+In alto ci sono due filtri, uno per aula e uno per docente, che si escludono a vicenda: scegliendo un'aula il filtro per docente torna a ``Tutti i docenti'', e viceversa. Sotto i filtri un'etichetta ricorda quale filtro è applicato. Tra le voci dei filtri compaiono anche le aule e i docenti eliminati, con l'indicazione ``(eliminata)'' o ``(eliminato)'', perché le loro prenotazioni concluse sono ancora consultabili. \emph{Rimuovi filtri} riporta la lista completa.
+
+Il pulsante \emph{Nuova prenotazione} apre il form vuoto descritto nella sezione~\ref{sec:ui-form}. I due pulsanti in basso a destra servono a cancellare:
 \begin{itemize}
-    \item Aule;
-    \item Docenti;
-    \item Prenotazioni;
-    \item Aule Disponibili.
+  \item \emph{Cancella prenotazione} cancella la sola prenotazione selezionata, dopo una conferma;
+  \item \emph{Cancella serie} cancella tutte le occorrenze future della serie a cui appartiene la prenotazione selezionata, mentre quelle già concluse o in corso restano nell'archivio come storico.
 \end{itemize}
 
-L'interfaccia utilizza una combinazione di colori
-caratterizzata prevalentemente da tonalità bordeaux,
-bianco e grigio chiaro. La disposizione degli elementi
-è uniforme nelle diverse schermate, così da rendere
-l'utilizzo dell'applicazione coerente e immediato.
-
-\subsection{Schermata di gestione delle aule}
-
-La sezione Aule permette di gestire le informazioni
-relative alle aule presenti nel sistema.
-
-La schermata mette a disposizione una tabella con
-i principali attributi delle aule: codice, nome,
-edificio, piano e capienza.
-
-Nella parte superiore sono presenti i controlli
-per la ricerca, che consentono di selezionare
-diversi criteri, tra cui nome, codice e capienza
-minima.
-
-Nella parte inferiore sono disponibili i campi
-per l'inserimento e la modifica dei dati, insieme
-ai pulsanti per inserire, modificare ed eliminare
-un'aula.
+Dato che si possono cancellare solo prenotazioni future, Cancella prenotazione è abilitato solo quando la riga selezionata è futura. Cancella serie richiede in più che la prenotazione faccia parte di una serie. Nella Figura~\ref{fig:ui-prenotazioni} è selezionata la prima occorrenza futura di una serie, quindi sono attivi entrambi.
 
 \begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth]
-    {figure/ui/aule.png}
-    \caption{Schermata di gestione delle aule,
-    con il menu dei criteri di ricerca aperto.}
-    \label{fig:ui-aule}
+  \centering
+  \includegraphics[width=\textwidth]{figure/ui/prenotazioni.png}
+  \caption{Scheda Prenotazioni con un'occorrenza futura di una serie selezionata}\label{fig:ui-prenotazioni}
 \end{figure}
 
-\subsection{Schermata di gestione dei docenti}
-
-La sezione Docenti consente di gestire le
-informazioni relative ai docenti registrati
-nel sistema.
-
-La schermata presenta una tabella contenente
-cognome, nome e indirizzo e-mail.
-
-È inoltre disponibile una funzione di ricerca
-che permette di selezionare il criterio di
-ricerca tra cognome ed e-mail.
-
-Nella parte inferiore sono presenti i campi
-necessari per inserire o modificare i dati
-di un docente, oltre ai pulsanti per le
-operazioni di gestione.
+Prima di cancellare le occorrenze di una serie, l'applicazione mostra quante sono e quali sono (Figura~\ref{fig:ui-conferma-serie}). Dopo la cancellazione un secondo messaggio indica quante occorrenze sono state effettivamente cancellate.
 
 \begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth]
-    {figure/ui/docenti.png}
-    \caption{Schermata di gestione dei docenti,
-    con il menu dei criteri di ricerca aperto.}
-    \label{fig:ui-docenti}
+  \centering
+  \includegraphics[width=0.48\textwidth]{figure/ui/conferma-occorrenze-future.png}
+  \caption{Richiesta di conferma prima della cancellazione delle occorrenze future di una serie}\label{fig:ui-conferma-serie}
 \end{figure}
 
-\subsection{Schermata di gestione delle prenotazioni}
+\subsection{Ricerca delle aule disponibili}\label{sec:ui-disponibili}
 
-La sezione Prenotazioni permette di consultare
-e gestire le prenotazioni delle aule.
+La scheda Aule Disponibili (Figura~\ref{fig:ui-disponibili}) permette di trovare le aule libere in una data e in una fascia oraria. L'utente sceglie la data dal calendario, scrive l'ora di inizio e di fine nel formato hh:mm e, se vuole, una capienza minima. Il pulsante \emph{Cerca} resta disabilitato finché data e orari non sono stati inseriti. Se gli orari non sono nel formato corretto o la capienza non è un numero intero positivo, viene mostrato un messaggio di errore e la ricerca non parte.
 
-La schermata presenta una tabella organizzata
-secondo le principali informazioni relative
-a ciascuna prenotazione: data e orari di inizio
-e fine, aula, docente, tipologia, denominazione,
-stato e ricorrenza.
+I risultati compaiono nella tabella con gli stessi dati della scheda Aule. Nell'esempio della figura sono state cercate aule con almeno 50 posti per il 15/12/2026 dalle 9:00 alle 11:00. Le aule P1 e P3 non compaiono perché in quella fascia sono già occupate, mentre F8 ed E5 sono escluse perché hanno meno di 50 posti. L'aula P5, che nell'archivio di prova è stata eliminata, non viene mai proposta.
 
-Nella parte superiore sono disponibili
-filtri per selezionare le prenotazioni
-in base all'aula e al docente.
-
-È inoltre presente il pulsante per creare
-una nuova prenotazione e, nella parte inferiore,
-i comandi per cancellare una prenotazione
-o un'intera serie.
+Dopo aver selezionato un'aula, il pulsante \emph{Prenota l'aula selezionata} apre il form di prenotazione con quell'aula già scelta. Gli altri campi, comprese data e orari, vanno compilati nel form. Se la prenotazione viene inserita, la ricerca viene ripetuta, perché l'aula appena prenotata potrebbe non essere più libera.
 
 \begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth]
-    {figure/ui/prenotazioni.png}
-    \caption{Schermata di gestione delle prenotazioni.}
-    \label{fig:ui-prenotazioni}
+  \centering
+  \includegraphics[width=\textwidth]{figure/ui/aule-disponibili.png}
+  \caption{Scheda Aule Disponibili dopo una ricerca con capienza minima}\label{fig:ui-disponibili}
 \end{figure}
 
-\subsection{Schermata di ricerca delle aule disponibili}
+\subsection{Form di inserimento di una prenotazione}\label{sec:ui-form}
 
-La sezione Aule Disponibili consente di individuare
-le aule libere in una determinata data e
-in una specifica fascia oraria.
+Il form di prenotazione (Figura~\ref{fig:ui-form}) si apre in una finestra modale: finché è aperto non si può usare la finestra principale. Abbiamo preferito una finestra separata perché lo stesso form serve in due schede diverse, e in questo modo viene definito una sola volta (FormPrenotazioneView.fxml con FormPrenotazioneController).
 
-L'utente può impostare la data, l'orario iniziale,
-l'orario finale e un eventuale requisito
-di capienza minima.
+L'aula e il docente si scelgono da due menu. L'aula è descritta con codice, nome, edificio, piano e capienza, il docente con cognome, nome ed e-mail. Nei menu compaiono solo aule e docenti non eliminati. Seguono il tipo di attività (lezione, esame, seminario o altro) e la denominazione, ad esempio il nome del corso. Inizio e fine hanno ciascuno una data e un orario. La data di fine viene proposta uguale a quella di inizio, ma si può cambiare quando una prenotazione occupa più giorni.
 
-Dopo aver specificato i criteri desiderati,
-è possibile avviare la ricerca attraverso
-il pulsante Cerca.
-
-I risultati vengono visualizzati in una tabella
-che riporta le informazioni identificative
-e le caratteristiche delle aule disponibili.
+Per una prenotazione ricorrente si seleziona \emph{Ripeti ogni settimana} e si indica nel campo \emph{Fino al} la data dell'ultima ripetizione. Il campo resta disabilitato finché la casella non è selezionata, così non si può indicare una data di termine per una prenotazione singola. \emph{Conferma} è il pulsante predefinito e si può attivare anche con il tasto Invio. \emph{Annulla} chiude il form senza salvare.
 
 \begin{figure}[H]
-    \centering
-    \includegraphics[width=\textwidth]
-    {figure/ui/aule-disponibili.png}
-    \caption{Schermata di ricerca delle aule disponibili,
-    con il calendario per la selezione della data aperto.}
-    \label{fig:ui-disponibili}
+  \centering
+  \includegraphics[width=0.55\textwidth]{figure/ui/form-prenotazione.png}
+  \caption{Form di prenotazione compilato per una serie settimanale, aperto dalla scheda Aule Disponibili con l'aula P4 già scelta}\label{fig:ui-form}
 \end{figure}
+
+Quando l'utente conferma, i dati vengono controllati dal service. Se mancano dati o non sono validi, ad esempio se la fine non è successiva all'inizio, un messaggio spiega il problema. Se la prenotazione, o anche una sola occorrenza della serie, si sovrappone ad altre prenotazioni, non viene inserito niente e il messaggio elenca i conflitti divisi per causa (Figura~\ref{fig:ui-conflitto}): quelli dovuti all'aula, quelli dovuti al docente e quelli che riguardano entrambi. In ogni caso il form resta aperto con i dati inseriti, così l'utente deve correggere solo il campo sbagliato. Se invece l'inserimento riesce, il form si chiude e la lista della scheda da cui era stato aperto viene aggiornata.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.48\textwidth]{figure/ui/conflitto.png}
+  \caption{Messaggio di errore per una prenotazione in conflitto sia per l'aula sia per il docente}\label{fig:ui-conflitto}
+\end{figure}
+
+Nell'esempio della figura si è provato a prenotare l'aula P3 il 15/12/2026 dalle 10:00 alle 12:00 per il docente Paolo Russo. L'aula è già occupata dalla lezione di Ingegneria del Software, e nello stesso orario il docente ha lezione di Fisica I in un'altra aula: il messaggio riporta i due conflitti separatamente.
+
+\Needspace*{12\baselineskip}
+\subsection{Criteri seguiti nella progettazione}\label{sec:ui-criteri}
+
+Nel progettare le schermate abbiamo seguito alcuni criteri comuni.
+
+\begin{itemize}
+  \item \textbf{Prevenire gli errori invece di segnalarli.} I pulsanti che non hanno senso nella situazione corrente sono disabilitati: Modifica ed Elimina senza una selezione, Cancella prenotazione su una prenotazione già iniziata, Cancella serie su una prenotazione singola, Cerca senza data e orari. Per lo stesso motivo codice ed e-mail diventano di sola lettura durante la modifica e la data di termine si attiva solo per le prenotazioni ricorrenti.
+  \item \textbf{Chiedere conferma prima delle operazioni che cancellano dati.} Eliminazioni e cancellazioni non si possono annullare, quindi l'applicazione chiede sempre conferma e, quando sono coinvolte più prenotazioni, le mostra.
+  \item \textbf{Spiegare perché un'operazione non è riuscita.} I messaggi di errore indicano la causa e, se dipende da altre prenotazioni, le elencano. Dopo un errore i dati inseriti non vanno persi.
+  \item \textbf{Coerenza tra le schermate.} Le schede hanno la stessa disposizione e lo stesso stile, e operazioni simili hanno lo stesso nome e la stessa posizione nelle varie schede.
+\end{itemize}
