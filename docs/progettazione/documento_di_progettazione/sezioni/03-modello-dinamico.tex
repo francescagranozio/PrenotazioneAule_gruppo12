@@ -165,6 +165,6 @@ Se la scrittura fallisce, il file temporaneo viene eliminato e il file dell'arch
 
 Abbiamo aggiunto questo diagramma perché le operazioni consentite su una prenotazione dipendono dal suo stato, e i diagrammi di sequenza non lo mostrano in modo chiaro.
 
-Una prenotazione nasce nello stato \textbf{Futura} quando viene inserita, singola o come parte di una serie. Quando arriva l'ora di inizio passa a \textbf{In corso}, e quando arriva l'ora di fine passa a \textbf{Conclusa}. Solo nello stato Futura può essere cancellata, singolarmente o insieme alle altre occorrenze future della sua serie. Una prenotazione in corso impedisce di eliminare la sua aula e il suo docente. Una prenotazione conclusa resta nell'archivio come storico.
+Una prenotazione nasce nello stato \textbf{Futura} quando viene inserita, singola o come parte di una serie. Quando arriva l'ora di inizio passa a \textbf{In corso}, e quando arriva l'ora di fine passa a \textbf{Conclusa}. Solo nello stato Futura può essere cancellata, singolarmente o insieme alle altre occorrenze future della sua serie. Una prenotazione futura o in corso impedisce di eliminare la sua aula e il suo docente. Una prenotazione conclusa resta nell'archivio come storico.
 
 Le transizioni tra Futura, In corso e Conclusa dipendono solo dal passare del tempo e non da un'azione dell'utente. Per questo lo stato non è memorizzato nella prenotazione, ma viene calcolato ogni volta con getStato a partire dall'istante corrente.

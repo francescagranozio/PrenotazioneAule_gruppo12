@@ -52,7 +52,7 @@ L'unico metodo che modifica una prenotazione dopo la creazione è setSerie, usat
 
 \textbf{SerieRicorrente} rappresenta una serie di prenotazioni settimanali e contiene soltanto la data di termine della ricorrenza. Tutte le occorrenze della stessa serie fanno riferimento allo stesso oggetto SerieRicorrente.  toString restituisce la data di termine della serie.
 
-\textbf{Archivio} contiene in memoria tre liste: aule, docenti e prenotazioni. Ha metodi per aggiungere e rimuovere ogni tipo di elemento, più aggiungiPrenotazioni e rimuoviPrenotazioni, che lavorano su più prenotazioni insieme e servono per le serie ricorrenti. I metodi getAule, getDocenti e getPrenotazioni restituiscono liste non modificabili: chi le riceve può leggerle, ma per cambiarle deve passare dai metodi dell'archivio. È l'oggetto che viene salvato su file.
+\textbf{Archivio} contiene in memoria due mappe e una lista: le aule, con chiave il codice, i docenti, con chiave l'e-mail, e le prenotazioni. La chiave è il codice o l'e-mail senza spazi iniziali e finali e in minuscolo, quindi getAula e getDocente trovano un elemento senza scorrere tutti gli altri. Ha metodi per aggiungere e rimuovere ogni tipo di elemento, più aggiungiPrenotazioni e rimuoviPrenotazioni, che lavorano su più prenotazioni insieme e servono per le serie ricorrenti. aggiungiAula e aggiungiDocente lanciano IllegalArgumentException se la chiave è già presente, invece di sostituire l'elemento. I metodi getAule, getDocenti e getPrenotazioni restituiscono liste non modificabili: chi le riceve può leggerle, ma per cambiarle deve passare dai metodi dell'archivio. È l'oggetto che viene salvato su file.
 
 \textbf{TipoAttivita} e \textbf{StatoPrenotazione} sono due enumerazioni. La prima elenca i tipi di attività (LEZIONE, ESAME, SEMINARIO, ALTRO), la seconda i possibili stati di una prenotazione.
 
@@ -175,7 +175,7 @@ Lo stesso vale per i docenti. Un'aula o un docente eliminati non compaiono più 
 
 \textbf{Prenotazioni non modificabili.} Prenotazione non ha metodi set per aula, docente, orari o denominazione. Per cambiare una prenotazione la si cancella e se ne inserisce un'altra. Così ogni prenotazione presente nell'archivio è passata per tutti i controlli di GestorePrenotazioni, e non serve un metodo di modifica che li ripeta.
 
-\textbf{Identificativi non modificabili.} Il codice dell'aula e l'e-mail del docente non si possono modificare dopo la registrazione (requisiti FI1.23 e FI2.21). equals e hashCode si basano proprio su questi valori: se potessero cambiare, lo stesso oggetto cambierebbe identità e collezioni come HashSet e HashMap non lo ritroverebbero più. Per questo i due campi sono final e non hanno metodi set, e in modifica l'interfaccia li mostra in sola lettura. Inizialmente erano modificabili: è un cambiamento introdotto in corso d'opera.
+\textbf{Identificativi non modificabili.} Il codice dell'aula e l'e-mail del docente non si possono modificare dopo la registrazione (requisiti FI1.23 e FI2.21). equals e hashCode si basano proprio su questi valori: se potessero cambiare, lo stesso oggetto cambierebbe identità e collezioni come HashSet e HashMap non lo ritroverebbero più. Per questo i due campi sono final e non hanno metodi set, e in modifica l'interfaccia li mostra in sola lettura. Proprio perché non cambiano, codice ed e-mail sono usati anche come chiavi delle mappe dell'archivio: la chiave viene ricavata all'inserimento e resta sempre valida. Inizialmente erano modificabili: è un cambiamento introdotto in corso d'opera.
 
 \textbf{Stato calcolato.} Lo stato di una prenotazione cambia con il passare del tempo. Se lo memorizzassimo dovremmo aggiornarlo continuamente, per questo viene calcolato ogni volta da getStato a partire dall'istante corrente.
 
@@ -204,7 +204,7 @@ Eccezioni del package service & Funzionale & Ognuna rappresenta un solo tipo di 
 File FXML del package gui & Non applicabile & Non sono classi e non hanno metodi: descrivono solo i componenti di una schermata e la loro disposizione. \\ \hline
 Controller del package gui & Comunicazionale & Gestiscono le diverse azioni di una schermata lavorando sugli stessi componenti grafici e sugli stessi service. \\ \hline
 FinestraPrincipaleController, FormPrenotazioneController & Funzionale & Il primo collega le schede ai service e aggiorna la scheda selezionata, il secondo gestisce l'inserimento di una prenotazione. \\ \hline
-Avvisi & Logica & Raggruppa operazioni simili (mostrare un messaggio) usate in contesti diversi. L'abbiamo accettato perché i metodi sono tre, non hanno stato e permettono di non ripetere la costruzione dei messaggi in ogni controller. \\ \hline
+Avvisi & Logica & Raggruppa operazioni simili (mostrare un messaggio) usate in contesti diversi. L'abbiamo accettato perché i metodi sono pochi e brevi, non hanno stato e permettono di non ripetere la costruzione delle finestre di dialogo in ogni controller \\ \hline
 App & Temporale & Contiene le operazioni eseguite all'avvio del programma. È voluto: concentrare la creazione degli oggetti in un solo punto evita che le altre classi creino da sole le classi concrete che usano. \\ \hline
 \end{tabella}
 
@@ -221,12 +221,12 @@ Controller -- service & Per dati & Il controller passa entità o valori già con
 DisponibilitaController -- ConsultazionePrenotazioni & Per dati & La capienza minima è facoltativa. Invece di passare un parametro che dica se considerarla o no, abbiamo previsto due versioni di cercaAuleDisponibili, così il service non riceve informazioni di controllo. \\ \hline
 AuleController -- GestoreAule & Per dati & Il criterio di ricerca scelto dall'utente determina quale metodo chiamare (cercaPerNome, cercaPerCodice o cercaPerCapienzaMinima), invece di essere passato al gestore come parametro. \\ \hline
 FormPrenotazioneController -- GestoreAule, GestoreDocenti & Per timbro & Il controller riceve i due gestori interi, ma ne usa solo getAule e getDocentiOrdinati per riempire i menu del form. L'alternativa sarebbe passargli solo le liste, ma andrebbero ricaricate a ogni apertura del form. \\ \hline
-ConsultazionePrenotazioni -- Archivio & Per timbro & Riceve l'archivio intero ma usa solo aule e prenotazioni. Lo accettiamo perché l'archivio è l'unico punto di accesso ai dati. \\ \hline
+ConsultazionePrenotazioni -- Archivio & Per timbro & Riceve l'archivio intero ma ne legge solo le liste, senza modificarlo. Lo accettiamo perché l'archivio è l'unico punto di accesso ai dati. \\ \hline
 Classi -- Avvisi & Per dati & Passano solo il testo del messaggio. Avvisi ha metodi statici ma nessuno stato, quindi non c'è un'area dati condivisa. \\ \hline
 App -- tutte le classi & Per dati & Passa a ogni costruttore, o al metodo inizializza dei controller, solo gli oggetti di cui la classe ha bisogno. \\ \hline
 \end{tabella}
 
-A parte il legame tra un file FXML e il suo controller, descritto in tabella, non ci sono accoppiamenti per contenuto, perché gli attributi sono privati e le liste esposte non si possono modificare. Non ci sono nemmeno accoppiamenti per aree comuni: nel progetto non esistono variabili statiche modificabili, e l'unico campo statico, il percorso del file in App, è una costante.
+A parte il legame tra un file FXML e il suo controller, descritto in tabella, non ci sono accoppiamenti per contenuto, perché gli attributi sono privati e le liste esposte non si possono modificare. Non ci sono nemmeno accoppiamenti per aree comuni: nel progetto non esistono variabili statiche modificabili: tutti i campi statici sono costanti, come il percorso del file in App e i testi dei messaggi.
 
 \subsection{Principi di buona progettazione}\label{sec:principi}
 
@@ -239,7 +239,7 @@ A parte il legame tra un file FXML e il suo controller, descritto in tabella, no
 \textbf{Segregazione delle interfacce (ISP).} L'unica interfaccia del progetto, Persistenza, ha due metodi strettamente collegati. Chi la implementa non è costretto a scrivere metodi che non gli servono.
 
 \clearpage
-\textbf{Inversione delle dipendenze (DIP).} I gestori dipendono dall'interfaccia Persistenza e non da PersistenzaSuFile. Allo stesso modo ricevono un Clock invece di leggere direttamente l'ora di sistema. In entrambi i casi la dipendenza concreta viene scelta da App, e nei test si può sostituire.
+\textbf{Inversione delle dipendenze (DIP).} I gestori dipendono dall'interfaccia Persistenza e non da PersistenzaSuFile. Le finestre di messaggio sono create solo in Avvisi, la ricerca per codice ed e-mail sta solo nell'archivio, e lo stesso form invece di leggere direttamente l'ora di sistema. In entrambi i casi la dipendenza concreta viene scelta da App, e nei test si può sostituire.
 
 \textbf{Altre buone pratiche.}
 
