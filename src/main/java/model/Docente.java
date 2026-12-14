@@ -77,6 +77,8 @@ public class Docente implements Comparable<Docente>, Serializable {
      * @brief Imposta il nome del docente.
      *
      * @param[in] nome Il nuovo nome.
+     * 
+     * @post getNome().equals(nome)
      */
     public void setNome(String nome) {
         this.nome = nome;
@@ -95,6 +97,8 @@ public class Docente implements Comparable<Docente>, Serializable {
      * @brief Imposta il cognome del docente.
      *
      * @param[in] cognome Il nuovo cognome.
+     * 
+     * @post getCognome().equals(cognome)
      */
     public void setCognome(String cognome) {
         this.cognome = cognome;

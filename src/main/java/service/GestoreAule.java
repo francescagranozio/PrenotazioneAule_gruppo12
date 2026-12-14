@@ -131,7 +131,7 @@ public class GestoreAule {
      * @brief Verifica la validità dei nuovi dati di un'aula registrata.
      *
      * Controlla la validità dei nuovi dati, senza modificare l'aula o l'archivio.
-     * Non controlla l'unicità del codice, perchè il codice non è modificabile.
+     * Non controlla l'unicità del codice, perché il codice non è modificabile.
      *
      * È utilizzato prima dell'eventuale richiesta di conferma della modifica di
      * un'aula con prenotazioni future o in corso.

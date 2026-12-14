@@ -79,6 +79,8 @@ public class Aula implements Serializable {
      * @brief Imposta il nome dell'aula.
      *
      * @param[in] nome Il nuovo nome.
+     * 
+     * @post getNome().equals(nome)
      */
     public void setNome(String nome) {
         this.nome=nome;
@@ -97,6 +99,8 @@ public class Aula implements Serializable {
      * @brief Imposta il piano in cui si trova l'aula.
      *
      * @param[in] piano Il nuovo piano.
+     * 
+     * @post getPiano() == piano
      */
     public void setPiano(int piano) {
         this.piano = piano;
@@ -115,6 +119,8 @@ public class Aula implements Serializable {
      * @brief Imposta la capienza dell'aula.
      *
      * @param[in] capienza Il nuovo numero massimo di posti.
+     * 
+     * @post getCapienza() == capienza
      */
     public void setCapienza(int capienza) {
         this.capienza = capienza;
@@ -143,6 +149,8 @@ public class Aula implements Serializable {
      * @brief Imposta l'edificio in cui si trova l'aula.
      *
      * @param[in] edificio Il nuovo edificio.
+     * 
+     * @post getEdificio().equals(edificio)
      */
     public void setEdificio(String edificio) {
         this.edificio = edificio;

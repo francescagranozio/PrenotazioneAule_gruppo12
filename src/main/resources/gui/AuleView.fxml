@@ -95,7 +95,7 @@
       <!-- Azioni -->
       <HBox alignment="CENTER_LEFT" spacing="10.0">
          <children>
-            <Button fx:id="btnInserisci" mnemonicParsing="false" onAction="#inserisciAula" text="Inserisci">
+            <Button mnemonicParsing="false" onAction="#inserisciAula" text="Inserisci">
                <graphic>
                   <Group>
                      <children>

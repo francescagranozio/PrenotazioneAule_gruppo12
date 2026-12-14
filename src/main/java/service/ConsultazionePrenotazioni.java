@@ -227,7 +227,7 @@ public class ConsultazionePrenotazioni {
      * @brief Restituisce i docenti selezionabili nel filtro per docente.
      *
      * @return Tutti i docenti dell'archivio, compresi quelli eliminati
-     * conservati nello storico , ordinati per cognome e nome con
+     * conservati nello storico, ordinati per cognome e nome con
      * CognomeNomeComparator. Restituisce una lista vuota se l'archivio non
      * contiene docenti.
      */

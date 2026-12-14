@@ -65,7 +65,7 @@ public class App extends Application {
     /**
      * @brief Carica l'archivio, crea i service e apre la finestra principale.
      *
-     * Come nel diagramma di sequenza SD05, esegue nell'ordine: 
+     * Esegue nell'ordine: 
      * -# crea l'orologio con Clock.systemDefaultZone() e la persistenza con new
      * PersistenzaSuFile(PERCORSO_FILE); 
      * -# chiama carica(): se il file non esiste ottiene un archivio vuoto; 

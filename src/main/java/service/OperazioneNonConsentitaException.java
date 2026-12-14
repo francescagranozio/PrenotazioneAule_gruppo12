@@ -17,7 +17,7 @@ import model.Prenotazione;
  * con prenotazioni future o in corso, di cancellare una prenotazione già
  * iniziata o di registrare una prenotazione che inizia nel passato. Quando
  * l'operazione è bloccata da alcune prenotazioni, l'eccezione le riporta
- * affinchè l'interfaccia possa mostrarle all'utente.
+ * affinché l'interfaccia possa mostrarle all'utente.
  *
  * @invariant prenotazioniCoinvolte != null
  */

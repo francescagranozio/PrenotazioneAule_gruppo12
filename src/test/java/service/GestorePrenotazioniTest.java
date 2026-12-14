@@ -1,9 +1,3 @@
-/*
- * To change this license header, choose License Headers in Project Properties.
- * To change this template file, choose Tools | Templates
- * and open the template in the editor.
- */
-
 package service;
 
 import java.time.Clock;
@@ -18,8 +12,7 @@ import persistence.PersistenzaException;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
- *
- * @author gkaro
+ * Test di unità della classe GestorePrenotazioni.
  */
 public class GestorePrenotazioniTest {
     // istante corrente fisso: lunedì 11 gennaio 2027 alle 10:00

@@ -12,7 +12,6 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
-import java.nio.file.AtomicMoveNotSupportedException;
 import java.nio.file.Files;
 import java.nio.file.StandardCopyOption;
 import model.Archivio;
@@ -144,17 +143,19 @@ public class PersistenzaSuFile implements Persistenza {
         }
     }
 
-    /**
+        /**
      * @brief Sostituisce il file dell'archivio con il file temporaneo.
      *
-     * Usa Files.move() del package java.nio.file, l'unica parte che esce dal
-     * package java.io visto a lezione. Serve perché la sostituzione deve
-     * avvenire in un solo passo: con java.io bisognerebbe prima cancellare il
-     * vecchio file e poi rinominare il nuovo, e un errore tra le due
+     * Usa Files.move() del package java.nio.file. Serve perché la sostituzione
+     * deve avvenire in un solo passo: con java.io bisognerebbe prima cancellare
+     * il vecchio file e poi rinominare il nuovo, e un errore tra le due
      * operazioni lascerebbe l'archivio senza alcun file salvato.
      *
-     * Prova prima uno spostamento atomico; se il file system non lo supporta,
-     * esegue uno spostamento ordinario con sostituzione.
+     * Lo spostamento è atomico (ATOMIC_MOVE): avviene per intero o non
+     * avviene. Il file temporaneo è nella stessa cartella dell'archivio, quindi
+     * di norma il file system lo supporta. Se non lo supporta, Files.move lancia
+     * AtomicMoveNotSupportedException, che è una IOException: il salvataggio
+     * fallisce e il file dell'archivio resta l'ultima versione salvata.
      *
      * @param[in] temporaneo Il file temporaneo appena scritto.
      * @param[in] file Il file dell'archivio da sostituire.
@@ -162,11 +163,7 @@ public class PersistenzaSuFile implements Persistenza {
      * @throws IOException Se lo spostamento non va a buon fine.
      */
     private void sostituisci(File temporaneo, File file) throws IOException {
-        try {
-            Files.move(temporaneo.toPath(), file.toPath(), StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
-        } catch (AtomicMoveNotSupportedException e) {
-            Files.move(temporaneo.toPath(), file.toPath(), StandardCopyOption.REPLACE_EXISTING);
-        }
+        Files.move(temporaneo.toPath(), file.toPath(), StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE);
     }
 
     /**
