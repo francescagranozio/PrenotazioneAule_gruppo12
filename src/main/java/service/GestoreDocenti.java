@@ -200,12 +200,11 @@ public class GestoreDocenti {
      */
     public Docente cercaPerEmail(String email) throws DatiNonValidiException {
         String cercato = normalizzaValoreRicerca(email);
-        for (Docente docente : getDocentiOrdinati()) {
-            if (docente.getEmail().trim().equalsIgnoreCase(cercato)) {
-                return docente;
-            }
+        Docente docente = archivio.getDocente(cercato);
+        if (docente == null || docente.isEliminato()) {
+            return null;
         }
-        return null;
+        return docente;
     }
 
     /**
@@ -221,14 +220,14 @@ public class GestoreDocenti {
      *
      * @throws DuplicatoException Se un docente dell'archivio ha già
      * quell'indirizzo.
+     *
+     * @pre L'e-mail è stata validata
      */
     private void verificaUnicitaEmail(String email) throws DuplicatoException {
-        String cercato = email.trim();
-        for (Docente docente : archivio.getDocenti()) {
-            if (docente.getEmail().trim().equalsIgnoreCase(cercato)) {
-                throw new DuplicatoException(ERRORE_EMAIL_DUPLICATA + cercato + ".");
-            }
+        if (archivio.getDocente(email) != null) {
+            throw new DuplicatoException(ERRORE_EMAIL_DUPLICATA + email.trim() + ".");
         }
+
     }
 
     /**

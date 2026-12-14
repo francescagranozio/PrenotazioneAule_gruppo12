@@ -280,12 +280,11 @@ public class GestoreAule {
      */
     public Aula cercaPerCodice(String codice) throws DatiNonValidiException {
         String cercato = normalizzaValoreRicerca(codice);
-        for (Aula aula : getAule()) {
-            if (aula.getCodice().trim().equalsIgnoreCase(cercato)) {
-                return aula;
-            }
+        Aula aula = archivio.getAula(cercato);
+        if (aula == null || aula.isEliminata()) {
+            return null;
         }
-        return null;
+        return aula;
     }
 
     /**
@@ -303,11 +302,8 @@ public class GestoreAule {
      * @pre Il codice è stato validato
      */
     private void verificaUnicitaCodice(String codice) throws DuplicatoException {
-        String cercato = codice.trim();
-        for (Aula aula : archivio.getAule()) {
-            if (aula.getCodice().trim().equalsIgnoreCase(cercato)) {
-                throw new DuplicatoException(ERRORE_CODICE_DUPLICATO + cercato + ".");
-            }
+        if (archivio.getAula(codice) != null) {
+            throw new DuplicatoException(ERRORE_CODICE_DUPLICATO + codice.trim() + ".");
         }
     }
 

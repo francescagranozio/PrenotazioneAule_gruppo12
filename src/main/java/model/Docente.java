@@ -5,6 +5,7 @@
 package model;
 
 import java.io.Serializable;
+import java.util.Locale;
 
 /**
  * @brief Docente responsabile delle attività prenotate.

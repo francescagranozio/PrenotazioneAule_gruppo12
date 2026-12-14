@@ -5,6 +5,7 @@
 package model;
 
 import java.io.Serializable;
+import java.util.Locale;
 
 /**
  * @brief Aula del dipartimento che può essere prenotata.
@@ -193,7 +194,7 @@ public class Aula implements Serializable {
      */
     @Override
     public int hashCode() {
-        return this.codice == null ? 0 : 31 * this.codice.toLowerCase().hashCode();
+                return this.codice == null ? 0 : 31 * this.codice.toLowerCase(Locale.ROOT).hashCode();
     }
 
     /**
