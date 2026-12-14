@@ -156,7 +156,7 @@ public class Docente implements Comparable<Docente>, Serializable {
      */
     @Override
     public int hashCode() {
-        return this.email == null ? 0 : 31 * this.email.toLowerCase().hashCode();
+        return this.email == null ? 0 : 31 * this.email.toLowerCase(Locale.ROOT).hashCode();
     }
 
     /**

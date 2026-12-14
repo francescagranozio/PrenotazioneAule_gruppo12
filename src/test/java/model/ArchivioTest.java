@@ -7,7 +7,9 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
-
+/**
+ * Test di unità della classe Archivio.
+ */
 public class ArchivioTest {
     private Archivio archivio;
     private Aula aula;
@@ -29,7 +31,7 @@ public class ArchivioTest {
 
     @Test
     public void testCostruttore() {
-        // un archivio nuovo ha le tre liste inizializzate e vuote
+        // un archivio nuovo ha aule, docenti e prenotazioni inizializzati e vuoti
         assertNotNull(archivio.getAule());
         assertNotNull(archivio.getDocenti());
         assertNotNull(archivio.getPrenotazioni());
@@ -89,7 +91,7 @@ public class ArchivioTest {
 
     @Test
     public void testRimuoviAulaConEquals() {
-        // la rimozione cerca l'aula con equals(): basta un oggetto con lo stesso codice, anche con maiuscole diverse
+        // la rimozione cerca l'aula per codice: basta un oggetto con lo stesso codice, anche con maiuscole diverse
         archivio.aggiungiAula(aula);
         archivio.rimuoviAula(new Aula("p3", "Altra", "Edificio F", 0, 10));
         assertTrue(archivio.getAule().isEmpty());
@@ -173,4 +175,102 @@ public class ArchivioTest {
         assertFalse(archivio.getPrenotazioni().contains(terza));
     }
 
+    @Test
+    public void testGetAula() {
+        archivio.aggiungiAula(aula);
+        assertSame(aula, archivio.getAula("P3"));
+        // la chiave non distingue tra maiuscole e minuscole e ignora gli spazi iniziali e finali
+        assertSame(aula, archivio.getAula("p3"));
+        assertSame(aula, archivio.getAula(" P3 "));
+    }
+
+    @Test
+    public void testGetAulaAssente() {
+        assertNull(archivio.getAula("P3"));
+        archivio.aggiungiAula(aula);
+        // il codice deve coincidere interamente
+        assertNull(archivio.getAula("P"));
+        assertNull(archivio.getAula("Z9"));
+    }
+
+    @Test
+    public void testGetAulaEliminata() {
+        // l'archivio restituisce anche le aule eliminate: è il gestore a escluderle dalle ricerche
+        aula.setEliminata(true);
+        archivio.aggiungiAula(aula);
+        assertSame(aula, archivio.getAula("P3"));
+    }
+
+    @Test
+    public void testAggiungiAulaDuplicata() {
+        archivio.aggiungiAula(aula);
+        Aula stessoCodice = new Aula(" p3 ", "Altra aula", "Edificio F", 2, 30);
+        assertThrows(IllegalArgumentException.class, () -> archivio.aggiungiAula(stessoCodice));
+        // l'aula già registrata non viene sostituita
+        assertSame(aula, archivio.getAula("P3"));
+        assertEquals(1, archivio.getAule().size());
+    }
+
+    @Test
+    public void testGetAuleOrdineDiInserimento() {
+        Aula seconda = new Aula("A1", "Aula A1", "Edificio F", 0, 50);
+        Aula terza = new Aula("Z9", "Aula Z9", "Edificio F", 0, 50);
+        archivio.aggiungiAula(aula);
+        archivio.aggiungiAula(seconda);
+        archivio.aggiungiAula(terza);
+        assertEquals(Arrays.asList(aula, seconda, terza), archivio.getAule());
+    }
+
+    @Test
+    public void testGetAuleCopia() {
+        archivio.aggiungiAula(aula);
+        List<Aula> prima = archivio.getAule();
+        archivio.aggiungiAula(new Aula("P4", "Aula P4", "Edificio E", 1, 80));
+        // la lista restituita prima non cambia
+        assertEquals(1, prima.size());
+        assertEquals(2, archivio.getAule().size());
+    }
+
+    @Test
+    public void testGetDocente() {
+        archivio.aggiungiDocente(docente);
+        assertSame(docente, archivio.getDocente("mariorossi@unisa.it"));
+        assertSame(docente, archivio.getDocente("MarioRossi@UNISA.IT"));
+        assertSame(docente, archivio.getDocente(" mariorossi@unisa.it "));
+    }
+
+    @Test
+    public void testGetDocenteAssente() {
+        assertNull(archivio.getDocente("mariorossi@unisa.it"));
+        archivio.aggiungiDocente(docente);
+        assertNull(archivio.getDocente("mariorossi"));
+        assertNull(archivio.getDocente("luigiverdi@unisa.it"));
+    }
+
+    @Test
+    public void testAggiungiDocenteDuplicato() {
+        archivio.aggiungiDocente(docente);
+        Docente stessaEmail = new Docente("MarioRossi@unisa.it", "Marco", "Bianchi");
+        assertThrows(IllegalArgumentException.class, () -> archivio.aggiungiDocente(stessaEmail));
+        assertSame(docente, archivio.getDocente("mariorossi@unisa.it"));
+        assertEquals(1, archivio.getDocenti().size());
+    }
+
+    @Test
+    public void testRimuoviDocenteConEquals() {
+        // basta un oggetto con la stessa e-mail, anche con maiuscole diverse
+        archivio.aggiungiDocente(docente);
+        archivio.rimuoviDocente(new Docente("MARIOROSSI@unisa.it", "Altro", "Nome"));
+        assertTrue(archivio.getDocenti().isEmpty());
+        assertNull(archivio.getDocente("mariorossi@unisa.it"));
+    }
+
+    @Test
+    public void testAulaRiaggiuntaDopoRimozione() {
+        // dopo la rimozione il codice torna libero: serve al ripristino quando un salvataggio fallisce
+        archivio.aggiungiAula(aula);
+        archivio.rimuoviAula(aula);
+        archivio.aggiungiAula(aula);
+        assertSame(aula, archivio.getAula("P3"));
+    }
 }

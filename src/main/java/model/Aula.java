@@ -194,7 +194,7 @@ public class Aula implements Serializable {
      */
     @Override
     public int hashCode() {
-                return this.codice == null ? 0 : 31 * this.codice.toLowerCase(Locale.ROOT).hashCode();
+        return this.codice == null ? 0 : 31 * this.codice.toLowerCase(Locale.ROOT).hashCode();
     }
 
     /**
