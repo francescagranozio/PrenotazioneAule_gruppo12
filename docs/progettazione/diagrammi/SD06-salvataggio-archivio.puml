@@ -1,0 +1,109 @@
+@startuml
+title SD06 - Salvataggio dell'archivio
+
+autonumber
+
+control "gestore: GestoreAule" as G
+entity "archivio: Archivio" as A
+participant "persistenza: PersistenzaSuFile" as P
+participant "out: ObjectOutputStream" as OUT
+database "File temporaneo" as FT
+participant "Files" as FS
+database "File archivio" as F
+
+note over G
+  Esempio con GestoreAule.aggiungi:
+  ogni operazione di modifica dei tre
+  gestori segue lo stesso schema
+  (modifica in memoria, salva, ripristino
+  in caso di errore).
+end note
+
+[-> G : aggiungi(aula)
+activate G
+note right of G
+  Le verifiche dei dati e del codice
+  duplicato sono omesse.
+end note
+
+G -> A : aggiungiAula(aula)
+
+G -> P : salva(archivio)
+activate P
+note right of G
+  Il gestore conosce solo l'interfaccia
+  Persistenza: l'oggetto concreto è
+  PersistenzaSuFile, creato da App.
+end note
+
+P -> P : temporaneo = createTempFile("tmp-" + nome, ".tmp", cartella)
+create OUT
+P -> OUT : <<create>> ObjectOutputStream(file temporaneo)
+P -> OUT : writeObject(archivio)
+activate OUT
+OUT -> FT : scrive lo stream di byte
+opt errore di scrittura
+    OUT --> P : throw IOException
+end
+deactivate OUT
+
+alt errore di scrittura (IOException)
+
+    P -> OUT : close()
+    P -> FT : delete()
+    P --> G : throw PersistenzaException
+    note right of P
+      Lo stream è chiuso dal try-with-resources
+      e il file temporaneo viene eliminato.
+      Il file dell'archivio non è stato
+      toccato: resta l'ultima versione
+      salvata correttamente.
+    end note
+
+else scrittura riuscita
+
+    P -> OUT : close()
+    P -> FS : move(temporaneo, file,\nREPLACE_EXISTING, ATOMIC_MOVE)
+    activate FS
+    FS -> F : sostituisce il file con il file temporaneo
+
+    alt errore di sostituzione (IOException)
+        FS --> P : throw IOException
+        P -> FT : delete()
+        P --> G : throw PersistenzaException
+        note right of P
+          Con ATOMIC_MOVE la sostituzione avviene
+          per intero o non avviene: il file
+          dell'archivio resta l'ultima versione salvata.
+          Anche qui il file temporaneo viene
+          eliminato con delete().
+        end note
+    else sostituzione riuscita
+        FS --> P : file
+    end
+    deactivate FS
+
+end
+deactivate P
+
+alt salva ha lanciato PersistenzaException
+    G -> A : rimuoviAula(aula)
+    note right of G
+      Il gestore annulla la modifica
+      in memoria: l'archivio torna
+      allo stato precedente.
+    end note
+    [<-- G : throw PersistenzaException
+end
+
+deactivate G
+
+note over P, F
+  Se il file system non supporta ATOMIC_MOVE, move lancia
+  AtomicMoveNotSupportedException, che è una IOException:
+  si segue il ramo [errore di sostituzione] e l'archivio
+  resta invariato. Di norma è supportato, perché il file
+  temporaneo è creato nella stessa cartella dell'archivio.
+end note
+
+@enduml

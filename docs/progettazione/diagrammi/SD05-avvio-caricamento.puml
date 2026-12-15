@@ -1,0 +1,205 @@
+@startuml
+title SD05 - Avvio dell'applicazione e caricamento dell'archivio
+
+autonumber
+
+actor Utente
+participant "App" as M
+participant "runtime: JavaFX" as FX
+participant "app: App" as App
+boundary "Avvisi" as AV
+participant "persistenza: PersistenzaSuFile" as P
+participant "in: ObjectInputStream" as IN
+database "File archivio" as F
+entity "archivio: Archivio" as A
+control "consultazione: ConsultazionePrenotazioni" as C
+control "gestoreAule: GestoreAule" as GA
+control "gestoreDocenti: GestoreDocenti" as GD
+control "gestorePrenotazioni: GestorePrenotazioni" as GP
+participant "loader: FXMLLoader" as L
+control "finestraController: FinestraPrincipaleController" as CW
+control "auleController: AuleController" as CA
+control "docentiController: DocentiController" as CD
+control "prenotazioniController: PrenotazioniController" as CP
+control "disponibilitaController: DisponibilitaController" as CDI
+participant "formLoader: FXMLLoader" as LF
+control "formController: FormPrenotazioneController" as CF
+participant "primaryStage: Stage" as S
+
+Utente -> M : main(args)
+activate M
+note right of M
+  main() è statico: la lifeline
+  rappresenta la classe App.
+end note
+M -> FX : launch(args)
+activate FX
+create App
+FX -> App : <<create>> App()
+FX -> App : start(primaryStage)
+activate App
+note right of FX
+  start() è invocato dal runtime
+  JavaFX, su un nuovo oggetto App,
+  nel JavaFX Application Thread.
+end note
+
+App -> App : orologio = Clock.systemDefaultZone()
+create P
+App -> P : <<create>> PersistenzaSuFile(PERCORSO_FILE)
+
+App -> P : carica()
+activate P
+P -> F : verifica esistenza del file
+F --> P : esiste / non esiste
+
+alt file assente (primo avvio)
+    create A
+    P -> A : <<create>> Archivio()
+    P --> App : archivio vuoto
+
+else file presente
+    create IN
+    P -> IN : <<create>> ObjectInputStream(file)
+    P -> IN : readObject()
+    activate IN
+    IN -> F : legge lo stream di byte
+    F --> IN : dati del file
+
+    alt lettura riuscita
+        IN --> P : oggetto letto
+        P -> P : verifica che l'oggetto sia un Archivio
+        alt oggetto di tipo Archivio
+            P --> App : archivio caricato
+        else formato non valido
+            P --> App : throw PersistenzaException
+        end
+
+    else errore di I/O o classe non trovata
+        IN --> P : throw IOException / ClassNotFoundException
+        P --> App : throw PersistenzaException
+
+    end
+    deactivate IN
+
+end
+deactivate P
+
+alt errore di caricamento (PersistenzaException)
+    App -> AV : mostraErrore(messaggio)
+    activate AV
+    AV -> Utente : comunica l'errore di caricamento\ne la chiusura dell'applicazione
+    deactivate AV
+    App -> FX : Platform.exit()
+    note right of App
+      L'applicazione non viene avviata
+      e il file dell'archivio non viene
+      modificato. Platform.exit() è un
+      metodo statico di Platform e chiude
+      il runtime JavaFX.
+    end note
+
+else archivio disponibile
+    create C
+    App -> C : <<create>> ConsultazionePrenotazioni(archivio, orologio)
+    create GA
+    App -> GA : <<create>> GestoreAule(archivio, persistenza, consultazione)
+    create GD
+    App -> GD : <<create>> GestoreDocenti(archivio, persistenza, consultazione)
+    create GP
+    App -> GP : <<create>> GestorePrenotazioni(archivio, persistenza, orologio)
+
+    create L
+    App -> L : <<create>> FXMLLoader(getResource(\n"/gui/FinestraPrincipaleView.fxml"))
+    App -> L : load()
+    activate L
+    create CW
+    L -> CW : <<create>> FinestraPrincipaleController()
+    create CA
+    L -> CA : <<create>> AuleController()
+    L -> CA : initialize()
+    create CD
+    L -> CD : <<create>> DocentiController()
+    L -> CD : initialize()
+    create CP
+    L -> CP : <<create>> PrenotazioniController()
+    L -> CP : initialize()
+    create CDI
+    L -> CDI : <<create>> DisponibilitaController()
+    L -> CDI : initialize()
+    L -> CW : initialize()
+    note right of L
+      FXMLLoader crea i componenti grafici
+      descritti nel file FXML. Le quattro schede
+      sono incluse con fx:include: i loro controller
+      vengono creati con il costruttore senza
+      argomenti e iniettati nei campi @FXML di
+      FinestraPrincipaleController.
+      initialize() è chiamato dopo l'iniezione.
+    end note
+    L --> App : root
+    deactivate L
+    App -> L : getController()
+    L --> App : finestraController
+
+    App -> CW : inizializza(gestoreAule, gestoreDocenti,\ngestorePrenotazioni, consultazione, orologio)
+    activate CW
+    create LF
+    CW -> LF : <<create>> FXMLLoader(getResource(\n"/gui/FormPrenotazioneView.fxml"))
+    CW -> LF : load()
+    activate LF
+    create CF
+    LF -> CF : <<create>> FormPrenotazioneController()
+    LF -> CF : initialize()
+    LF --> CW : root del form
+    deactivate LF
+    CW -> LF : getController()
+    LF --> CW : formController
+    note right of LF
+      Il form viene caricato una sola volta:
+      lo stesso formController è usato dalle
+      schede Prenotazioni e Aule disponibili.
+    end note
+
+    CW -> CF : inizializza(gestorePrenotazioni,\ngestoreAule, gestoreDocenti)
+    CW -> CA : inizializza(gestoreAule, consultazione)
+    CW -> CD : inizializza(gestoreDocenti, consultazione)
+    CW -> CP : inizializza(consultazione, gestorePrenotazioni,\nformController, orologio)
+    note right of CP
+      Lo stesso orologio dei service:
+      la colonna Stato e i comandi di
+      cancellazione usano l'istante
+      letto da questo Clock.
+    end note
+    CW -> CDI : inizializza(consultazione, formController)
+
+    CW -> CA : aggiorna()
+    activate CA
+    CA -> GA : getAule()
+    GA --> CA : aule non eliminate
+    CA -> CA : mostraAule(aule)
+    deactivate CA
+    note right of CA
+      Caricamento della prima scheda (Aule):
+      le altre si aggiornano al cambio
+      di scheda tramite finestraController.
+    end note
+    deactivate CW
+
+    App -> S : setScene(new Scene(root))
+    App -> S : show()
+    S -> Utente : mostra la finestra principale
+
+end
+
+deactivate App
+deactivate FX
+deactivate M
+
+note over App, GP
+  Dependency Inversion Principle (DIP):
+  solo App conosce PersistenzaSuFile.
+  I gestori ricevono la persistenza
+  tramite l'interfaccia Persistenza.
+end note
+@enduml

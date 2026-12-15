@@ -1,0 +1,155 @@
+@startuml
+title SD01 - Inserimento prenotazione ricorrente
+
+autonumber
+
+control "gestore: GestorePrenotazioni" as G
+entity "archivio: Archivio" as A
+participant "persistenza: Persistenza" as P
+entity "prima: Prenotazione" as Prima
+entity "esistente: Prenotazione" as Esistente
+
+note right of Esistente
+Rappresenta la prenotazione
+corrente tra quelle già
+presenti nell'archivio.
+end note
+
+[-> G : inserisciRicorrente(prima, dataTermine)
+activate G
+
+G -> G : istanteCorrente = LocalDateTime.now(orologio)
+G -> G : verificaDatiPrenotazione(prima, istanteCorrente)
+
+note right of G
+Firma:
+private void verificaDatiPrenotazione(
+    Prenotazione p,
+    LocalDateTime istanteCorrente
+)
+
+Controlla:
+- aula, docente e tipo presenti
+- denominazione non vuota
+- inizio e fine presenti
+- fine successiva all'inizio
+- durata inferiore a sette giorni
+- aula e docente non eliminati
+- inizio non precedente all'istante corrente
+
+Può lanciare:
+- DatiNonValidiException
+- OperazioneNonConsentitaException
+end note
+
+G -> G : verifica dataTermine
+
+note right of G
+dataTermine diversa da null e non precedente
+alla data di inizio di prima.
+In caso contrario:
+DatiNonValidiException.
+end note
+
+G -> G : generaOccorrenze(prima, dataTermine)
+activate G
+
+G -> G : nuove.add(prima)
+
+loop data di inizio della prossima occorrenza <= dataTermine
+    create "occorrenza: Prenotazione" as O
+    G -> O : <<create>> Prenotazione(aula, docente, tipo, denominazione,\ninizio + 7 giorni, fine + 7 giorni)
+    G -> G : nuove.add(occorrenza)
+
+end
+
+G --> G : nuove
+deactivate G
+
+note right of O
+Le occorrenze generate non sono
+associate ad alcuna serie e non
+sono ancora inserite nell'archivio.
+end note
+
+G -> G : verificaSovrapposizioni(nuove)
+activate G
+
+G -> A : getPrenotazioni()
+A --> G : prenotazioni esistenti
+
+loop per ogni nuova prenotazione
+    loop per ogni prenotazione esistente
+        G -> Esistente : siSovrappone(nuova.getInizio(), nuova.getFine())
+        Esistente --> G : true / false
+
+        opt intervalli sovrapposti
+            opt stessa aula
+                G -> G : aggiunge esistente a conflittiAula
+            end
+
+            opt stesso docente
+                G -> G : aggiunge esistente a conflittiDocente
+            end
+
+        end
+
+    end
+
+end
+
+opt almeno un conflitto
+    G --> G : throw SovrapposizioneException(messaggio,\nconflittiAula, conflittiDocente)
+end
+deactivate G
+
+alt è stata lanciata SovrapposizioneException
+    note right of G
+    Nessuna occorrenza è associata
+    alla serie né inserita nell'archivio.
+    prima.getSerie() == null.
+    end note
+
+    [<-- G : throw SovrapposizioneException
+
+else nessun conflitto
+    create "serie: SerieRicorrente" as S
+    G -> S : <<create>> SerieRicorrente(dataTermine)
+
+    G -> Prima : setSerie(serie)
+
+    loop per ogni altra occorrenza in nuove
+        G -> O : setSerie(serie)
+    end
+
+    note right of S
+    Tutte le occorrenze condividono
+    lo stesso oggetto SerieRicorrente.
+    end note
+
+    G -> A : aggiungiPrenotazioni(nuove)
+
+    G -> P : salva(archivio)
+    activate P
+
+    opt errore di salvataggio
+        P --> G : throw PersistenzaException
+
+        G -> A : rimuoviPrenotazioni(nuove)
+
+        G -> Prima : setSerie(null)
+
+        note right of G
+        Le occorrenze rimosse vengono
+        scartate. Prima viene riportata
+        allo stato precedente.
+        end note
+
+        [<-- G : throw PersistenzaException
+
+    end
+    deactivate P
+
+end
+deactivate G
+@enduml

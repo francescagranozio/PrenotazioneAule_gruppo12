@@ -1,0 +1,134 @@
+@startuml
+title SD04 - Ricerca delle aule disponibili
+
+autonumber
+
+actor Utente
+boundary "DisponibilitaView.fxml" as V
+control "controller: DisponibilitaController" as C
+boundary "Avvisi" as AV
+control "consultazione: ConsultazionePrenotazioni" as CP
+entity "archivio: Archivio" as A
+entity "aula: Aula" as AU
+entity "p: Prenotazione" as P
+
+note over V
+  Il pulsante "Cerca" è attivo solo se
+  data, ora di inizio e ora di fine
+  sono compilate.
+end note
+
+note over AV
+  Classe di sole funzioni
+  statiche (dialoghi JavaFX).
+end note
+
+Utente -> V : inserisce data, ora di inizio, ora di fine\ne, se vuole, la capienza minima; preme "Cerca"
+activate V
+V -> C : cercaAuleDisponibili()
+activate C
+note right of C
+  Metodo @FXML collegato al pulsante con
+  onAction="#cercaAuleDisponibili" nel file FXML.
+end note
+
+C -> C : legge data, ore e capienza minima da\ndpData, tfdOraInizio, tfdOraFine, tfdCapienzaMin
+C -> C : converte le ore in LocalTime (hh:mm)\ne la capienza, se indicata, in int
+
+alt formato di un'ora o della capienza non valido
+
+    C -> AV : mostraErrore(messaggio)
+    activate AV
+    AV -> Utente : mostra l'errore sul formato
+    deactivate AV
+    note over C, P
+      ConsultazionePrenotazioni
+      non viene invocata.
+    end note
+
+else formato valido
+
+    alt capienza minima non indicata
+        C -> CP : cercaAuleDisponibili(data, oraInizio, oraFine)
+        activate CP
+    else capienza minima indicata
+        C -> CP : cercaAuleDisponibili(data, oraInizio, oraFine, capienzaMinima)
+    end
+
+    CP -> CP : verifica i parametri
+    note right of CP
+      - data, oraInizio e oraFine diversi da null
+      - oraFine segue oraInizio
+      - capienzaMinima > 0, se indicata
+      La data può essere anche passata.
+    end note
+
+    alt parametri non validi
+
+        CP --> C : throw DatiNonValidiException
+        C -> AV : mostraErrore(messaggio)
+        activate AV
+        AV -> Utente : mostra l'errore sui parametri
+        deactivate AV
+
+    else parametri validi
+
+        CP -> CP : inizioFascia = data.atTime(oraInizio)\nfineFascia = data.atTime(oraFine)
+        CP -> A : getAule()
+        A --> CP : tutte le aule
+
+        loop per ogni aula dell'archivio
+            CP -> AU : isEliminata()
+            AU --> CP : true / false
+            opt capienza minima indicata
+                CP -> AU : getCapienza()
+                AU --> CP : capienza
+            end
+            opt non eliminata e capienza sufficiente (se richiesta)
+                CP -> CP : filtraPerAula(aula)
+                note right of CP
+                  Riusa il metodo della stessa classe,
+                  già usato in SD03.
+                end note
+                loop per ogni p dell'aula, finché nessuna si sovrappone
+                    CP -> P : siSovrappone(inizioFascia, fineFascia)
+                    P --> CP : true / false
+                end
+                opt nessuna prenotazione si sovrappone
+                    CP -> CP : aggiunge l'aula ai risultati
+                end
+            end
+        end
+        note right of CP
+          Intervalli semiaperti [inizio, fine):
+          una prenotazione che termina a oraInizio
+          o inizia a oraFine non occupa l'aula.
+        end note
+
+        CP --> C : aule disponibili (eventualmente lista vuota)
+        C -> C : mostraAule(aule)
+        note right of C
+          Metodo privato del controller: scrive
+          direttamente in tblAuleDisponibili.
+        end note
+        V -> Utente : mostra codice, nome, edificio, piano\ne capienza di ciascuna aula disponibile
+
+        opt lista vuota
+            C -> AV : mostraInfo("Nessuna aula disponibile")
+            activate AV
+            AV -> Utente : comunica che la ricerca\nnon ha prodotto risultati
+            deactivate AV
+        end
+
+    end
+    deactivate CP
+end
+
+deactivate C
+deactivate V
+
+note over CP, P
+  ConsultazionePrenotazioni non modifica l'archivio
+  e non lo salva: la ricerca è di sola lettura.
+end note
+@enduml

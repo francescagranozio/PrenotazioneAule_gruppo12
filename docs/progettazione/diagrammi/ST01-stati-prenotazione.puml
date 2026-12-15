@@ -1,0 +1,35 @@
+@startuml
+title Diagramma di macchina a stati - Prenotazione
+
+hide empty description
+
+state "Futura" as Futura
+Futura : cancellabile singolarmente
+Futura : o con le occorrenze future della serie
+Futura : impedisce l'eliminazione di aula e docente
+
+state "In corso" as InCorso
+InCorso : non cancellabile
+InCorso : impedisce l'eliminazione di aula e docente
+
+state "Conclusa" as Conclusa
+Conclusa : non cancellabile
+Conclusa : resta nell'archivio come storico
+
+[*] --> Futura : inserisciSingola(p) oppure\ninserisciRicorrente(prima, dataTermine)
+Futura --> InCorso : when(adesso >= inizio)
+InCorso --> Conclusa : when(adesso >= fine)
+Futura --> [*] : cancella(p) oppure\ncancellaOccorrenzeFuture(p)
+
+note right of Futura
+  La cancellazione rimuove la
+  prenotazione dall'archivio.
+end note
+
+note bottom of InCorso
+  Le transizioni verso In corso e Conclusa
+  dipendono solo dal passare del tempo.
+  Lo stato non è memorizzato: viene calcolato
+  da getStato(adesso), con adesso letto dal Clock.
+end note
+@enduml

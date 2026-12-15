@@ -1,0 +1,263 @@
+@startuml
+title Diagramma delle classi - model, service, persistence
+
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam shadowing false
+hide empty members
+
+' =====================================================================
+package service {
+
+    class GestoreAule {
+        + GestoreAule(archivio : Archivio, persistenza : Persistenza, consultazione : ConsultazionePrenotazioni)
+        + aggiungi(aula : Aula) : void
+        + modifica(aula : Aula, nuoviDati : Aula) : void
+        + verificaModifica(aula : Aula, nuoviDati : Aula) : void
+        + elimina(aula : Aula) : void
+        + getAule() : List<Aula>
+        + cercaPerNome(nome : String) : List<Aula>
+        + cercaPerCodice(codice : String) : Aula
+        + cercaPerCapienzaMinima(capienzaMinima : int) : List<Aula>
+    }
+
+    class GestoreDocenti {
+        + GestoreDocenti(archivio : Archivio, persistenza : Persistenza, consultazione : ConsultazionePrenotazioni)
+        + aggiungi(docente : Docente) : void
+        + modifica(docente : Docente, nuoviDati : Docente) : void
+        + elimina(docente : Docente) : void
+        + getDocentiOrdinati() : List<Docente>
+        + cercaPerCognome(cognome : String) : List<Docente>
+        + cercaPerEmail(email : String) : Docente
+    }
+
+    class GestorePrenotazioni {
+        - orologio : Clock
+        + GestorePrenotazioni(archivio : Archivio, persistenza : Persistenza, orologio : Clock)
+        + inserisciSingola(p : Prenotazione) : void
+        + inserisciRicorrente(prima : Prenotazione, dataTermine : LocalDate) : void
+        + cancella(p : Prenotazione) : void
+        + getOccorrenzeFuture(p : Prenotazione) : List<Prenotazione>
+        + cancellaOccorrenzeFuture(p : Prenotazione) : int
+    }
+
+    class ConsultazionePrenotazioni {
+        - orologio : Clock
+        + ConsultazionePrenotazioni(archivio : Archivio, orologio : Clock)
+        + getPrenotazioniOrdinate() : List<Prenotazione>
+        + filtraPerAula(aula : Aula) : List<Prenotazione>
+        + filtraPerDocente(docente : Docente) : List<Prenotazione>
+        + cercaAuleDisponibili(data : LocalDate, oraInizio : LocalTime, oraFine : LocalTime) : List<Aula>
+        + cercaAuleDisponibili(data : LocalDate, oraInizio : LocalTime, oraFine : LocalTime, capienzaMinima : int) : List<Aula>
+        + getPrenotazioniNonConcluse(aula : Aula) : List<Prenotazione>
+        + getPrenotazioniNonConcluse(docente : Docente) : List<Prenotazione>
+        + getAulePerFiltro() : List<Aula>
+        + getDocentiPerFiltro() : List<Docente>
+    }
+
+    class DatiNonValidiException <<exception>> {
+        + DatiNonValidiException(messaggio : String)
+    }
+
+    class DuplicatoException <<exception>> {
+        + DuplicatoException(messaggio : String)
+    }
+
+    class OperazioneNonConsentitaException <<exception>> {
+        + OperazioneNonConsentitaException(messaggio : String)
+        + OperazioneNonConsentitaException(messaggio : String, prenotazioniCoinvolte : List<Prenotazione>)
+        + getPrenotazioniCoinvolte() : List<Prenotazione>
+    }
+
+    class SovrapposizioneException <<exception>> {
+        + SovrapposizioneException(messaggio : String, conflittiAula : List<Prenotazione>, conflittiDocente : List<Prenotazione>)
+        + getConflittiAula() : List<Prenotazione>
+        + getConflittiDocente() : List<Prenotazione>
+    }
+}
+
+' =====================================================================
+package persistence {
+
+    interface Persistenza {
+        + salva(archivio : Archivio) : void
+        + carica() : Archivio
+    }
+
+    class PersistenzaSuFile {
+        - percorsoFile : String
+        + PersistenzaSuFile(percorsoFile : String)
+        + salva(archivio : Archivio) : void
+        + carica() : Archivio
+    }
+
+    class PersistenzaException <<exception>> {
+        + PersistenzaException()
+        + PersistenzaException(messaggio : String)
+        + PersistenzaException(messaggio : String, causa : Throwable)
+    }
+}
+
+' =====================================================================
+package model {
+
+    class Archivio {
+        + Archivio()
+        + getAule() : List<Aula>
+        + getDocenti() : List<Docente>
+        + getPrenotazioni() : List<Prenotazione>
+        + getAula(codice : String) : Aula
+        + getDocente(email : String) : Docente
+        + aggiungiAula(aula : Aula) : void
+        + rimuoviAula(aula : Aula) : void
+        + aggiungiDocente(docente : Docente) : void
+        + rimuoviDocente(docente : Docente) : void
+        + aggiungiPrenotazione(p : Prenotazione) : void
+        + rimuoviPrenotazione(p : Prenotazione) : void
+        + aggiungiPrenotazioni(prenotazioni : List<Prenotazione>) : void
+        + rimuoviPrenotazioni(prenotazioni : List<Prenotazione>) : void
+    }
+
+    class Aula {
+        - codice : String {readOnly}
+        - nome : String
+        - edificio : String
+        - piano : int
+        - capienza : int
+        - eliminata : boolean
+        + Aula(codice : String, nome : String, edificio : String, piano : int, capienza : int)
+        + getCodice() : String
+        + getNome() : String
+        + setNome(nome : String) : void
+        + getEdificio() : String
+        + setEdificio(edificio : String) : void
+        + getPiano() : int
+        + setPiano(piano : int) : void
+        + getCapienza() : int
+        + setCapienza(capienza : int) : void
+        + isEliminata() : boolean
+        + setEliminata(eliminata : boolean) : void
+        + equals(obj : Object) : boolean
+        + hashCode() : int
+        + toString() : String
+    }
+
+    class Docente {
+        - email : String {readOnly}
+        - nome : String
+        - cognome : String
+        - eliminato : boolean
+        + Docente(email : String, nome : String, cognome : String)
+        + getEmail() : String
+        + getNome() : String
+        + setNome(nome : String) : void
+        + getCognome() : String
+        + setCognome(cognome : String) : void
+        + isEliminato() : boolean
+        + setEliminato(eliminato : boolean) : void
+        + compareTo(altro : Docente) : int
+        + equals(obj : Object) : boolean
+        + hashCode() : int
+        + toString() : String
+    }
+
+    class CognomeNomeComparator {
+        + compare(d1 : Docente, d2 : Docente) : int
+    }
+
+    class Prenotazione {
+        - tipo : TipoAttivita
+        - denominazione : String
+        - inizio : LocalDateTime
+        - fine : LocalDateTime
+        + Prenotazione(aula : Aula, docente : Docente, tipo : TipoAttivita, denominazione : String, inizio : LocalDateTime, fine : LocalDateTime)
+        + getAula() : Aula
+        + getDocente() : Docente
+        + getTipo() : TipoAttivita
+        + getDenominazione() : String
+        + getInizio() : LocalDateTime
+        + getFine() : LocalDateTime
+        + getSerie() : SerieRicorrente
+        + setSerie(serie : SerieRicorrente) : void
+        + getStato(adesso : LocalDateTime) : StatoPrenotazione
+        + siSovrappone(inizio : LocalDateTime, fine : LocalDateTime) : boolean
+        + equals(obj : Object) : boolean
+        + hashCode() : int
+        + toString() : String
+    }
+
+    class SerieRicorrente {
+        - dataTermine : LocalDate
+        + SerieRicorrente(dataTermine : LocalDate)
+        + getDataTermine() : LocalDate
+        + toString() : String
+    }
+
+    enum TipoAttivita {
+        LEZIONE
+        ESAME
+        SEMINARIO
+        ALTRO
+    }
+
+    enum StatoPrenotazione {
+        FUTURA
+        IN_CORSO
+        CONCLUSA
+    }
+
+    interface "Comparable<Docente>" as Comparable
+    interface "Comparator<Docente>" as Comparator
+}
+
+' ----------------------------------------------------------- relazioni model
+Archivio "1" --> "*" Aula : aule {chiave: codice}
+Archivio "1" --> "*" Docente : docenti {chiave: e-mail}
+Archivio "1" --> "*" Prenotazione : prenotazioni
+
+Prenotazione "*" --> "1" Aula : aula
+Prenotazione "*" --> "1" Docente : docente
+Prenotazione "*" --> "0..1" SerieRicorrente : serie
+Prenotazione ..> TipoAttivita
+Prenotazione ..> StatoPrenotazione : <<use>>
+
+Docente ..|> Comparable
+CognomeNomeComparator ..|> Comparator
+CognomeNomeComparator ..> Docente : <<use>>
+
+' ----------------------------------------------------- relazioni persistence
+PersistenzaSuFile ..|> Persistenza
+Persistenza ..> Archivio : <<use>>
+Persistenza ..> PersistenzaException : <<throws>>
+
+' --------------------------------------------------------- relazioni service
+GestoreAule --> "1" Persistenza : persistenza
+GestoreDocenti --> "1" Persistenza : persistenza
+GestorePrenotazioni --> "1" Persistenza : persistenza
+
+GestoreAule --> "1" Archivio : archivio
+GestoreDocenti --> "1" Archivio : archivio
+GestorePrenotazioni --> "1" Archivio : archivio
+ConsultazionePrenotazioni --> "1" Archivio : archivio
+
+GestoreAule --> "1" ConsultazionePrenotazioni : consultazione
+GestoreDocenti --> "1" ConsultazionePrenotazioni : consultazione
+GestoreDocenti ..> CognomeNomeComparator : <<use>>
+
+OperazioneNonConsentitaException --> "*" Prenotazione : prenotazioniCoinvolte
+SovrapposizioneException --> "*" Prenotazione : conflittiAula
+SovrapposizioneException --> "*" Prenotazione : conflittiDocente
+
+note as N1
+  Tutte le classi di model implementano Serializable.
+  Le eccezioni estendono Exception: i metodi dei
+  service le dichiarano nelle proprie firme.
+  Sono riportati attributi e metodi pubblici;
+  i metodi privati di validazione sono omessi.
+  {readOnly}: attributo final, assegnato alla creazione
+  e senza metodo set.
+  {chiave: ...}: Archivio conserva aule e docenti in una
+  Map (LinkedHashMap) indicizzata per codice ed e-mail,
+  normalizzati con trim() e minuscole.
+end note
+@enduml

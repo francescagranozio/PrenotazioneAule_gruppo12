@@ -1,0 +1,165 @@
+@startuml
+title SD02 - Cancellazione delle prenotazioni future di una serie
+
+autonumber
+
+actor Utente
+boundary "PrenotazioniView.fxml" as V
+control "controller: PrenotazioniController" as C
+boundary "Avvisi" as AV
+control "gestore: GestorePrenotazioni" as G
+control "consultazione: ConsultazionePrenotazioni" as CP
+entity "archivio: Archivio" as A
+entity "p: Prenotazione" as PR
+entity "q: Prenotazione" as Q
+participant "persistenza: Persistenza" as PS
+
+note over V
+  Il comando "Cancella serie" è attivo solo se
+  la prenotazione selezionata è futura e fa parte
+  di una serie. Lo stato è calcolato con
+  getStato(adesso), dove adesso è letto dal Clock
+  del controller.
+end note
+
+note over AV
+  Classe di sole funzioni
+  statiche (dialoghi JavaFX).
+end note
+
+note right of Q
+  Rappresenta la prenotazione
+  corrente tra quelle presenti
+  nell'archivio.
+end note
+
+Utente -> V : seleziona l'occorrenza p e preme "Cancella serie"
+activate V
+V -> C : cancellaSerie()
+activate C
+note right of C
+  Metodo @FXML collegato al pulsante
+  con onAction="#cancellaSerie" nel file FXML.
+end note
+
+C -> C : p = prenotazione selezionata in tblPrenotazioni
+
+C -> G : getOccorrenzeFuture(p)
+activate G
+G -> G : istanteCorrente = LocalDateTime.now(orologio)
+G -> A : getPrenotazioni()
+A --> G : prenotazioni
+loop per ogni prenotazione q dell'archivio
+    G -> Q : getSerie()
+    Q --> G : serie di q
+    opt serie di q == serie di p
+        G -> Q : getStato(istanteCorrente)
+        Q --> G : FUTURA / IN_CORSO / CONCLUSA
+        opt stato == FUTURA
+            G -> G : aggiunge q a occorrenzeFuture
+        end
+    end
+end
+G --> C : occorrenzeFuture
+deactivate G
+
+C -> AV : chiediConferma("Verranno cancellate n occorrenze future")
+activate AV
+AV -> Utente : mostra la richiesta con il numero n
+Utente --> AV : conferma oppure annulla
+AV --> C : true / false
+deactivate AV
+
+alt false: l'utente annulla
+    note over C, A
+      GestorePrenotazioni non viene invocato
+      e l'archivio resta invariato.
+    end note
+
+else true: l'utente conferma
+    C -> G : cancellaOccorrenzeFuture(p)
+    activate G
+    G -> PR : getSerie()
+    PR --> G : serie / null
+
+    alt p non appartiene a una serie
+        G --> C : throw OperazioneNonConsentitaException
+        C -> AV : mostraErrore(messaggio)
+        AV -> Utente : mostra il motivo
+
+    else p appartiene a una serie
+        G -> G : getOccorrenzeFuture(p)
+        activate G
+        G --> G : occorrenzeFuture
+        deactivate G
+        note right of G
+          Stessa selezione mostrata sopra, con
+          l'istante letto al momento della conferma:
+          le occorrenze iniziate nel frattempo
+          non vengono cancellate.
+        end note
+
+        alt occorrenzeFuture vuota
+            G --> C : 0
+            C -> AV : mostraInfo("Nessuna occorrenza cancellata")
+            AV -> Utente : mostra il messaggio
+            note over G, A
+              L'archivio non viene modificato né salvato.
+            end note
+
+        else occorrenzeFuture non vuota
+            G -> A : rimuoviPrenotazioni(occorrenzeFuture)
+            G -> PS : salva(archivio)
+            activate PS
+
+            alt salvataggio riuscito
+                G --> C : n (occorrenze cancellate)
+
+                C -> C : aggiorna()
+                activate C
+                C -> C : adesso = LocalDateTime.now(orologio)
+                C -> C : legge i filtri da cmbFiltroAula e cmbFiltroDocente
+                alt filtro per aula attivo
+                    C -> CP : filtraPerAula(aula)
+                    activate CP
+                else filtro per docente attivo
+                    C -> CP : filtraPerDocente(docente)
+                else nessun filtro
+                    C -> CP : getPrenotazioniOrdinate()
+                end
+                CP --> C : prenotazioni
+                deactivate CP
+                C -> C : mostraPrenotazioni(prenotazioni)
+                deactivate C
+                note right of C
+                  aggiorna() ricarica anche le voci dei filtri
+                  (getAulePerFiltro, getDocentiPerFiltro),
+                  qui omesse. mostraPrenotazioni è un metodo
+                  privato del controller: scrive direttamente
+                  in tblPrenotazioni usando l'istante adesso.
+                end note
+
+                C -> AV : mostraInfo("Cancellate n occorrenze")
+                AV -> Utente : mostra il numero di occorrenze cancellate
+
+            else salvataggio fallito
+                PS --> G : throw PersistenzaException
+                G -> A : aggiungiPrenotazioni(occorrenzeFuture)
+                G --> C : throw PersistenzaException
+                C -> AV : mostraErrore(messaggio)
+                AV -> Utente : comunica l'errore di salvataggio\ne l'annullamento dell'operazione
+                note over G, A
+                  Le occorrenze rimosse sono ripristinate.
+                  Quelle in corso o concluse non erano state modificate.
+                end note
+
+            end
+            deactivate PS
+        end
+    end
+    deactivate G
+end
+
+deactivate C
+deactivate V
+@enduml

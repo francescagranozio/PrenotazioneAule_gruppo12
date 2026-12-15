@@ -1,0 +1,164 @@
+@startuml
+title SD03 - Eliminazione di un'aula
+
+autonumber
+
+actor Utente
+boundary "AuleView.fxml" as V
+control "controller: AuleController" as C
+boundary "Avvisi" as AV
+control "gestore: GestoreAule" as G
+control "consultazione: ConsultazionePrenotazioni" as CP
+entity "archivio: Archivio" as A
+entity "aula: Aula" as AU
+entity "p: Prenotazione" as P
+participant "persistenza: Persistenza" as PS
+
+note over V
+  Il pulsante "Elimina" è attivo solo
+  se un'aula è selezionata nella tabella.
+end note
+
+note over AV
+  Classe di sole funzioni
+  statiche (dialoghi JavaFX).
+end note
+
+Utente -> V : seleziona l'aula e preme "Elimina"
+activate V
+V -> C : eliminaAula()
+activate C
+note right of C
+  Metodo @FXML collegato al pulsante
+  con onAction="#eliminaAula" nel file FXML.
+end note
+
+C -> C : aula = aula selezionata in tblAule
+
+C -> CP : getPrenotazioniNonConcluse(aula)
+activate CP
+CP -> CP : istanteCorrente = LocalDateTime.now(orologio)
+CP -> CP : prenotazioniAula = filtraPerAula(aula)
+loop per ogni p in prenotazioniAula
+    CP -> P : getStato(istanteCorrente)
+    P --> CP : FUTURA / IN_CORSO / CONCLUSA
+    opt stato != CONCLUSA
+        CP -> CP : aggiunge p a nonConcluse
+    end
+end
+CP --> C : nonConcluse
+deactivate CP
+
+alt nonConcluse non vuota
+
+    C -> AV : mostraErrore(messaggio con l'elenco di nonConcluse)
+    activate AV
+    AV -> Utente : comunica che l'eliminazione non è possibile\ne mostra le prenotazioni che la impediscono
+    deactivate AV
+    note over C, A
+      Il gestore non viene invocato.
+      L'archivio rimane invariato.
+    end note
+
+else nonConcluse vuota
+
+    C -> AV : chiediConferma("Eliminare l'aula?")
+    activate AV
+    AV -> Utente : chiede conferma dell'eliminazione
+    Utente --> AV : conferma oppure annulla
+    AV --> C : true / false
+    deactivate AV
+
+    alt false: l'utente annulla
+
+        note over C, A
+          Il gestore non viene invocato
+          e l'archivio resta invariato.
+        end note
+
+    else true: l'utente conferma
+
+        C -> G : elimina(aula)
+        activate G
+        G -> CP : getPrenotazioniNonConcluse(aula)
+        activate CP
+        CP --> G : nonConcluse (vuota)
+        deactivate CP
+        note right of G
+          elimina() ripete il controllo perché fa parte
+          del suo contratto: se la lista non fosse vuota
+          lancerebbe OperazioneNonConsentitaException
+          (messaggio, nonConcluse), che il controller
+          mostrerebbe con Avvisi.mostraErrore.
+        end note
+
+        G -> CP : filtraPerAula(aula)
+        activate CP
+        CP --> G : prenotazioniAula
+        deactivate CP
+
+        alt prenotazioniAula non vuota (tutte concluse)
+            G -> AU : setEliminata(true)
+            note right of AU
+              L'aula resta nell'archivio
+              per lo storico delle
+              prenotazioni concluse.
+            end note
+        else prenotazioniAula vuota
+            G -> A : rimuoviAula(aula)
+            note right of A
+              Il codice dell'aula
+              torna disponibile.
+            end note
+        end
+
+        G -> PS : salva(archivio)
+        activate PS
+        opt errore di salvataggio
+            PS --> G : throw PersistenzaException
+            alt l'aula era stata marcata come eliminata
+                G -> AU : setEliminata(false)
+            else l'aula era stata rimossa
+                G -> A : aggiungiAula(aula)
+            end
+            G --> C : throw PersistenzaException
+        end
+        deactivate PS
+        deactivate G
+
+        alt eliminazione riuscita
+
+            C -> C : aggiorna()
+            activate C
+            C -> G : getAule()
+            activate G
+            G --> C : aule non eliminate
+            deactivate G
+            C -> C : mostraAule(aule)
+            deactivate C
+            C -> C : svuotaForm()
+            note right of C
+              mostraAule e svuotaForm sono metodi
+              privati del controller: scrivono
+              direttamente nei componenti iniettati
+              (tblAule e i campi del form).
+            end note
+            C -> AV : mostraInfo("Aula eliminata")
+            activate AV
+            AV -> Utente : comunica l'esito positivo
+            deactivate AV
+
+        else PersistenzaException
+
+            C -> AV : mostraErrore(messaggio)
+            activate AV
+            AV -> Utente : comunica l'errore di salvataggio
+            deactivate AV
+
+        end
+    end
+end
+
+deactivate C
+deactivate V
+@enduml

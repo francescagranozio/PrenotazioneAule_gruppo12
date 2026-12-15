@@ -1,0 +1,52 @@
+@startuml
+title Diagramma dei package
+
+skinparam shadowing false
+skinparam packageStyle folder
+
+package app
+package gui
+package service
+package persistence
+package model
+
+note right of app
+  Avvio dell'applicazione JavaFX:
+  crea persistenza, service e GUI.
+end note
+
+note right of gui
+  Interfaccia JavaFX:
+  schermate FXML + controller.
+end note
+
+note right of service
+  Logica applicativa
+  ed eccezioni di dominio.
+end note
+
+note right of persistence
+  Salvataggio dell'archivio su file
+  (interfaccia Persistenza).
+end note
+
+note right of model
+  Dati del dominio.
+  Non dipende da nessun
+  altro package del progetto.
+end note
+
+app ..> gui
+app ..> service
+app ..> persistence
+app ..> model
+
+gui ..> service
+gui ...> persistence : <<use>>\nPersistenzaException
+gui ..> model
+
+service ..> persistence
+service ..> model
+
+persistence ..> model
+@enduml

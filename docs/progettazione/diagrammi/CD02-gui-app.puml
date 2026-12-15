@@ -1,0 +1,205 @@
+@startuml
+title Diagramma delle classi - package gui e app
+
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam shadowing false
+hide empty members
+hide <<fxml>> circle
+
+' =====================================================================
+package app {
+    class App {
+        + start(stage : Stage) : void
+        + {static} main(args : String[]) : void
+    }
+}
+
+class "javafx.application.Application" as Application
+
+' =====================================================================
+package gui {
+
+    ' ---------------------------------------------------- schermate FXML
+    class "FinestraPrincipaleView.fxml" as FxmlFinestra <<fxml>>
+    class "AuleView.fxml" as FxmlAule <<fxml>>
+    class "DocentiView.fxml" as FxmlDocenti <<fxml>>
+    class "PrenotazioniView.fxml" as FxmlPrenotazioni <<fxml>>
+    class "DisponibilitaView.fxml" as FxmlDisponibilita <<fxml>>
+    class "FormPrenotazioneView.fxml" as FxmlForm <<fxml>>
+
+    ' ------------------------------------------------------- controller
+    class FinestraPrincipaleController {
+        - «FXML» tabPane : TabPane
+        - «FXML» initialize() : void
+        + inizializza(gestoreAule : GestoreAule, gestoreDocenti : GestoreDocenti, gestorePrenotazioni : GestorePrenotazioni, consultazione : ConsultazionePrenotazioni, orologio : Clock) : void
+        - aggiornaScheda(scheda : Tab) : void
+    }
+
+    class AuleController {
+        - «FXML» cmbCriterio : ComboBox<Criterio>
+        - «FXML» tblAule : TableView<Aula>
+        - «FXML» btnModifica : Button
+        - «FXML» btnElimina : Button
+        + inizializza(gestore : GestoreAule, consultazione : ConsultazionePrenotazioni) : void
+        - «FXML» initialize() : void
+        + aggiorna() : void
+        - «FXML» cercaAule() : void
+        - «FXML» mostraTutte() : void
+        - «FXML» inserisciAula() : void
+        - «FXML» modificaAula() : void
+        - «FXML» eliminaAula() : void
+        - «FXML» annulla() : void
+        - mostraAule(aule : List<Aula>) : void
+        - svuotaForm() : void
+    }
+
+    enum "AuleController.Criterio" as CriterioAule {
+        NOME
+        CODICE
+        CAPIENZA_MINIMA
+    }
+
+    class DocentiController {
+        - «FXML» cmbCriterio : ComboBox<Criterio>
+        - «FXML» tblDocenti : TableView<Docente>
+        - «FXML» btnModifica : Button
+        - «FXML» btnElimina : Button
+        + inizializza(gestore : GestoreDocenti, consultazione : ConsultazionePrenotazioni) : void
+        - «FXML» initialize() : void
+        + aggiorna() : void
+        - «FXML» cercaDocenti() : void
+        - «FXML» mostraTutti() : void
+        - «FXML» inserisciDocente() : void
+        - «FXML» modificaDocente() : void
+        - «FXML» eliminaDocente() : void
+        - «FXML» annulla() : void
+        - mostraDocenti(docenti : List<Docente>) : void
+        - svuotaForm() : void
+    }
+
+    enum "DocentiController.Criterio" as CriterioDocenti {
+        COGNOME
+        EMAIL
+    }
+
+    class PrenotazioniController {
+        - «FXML» cmbFiltroAula : ComboBox<Aula>
+        - «FXML» cmbFiltroDocente : ComboBox<Docente>
+        - «FXML» tblPrenotazioni : TableView<Prenotazione>
+        - «FXML» btnCancellaSingola : Button
+        - «FXML» btnCancellaSerie : Button
+        - orologio : Clock
+        - adesso : LocalDateTime
+        + inizializza(consultazione : ConsultazionePrenotazioni, gestore : GestorePrenotazioni, formController : FormPrenotazioneController, orologio : Clock) : void
+        - «FXML» initialize() : void
+        + aggiorna() : void
+        - «FXML» filtraPerAula() : void
+        - «FXML» filtraPerDocente() : void
+        - «FXML» rimuoviFiltri() : void
+        - «FXML» nuovaPrenotazione() : void
+        - «FXML» cancellaPrenotazione() : void
+        - «FXML» cancellaSerie() : void
+        - mostraPrenotazioni(prenotazioni : List<Prenotazione>) : void
+        - mostraFiltroApplicato(descrizione : String) : void
+    }
+
+    class DisponibilitaController {
+        - «FXML» dpData : DatePicker
+        - «FXML» tblAuleDisponibili : TableView<Aula>
+        - «FXML» btnCerca : Button
+        - «FXML» btnPrenota : Button
+        + inizializza(consultazione : ConsultazionePrenotazioni, formController : FormPrenotazioneController) : void
+        - «FXML» initialize() : void
+        - «FXML» cercaAuleDisponibili() : void
+        - «FXML» prenotaAulaSelezionata() : void
+        - mostraAule(aule : List<Aula>) : void
+    }
+
+    class FormPrenotazioneController {
+        - «FXML» root : VBox
+        - «FXML» chkRicorrente : CheckBox
+        - «FXML» dpDataTermine : DatePicker
+        - «FXML» btnConferma : Button
+        - finestra : Stage
+        - prenotazioneInserita : boolean
+        + inizializza(gestore : GestorePrenotazioni, gestoreAule : GestoreAule, gestoreDocenti : GestoreDocenti) : void
+        - «FXML» initialize() : void
+        + apri(aulaPreselezionata : Aula) : boolean
+        - «FXML» confermaPrenotazione() : void
+        - «FXML» annulla() : void
+        - svuota() : void
+    }
+
+    class Avvisi {
+        - Avvisi()
+        + {static} mostraErrore(messaggio : String) : void
+        + {static} mostraInfo(messaggio : String) : void
+        + {static} chiediConferma(messaggio : String) : boolean
+        + {static} mostraErrore(messaggio : String, prenotazioni : List<Prenotazione>) : void
+        + {static} chiediConferma(messaggio : String, prenotazioni : List<Prenotazione>) : boolean
+        ~ {static} descrivi(p : Prenotazione) : String
+    }
+}
+
+' =====================================================================
+package service {
+    class GestoreAule
+    class GestoreDocenti
+    class GestorePrenotazioni
+    class ConsultazionePrenotazioni
+}
+
+' ------------------------------------------------------------ app
+App --|> Application
+App ..> FxmlFinestra : <<load>>
+App ..> FinestraPrincipaleController : inizializza(...)
+
+' ------------------------------------------------ FXML -> controller
+FxmlFinestra ..> FinestraPrincipaleController : fx:controller
+FxmlAule ..> AuleController : fx:controller
+FxmlDocenti ..> DocentiController : fx:controller
+FxmlPrenotazioni ..> PrenotazioniController : fx:controller
+FxmlDisponibilita ..> DisponibilitaController : fx:controller
+FxmlForm ..> FormPrenotazioneController : fx:controller
+
+FxmlFinestra ..> FxmlAule : fx:include
+FxmlFinestra ..> FxmlDocenti : fx:include
+FxmlFinestra ..> FxmlPrenotazioni : fx:include
+FxmlFinestra ..> FxmlDisponibilita : fx:include
+
+' ------------------------------------------- controller -> controller
+FinestraPrincipaleController --> "1" AuleController : auleController
+FinestraPrincipaleController --> "1" DocentiController : docentiController
+FinestraPrincipaleController --> "1" PrenotazioniController : prenotazioniController
+FinestraPrincipaleController --> "1" DisponibilitaController : disponibilitaController
+FinestraPrincipaleController ..> FxmlForm : <<load>>
+
+PrenotazioniController --> "1" FormPrenotazioneController : formController
+DisponibilitaController --> "1" FormPrenotazioneController : formController
+
+AuleController +-- CriterioAule
+DocentiController +-- CriterioDocenti
+
+' ---------------------------------------------- controller -> service
+AuleController --> "1" GestoreAule : gestore
+AuleController --> "1" ConsultazionePrenotazioni : consultazione
+DocentiController --> "1" GestoreDocenti : gestore
+DocentiController --> "1" ConsultazionePrenotazioni : consultazione
+PrenotazioniController --> "1" ConsultazionePrenotazioni : consultazione
+PrenotazioniController --> "1" GestorePrenotazioni : gestore
+DisponibilitaController --> "1" ConsultazionePrenotazioni : consultazione
+FormPrenotazioneController --> "1" GestorePrenotazioni : gestore
+FormPrenotazioneController --> "1" GestoreAule : gestoreAule
+FormPrenotazioneController --> "1" GestoreDocenti : gestoreDocenti
+
+note as N1
+  «fxml»: file FXML che descrive i componenti
+  di una schermata; non è una classe Java.
+  «FXML»: campo o metodo annotato con @FXML.
+  Dei componenti iniettati sono riportati solo
+  quelli più significativi.
+  Tutti i controller usano Avvisi per i messaggi
+  all'utente (dipendenze omesse).
+end note
+@enduml
