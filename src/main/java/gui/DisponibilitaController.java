@@ -5,11 +5,11 @@
 package gui;
 
 import java.time.LocalTime;
-import java.time.format.DateTimeParseException;
 import java.util.List;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
@@ -27,7 +27,7 @@ import service.GestoreAule;
 public class DisponibilitaController {
     
     private static final String ERRORE_ORARI
-            = "Ora di inizio e ora di fine vanno scritte nel formato hh:mm, ad esempio 09:30.";
+            = "Seleziona un'ora di inizio e un'ora di fine valide.";
     private static final String ERRORE_CAPIENZA_MINIMA = "La capienza minima deve essere un numero intero positivo.";
     private static final String ERRORE_AULA_NON_DISPONIBILE
             = "L'aula selezionata non è più disponibile. La ricerca è stata aggiornata.";
@@ -36,9 +36,13 @@ public class DisponibilitaController {
     @FXML
     private DatePicker dpData;                     ///< data della ricerca
     @FXML
-    private TextField tfdOraInizio;                ///< ora di inizio (hh:mm)
+    private ComboBox<String> cmbOraInizio;         ///< ora di inizio (hh)
     @FXML
-    private TextField tfdOraFine;                  ///< ora di fine (hh:mm)
+    private ComboBox<String> cmbMinutiInizio;      ///< minuti di inizio (mm)
+    @FXML
+    private ComboBox<String> cmbOraFine;           ///< ora di fine (hh)
+    @FXML
+    private ComboBox<String> cmbMinutiFine;        ///< minuti di fine (mm)
     @FXML
     private TextField tfdCapienzaMinima;           ///< capienza minima, facoltativa
     @FXML
@@ -90,6 +94,17 @@ public class DisponibilitaController {
      */
     @FXML
     private void initialize() {
+        List<String> ore = SelettoreOrario.ore();
+        List<String> minuti = SelettoreOrario.minuti();
+        cmbOraInizio.setItems(FXCollections.observableArrayList(ore));
+        cmbMinutiInizio.setItems(FXCollections.observableArrayList(minuti));
+        cmbOraFine.setItems(FXCollections.observableArrayList(ore));
+        cmbMinutiFine.setItems(FXCollections.observableArrayList(minuti));
+        SelettoreOrario.configura(cmbOraInizio);
+        SelettoreOrario.configura(cmbMinutiInizio);
+        SelettoreOrario.configura(cmbOraFine);
+        SelettoreOrario.configura(cmbMinutiFine);
+
         colCodice.setCellValueFactory(new PropertyValueFactory<>("codice"));
         colNome.setCellValueFactory(new PropertyValueFactory<>("nome"));
         colEdificio.setCellValueFactory(new PropertyValueFactory<>("edificio"));
@@ -97,16 +112,18 @@ public class DisponibilitaController {
         colCapienza.setCellValueFactory(new PropertyValueFactory<>("capienza"));
 
         btnCerca.disableProperty().bind(dpData.valueProperty().isNull()
-                .or(tfdOraInizio.textProperty().isEmpty())
-                .or(tfdOraFine.textProperty().isEmpty()));
+                .or(cmbOraInizio.valueProperty().isNull())
+                .or(cmbMinutiInizio.valueProperty().isNull())
+                .or(cmbOraFine.valueProperty().isNull())
+                .or(cmbMinutiFine.valueProperty().isNull()));
         btnPrenota.disableProperty().bind(tblAuleDisponibili.getSelectionModel().selectedItemProperty().isNull());
     }
 
     /**
      * @brief Cerca le aule libere con i criteri inseriti (SD04).
      *
-     * Converte gli orari dal formato hh:mm e, se non sono validi, lo segnala
-     * con Avvisi.mostraErrore. Usa
+     * Converte i valori selezionati nel formato hh:mm e, se non sono validi,
+     * lo segnala con Avvisi.mostraErrore. Usa
      * ConsultazionePrenotazioni.cercaAuleDisponibili con o senza capienza
      * minima, a seconda che il campo sia compilato. Se
      * ConsultazionePrenotazioni lancia DatiNonValidiException, mostra il
@@ -122,9 +139,11 @@ public class DisponibilitaController {
         LocalTime oraInizio;
         LocalTime oraFine;
         try {
-            oraInizio = LocalTime.parse(tfdOraInizio.getText().trim());
-            oraFine = LocalTime.parse(tfdOraFine.getText().trim());
-        } catch (DateTimeParseException e) {
+            oraInizio = LocalTime.of(Integer.parseInt(cmbOraInizio.getValue()),
+                    Integer.parseInt(cmbMinutiInizio.getValue()));
+            oraFine = LocalTime.of(Integer.parseInt(cmbOraFine.getValue()),
+                    Integer.parseInt(cmbMinutiFine.getValue()));
+        } catch (RuntimeException e) {
             Avvisi.mostraErrore(ERRORE_ORARI);
             return;
         }
@@ -177,8 +196,9 @@ public class DisponibilitaController {
      * premerà Cerca.
      */
     public void aggiorna() {
-        if (dpData.getValue() == null || tfdOraInizio.getText().trim().isEmpty()
-                || tfdOraFine.getText().trim().isEmpty()) {
+        if (dpData.getValue() == null || cmbOraInizio.getValue() == null
+                || cmbMinutiInizio.getValue() == null || cmbOraFine.getValue() == null
+                || cmbMinutiFine.getValue() == null) {
             mostraAule(FXCollections.observableArrayList());
             return;
         }

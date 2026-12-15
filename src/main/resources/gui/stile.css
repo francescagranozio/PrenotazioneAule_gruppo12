@@ -313,6 +313,48 @@
 .combo-box > .list-cell {
     -fx-padding: 6 10 6 12;
     -fx-text-fill: -testo;
+    -fx-text-overrun: clip;
+    -fx-alignment: center;
+}
+
+/* Il valore scelto deve restare leggibile anche nei selettori compatti dell'orario. */
+.combo-box-base > .list-cell {
+    -fx-text-fill: -testo;
+    -fx-text-overrun: clip;
+    -fx-alignment: center;
+}
+
+.combo-box-base > .list-cell .label {
+    -fx-text-fill: -testo;
+    -fx-alignment: center;
+}
+.selettore-orario {
+    -fx-min-width: 70;
+    -fx-pref-width: 70;
+    -fx-max-width: 70;
+}
+.selettore-orario-valore {
+    -fx-text-fill: -testo;
+    -fx-text-overrun: clip;
+    -fx-alignment: center;
+    -fx-padding: 0;
+}
+
+/* La voce selezionata nel menu dell'orario deve rimanere leggibile. */
+.combo-box-popup .list-view .list-cell:filled:selected,
+.combo-box-popup .list-view .list-cell:filled:selected:hover {
+    -fx-background-color: -selezione;
+    -fx-text-fill: -testo;
+}
+
+.combo-box-popup .list-view .list-cell:filled:selected .label,
+.combo-box-popup .list-view .list-cell:filled:selected:hover .label {
+    -fx-text-fill: -testo;
+}
+
+.combo-box-popup .list-view .list-cell:filled:hover {
+    -fx-background-color: -hover;
+    -fx-text-fill: -testo;
 }
 
 /* il campo di testo dentro il DatePicker non ha un bordo suo */

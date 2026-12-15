@@ -70,7 +70,9 @@
                <children>
                   <DatePicker fx:id="dpData" maxWidth="1.7976931348623157E308" promptText="gg/mm/aaaa" HBox.hgrow="ALWAYS" />
                   <Label text="ore" />
-                  <TextField fx:id="tfdOraInizio" prefWidth="90.0" promptText="hh:mm" />
+                <ComboBox fx:id="cmbOraInizio" prefWidth="70.0" />
+                  <Label text=":" />
+                <ComboBox fx:id="cmbMinutiInizio" prefWidth="70.0" />
                </children>
             </HBox>
 
@@ -79,7 +81,9 @@
                <children>
                   <DatePicker fx:id="dpDataFine" maxWidth="1.7976931348623157E308" promptText="gg/mm/aaaa" HBox.hgrow="ALWAYS" />
                   <Label text="ore" />
-                  <TextField fx:id="tfdOraFine" prefWidth="90.0" promptText="hh:mm" />
+                <ComboBox fx:id="cmbOraFine" prefWidth="70.0" />
+                  <Label text=":" />
+                <ComboBox fx:id="cmbMinutiFine" prefWidth="70.0" />
                </children>
             </HBox>
 

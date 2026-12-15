@@ -7,7 +7,6 @@ package gui;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
-import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.List;
 import javafx.collections.FXCollections;
@@ -49,7 +48,7 @@ public class FormPrenotazioneController {
     private static final String ERRORE_DATA = "Campo obbligatorio non compilato: data di inizio.";
     private static final String ERRORE_DATA_FINE = "Campo obbligatorio non compilato: data di fine.";
     private static final String ERRORE_ORARI
-            = "Ora di inizio e ora di fine sono obbligatorie e vanno scritte nel formato hh:mm, ad esempio 09:30.";
+            = "Seleziona un'ora di inizio e un'ora di fine valide.";
     private static final String ERRORE_SALVATAGGIO = "Salvataggio non riuscito, l'operazione è stata annullata.\n";
     private static final String CONFLITTO_AULA_E_DOCENTE = "Conflitto con l'aula e con il docente:";
     private static final String CONFLITTO_AULA = "Conflitto con l'aula:";
@@ -68,9 +67,13 @@ public class FormPrenotazioneController {
     @FXML
     private DatePicker dpData;                ///< data di inizio della prenotazione
     @FXML
-    private TextField tfdOraInizio;           ///< ora di inizio (hh:mm)
+    private ComboBox<String> cmbOraInizio;    ///< ora di inizio (hh)
     @FXML
-    private TextField tfdOraFine;             ///< ora di fine (hh:mm)
+    private ComboBox<String> cmbMinutiInizio; ///< minuti di inizio (mm)
+    @FXML
+    private ComboBox<String> cmbOraFine;      ///< ora di fine (hh)
+    @FXML
+    private ComboBox<String> cmbMinutiFine;   ///< minuti di fine (mm)
     @FXML
     private DatePicker dpDataFine;            ///< data di fine, di solito uguale a quella di inizio
     @FXML
@@ -121,6 +124,16 @@ public class FormPrenotazioneController {
     @FXML
     private void initialize() {
         cmbTipo.setItems(FXCollections.observableArrayList(TipoAttivita.values()));
+        List<String> ore = SelettoreOrario.ore();
+        List<String> minuti = SelettoreOrario.minuti();
+        cmbOraInizio.setItems(FXCollections.observableArrayList(ore));
+        cmbMinutiInizio.setItems(FXCollections.observableArrayList(minuti));
+        cmbOraFine.setItems(FXCollections.observableArrayList(ore));
+        cmbMinutiFine.setItems(FXCollections.observableArrayList(minuti));
+        SelettoreOrario.configura(cmbOraInizio);
+        SelettoreOrario.configura(cmbMinutiInizio);
+        SelettoreOrario.configura(cmbOraFine);
+        SelettoreOrario.configura(cmbMinutiFine);
         dpData.valueProperty().addListener((osservato, prima, data) -> {
             if (dpDataFine.getValue() == null || dpDataFine.getValue().equals(prima)) {
                 dpDataFine.setValue(data);
@@ -163,8 +176,8 @@ public class FormPrenotazioneController {
     /**
      * @brief Crea la prenotazione con i dati del form e la inoltra al gestore.
      *
-     * L'inizio è dato da dpData e tfdOraInizio, la fine da dpDataFine e
-     * tfdOraFine. Chiama inserisciSingola oppure inserisciRicorrente in base a
+     * L'inizio è dato da dpData e dai selettori dell'orario, la fine da dpDataFine
+     * e dai selettori dell'orario. Chiama inserisciSingola oppure inserisciRicorrente in base a
      * chkRicorrente. In caso di SovrapposizioneException mostra le prenotazioni
      * in conflitto indicando se il conflitto riguarda l'aula, il docente o
      * entrambi, usando getConflittiAula e getConflittiDocente, e lascia il form
@@ -185,9 +198,11 @@ public class FormPrenotazioneController {
             return;
         }
         try {
-            oraInizio = LocalTime.parse(tfdOraInizio.getText().trim());
-            oraFine = LocalTime.parse(tfdOraFine.getText().trim());
-        } catch (DateTimeParseException e) {
+            oraInizio = LocalTime.of(Integer.parseInt(cmbOraInizio.getValue()),
+                    Integer.parseInt(cmbMinutiInizio.getValue()));
+            oraFine = LocalTime.of(Integer.parseInt(cmbOraFine.getValue()),
+                    Integer.parseInt(cmbMinutiFine.getValue()));
+        } catch (RuntimeException e) {
             Avvisi.mostraErrore(ERRORE_ORARI);
             return;
         }
@@ -227,8 +242,10 @@ public class FormPrenotazioneController {
         cmbTipo.setValue(null);
         tfdDenominazione.clear();
         dpData.setValue(null);
-        tfdOraInizio.clear();
-        tfdOraFine.clear();
+        cmbOraInizio.setValue(null);
+        cmbMinutiInizio.setValue(null);
+        cmbOraFine.setValue(null);
+        cmbMinutiFine.setValue(null);
         dpDataFine.setValue(null);
         chkRicorrente.setSelected(false);
         dpDataTermine.setValue(null);
