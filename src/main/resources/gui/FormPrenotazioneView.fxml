@@ -17,7 +17,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.SVGPath?>
 
-<VBox fx:id="root" prefWidth="520.0" styleClass="form" stylesheets="@stile.css" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="gui.FormPrenotazioneController">
+<VBox fx:id="root" prefWidth="640.0" styleClass="form" stylesheets="@stile.css" xmlns="http://javafx.com/javafx/8.0.171" xmlns:fx="http://javafx.com/fxml/1" fx:controller="gui.FormPrenotazioneController">
    <children>
       <!-- Barra del titolo -->
       <HBox styleClass="form-barra">
@@ -38,7 +38,7 @@
       <!-- Campi -->
       <GridPane hgap="14.0" styleClass="form-corpo" vgap="10.0">
          <columnConstraints>
-            <ColumnConstraints hgrow="NEVER" minWidth="130.0" prefWidth="130.0" />
+            <ColumnConstraints hgrow="NEVER" minWidth="-Infinity" />
             <ColumnConstraints hgrow="ALWAYS" minWidth="10.0" prefWidth="320.0" />
          </columnConstraints>
          <rowConstraints>
@@ -50,21 +50,22 @@
             <RowConstraints vgrow="NEVER" />
             <RowConstraints vgrow="NEVER" />
             <RowConstraints vgrow="NEVER" />
+            <RowConstraints vgrow="NEVER" />
          </rowConstraints>
          <children>
-            <Label text="Aula:" />
+            <Label text="Aula *" />
             <ComboBox fx:id="cmbAula" maxWidth="1.7976931348623157E308" promptText="Scegli l'aula" GridPane.columnIndex="1" />
 
-            <Label text="Docente:" GridPane.rowIndex="1" />
+            <Label text="Docente responsabile *" GridPane.rowIndex="1" />
             <ComboBox fx:id="cmbDocente" maxWidth="1.7976931348623157E308" promptText="Scegli il docente" GridPane.columnIndex="1" GridPane.rowIndex="1" />
 
-            <Label text="Tipo attività:" GridPane.rowIndex="2" />
+            <Label text="Tipo di attività *" GridPane.rowIndex="2" />
             <ComboBox fx:id="cmbTipo" maxWidth="1.7976931348623157E308" promptText="Lezione, esame, ..." GridPane.columnIndex="1" GridPane.rowIndex="2" />
 
-            <Label text="Denominazione:" GridPane.rowIndex="3" />
+            <Label text="Denominazione dell'attività *" GridPane.rowIndex="3" />
             <TextField fx:id="tfdDenominazione" promptText="es. Ingegneria del Software" GridPane.columnIndex="1" GridPane.rowIndex="3" />
 
-            <Label text="Inizio:" GridPane.rowIndex="4" />
+            <Label text="Data e ora di inizio *" GridPane.rowIndex="4" />
             <HBox alignment="CENTER_LEFT" spacing="10.0" GridPane.columnIndex="1" GridPane.rowIndex="4">
                <children>
                   <DatePicker fx:id="dpData" maxWidth="1.7976931348623157E308" promptText="gg/mm/aaaa" HBox.hgrow="ALWAYS" />
@@ -73,7 +74,7 @@
                </children>
             </HBox>
 
-            <Label text="Fine:" GridPane.rowIndex="5" />
+            <Label text="Data e ora di fine *" GridPane.rowIndex="5" />
             <HBox alignment="CENTER_LEFT" spacing="10.0" GridPane.columnIndex="1" GridPane.rowIndex="5">
                <children>
                   <DatePicker fx:id="dpDataFine" maxWidth="1.7976931348623157E308" promptText="gg/mm/aaaa" HBox.hgrow="ALWAYS" />
@@ -91,8 +92,9 @@
                </GridPane.margin>
             </HBox>
 
-            <Label text="Fino al:" GridPane.rowIndex="7" />
+            <Label text="Data di termine *" GridPane.rowIndex="7" />
             <DatePicker fx:id="dpDataTermine" maxWidth="1.7976931348623157E308" promptText="gg/mm/aaaa" GridPane.columnIndex="1" GridPane.rowIndex="7" />
+            <Label styleClass="nota" text="* campo obbligatorio (la data di termine solo per le prenotazioni ricorrenti)" wrapText="true" GridPane.columnSpan="2" GridPane.rowIndex="8" />
          </children>
       </GridPane>
 

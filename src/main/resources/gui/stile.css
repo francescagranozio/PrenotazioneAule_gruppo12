@@ -151,7 +151,8 @@
 }
 
 /* testo informativo (es. il filtro applicato nelle prenotazioni) */
-.contenuto .label.nota {
+.contenuto .label.nota,
+.form .label.nota {
     -fx-text-fill: -testo-tenue;
     -fx-font-weight: normal;
     -fx-font-style: italic;

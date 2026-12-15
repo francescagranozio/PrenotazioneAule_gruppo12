@@ -68,16 +68,21 @@
             <RowConstraints vgrow="NEVER" />
          </rowConstraints>
          <children>
-            <Label text="Cognome:" />
+            <Label text="Cognome *" />
             <TextField fx:id="tfdCognome" promptText="es. Rossi" GridPane.columnIndex="1" />
-            <Label text="Nome:" GridPane.columnIndex="2">
+            <Label text="Nome *" GridPane.columnIndex="2">
                <GridPane.margin>
                   <Insets left="12.0" />
                </GridPane.margin>
             </Label>
             <TextField fx:id="tfdNome" promptText="es. Marco" GridPane.columnIndex="3" />
-            <Label text="E-mail:" GridPane.rowIndex="1" />
+            <Label text="Indirizzo e-mail istituzionale *" GridPane.rowIndex="1" />
             <TextField fx:id="tfdEmail" promptText="nome@unisa.it" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+            <Label styleClass="nota" text="* campo obbligatorio" GridPane.columnIndex="2" GridPane.columnSpan="2" GridPane.rowIndex="1">
+               <GridPane.margin>
+                  <Insets left="12.0" />
+               </GridPane.margin>
+            </Label>
          </children>
       </GridPane>
 

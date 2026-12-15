@@ -71,24 +71,29 @@
             <RowConstraints vgrow="NEVER" />
          </rowConstraints>
          <children>
-            <Label text="Codice:" />
+            <Label text="Codice identificativo *" />
             <TextField fx:id="tfdCodice" promptText="es. F003" GridPane.columnIndex="1" />
-            <Label text="Nome:" GridPane.columnIndex="2">
+            <Label text="Nome *" GridPane.columnIndex="2">
                <GridPane.margin>
                   <Insets left="12.0" />
                </GridPane.margin>
             </Label>
             <TextField fx:id="tfdNome" promptText="es. Aula F3" GridPane.columnIndex="3" />
-            <Label text="Edificio:" GridPane.rowIndex="1" />
+            <Label text="Edificio *" GridPane.rowIndex="1" />
             <TextField fx:id="tfdEdificio" promptText="es. Edificio F" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-            <Label text="Piano:" GridPane.columnIndex="2" GridPane.rowIndex="1">
+            <Label text="Piano *" GridPane.columnIndex="2" GridPane.rowIndex="1">
                <GridPane.margin>
                   <Insets left="12.0" />
                </GridPane.margin>
             </Label>
             <TextField fx:id="tfdPiano" promptText="es. 1" GridPane.columnIndex="3" GridPane.rowIndex="1" />
-            <Label text="Capienza:" GridPane.rowIndex="2" />
+            <Label text="Capienza *" GridPane.rowIndex="2" />
             <TextField fx:id="tfdCapienza" promptText="numero di posti" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+            <Label styleClass="nota" text="* campo obbligatorio" GridPane.columnIndex="2" GridPane.columnSpan="2" GridPane.rowIndex="2">
+               <GridPane.margin>
+                  <Insets left="12.0" />
+               </GridPane.margin>
+            </Label>
          </children>
       </GridPane>
 
