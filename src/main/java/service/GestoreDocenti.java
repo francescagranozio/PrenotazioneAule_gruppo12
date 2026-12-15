@@ -29,7 +29,7 @@ public class GestoreDocenti {
             + "almeno un carattere prima della '@', almeno un carattere tra la '@' e l'ultimo punto "
             + "e almeno due lettere dopo l'ultimo punto.";
     private static final String ERRORE_VALORE_RICERCA = "Inserire il valore da cercare.";
-    private static final String ERRORE_EMAIL_DUPLICATA = "Esiste già un docente, anche eliminato, con l'e-mail ";
+    private static final String ERRORE_EMAIL_DUPLICATA = "Esiste già un docente con l'e-mail ";
     private static final String ERRORE_ELIMINAZIONE
             = "Il docente non può essere eliminato perché ha prenotazioni future o in corso.";
     

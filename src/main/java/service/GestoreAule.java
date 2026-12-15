@@ -29,7 +29,7 @@ public class GestoreAule {
     private static final String ERRORE_CAPIENZA = "La capienza deve essere un numero intero positivo.";
     private static final String ERRORE_CAPIENZA_MINIMA = "La capienza minima deve essere un numero intero positivo.";
     private static final String ERRORE_VALORE_RICERCA = "Inserire il valore da cercare.";
-    private static final String ERRORE_CODICE_DUPLICATO = "Esiste già un'aula, anche eliminata, con il codice ";
+    private static final String ERRORE_CODICE_DUPLICATO = "Esiste già un'aula con il codice ";
     private static final String ERRORE_ELIMINAZIONE = "L'aula non può essere eliminata perché ha prenotazioni future o in corso.";
 
     private final Archivio archivio;
