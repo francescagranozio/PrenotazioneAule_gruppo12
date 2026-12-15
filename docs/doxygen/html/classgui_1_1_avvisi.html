@@ -145,6 +145,8 @@ static final String&#160;</td><td class="memItemRight"><b>TITOLO_ERRORE</b> = &q
 static final String&#160;</td><td class="memItemRight"><b>TITOLO_INFO</b> = &quot;Informazione&quot;</td></tr>
 <tr class="memitem:adf43d3028ddd68a606fc0cb0e7929741" id="r_adf43d3028ddd68a606fc0cb0e7929741"><td class="memItemLeft"><a id="adf43d3028ddd68a606fc0cb0e7929741" name="adf43d3028ddd68a606fc0cb0e7929741"></a>
 static final String&#160;</td><td class="memItemRight"><b>TITOLO_CONFERMA</b> = &quot;Conferma&quot;</td></tr>
+<tr class="memitem:a92a64f75eec575cd1267e7bfe81d3138" id="r_a92a64f75eec575cd1267e7bfe81d3138"><td class="memItemLeft">static final int&#160;</td><td class="memItemRight"><a class="el" href="#a92a64f75eec575cd1267e7bfe81d3138">RIGHE_MASSIME</a> = 15</td></tr>
+<tr class="memitem:a4775afb5e756c5610f0571faac1baaab" id="r_a4775afb5e756c5610f0571faac1baaab"><td class="memItemLeft">static final int&#160;</td><td class="memItemRight"><a class="el" href="#a4775afb5e756c5610f0571faac1baaab">CARATTERI_MASSIMI</a> = 800</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrizione dettagliata</h2>
 <div class="textblock"><p>Finestre di dialogo comuni a tutte le schede. </p>
@@ -256,7 +258,7 @@ static final String&#160;</td><td class="memItemRight"><b>TITOLO_CONFERMA</b> = 
 </div><div class="memdoc">
 
 <p>Crea una finestra di dialogo con il tipo, il titolo e il testo indicati. </p>
-<p>La finestra si adatta all'altezza del testo, così anche gli elenchi di prenotazioni sono mostrati per intero.</p>
+<p>Se il testo è breve la finestra si adatta alla sua altezza. Se supera RIGHE_MASSIME righe o CARATTERI_MASSIMI caratteri, ad esempio un lungo elenco di prenotazioni in conflitto o una riga con molte date, il testo viene mostrato in un'area di sola lettura con la barra di scorrimento: così la finestra non esce dallo schermo e i pulsanti restano sempre visibili, ma l'elenco è comunque completo.</p>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">tipo</td><td>il tipo di finestra </td></tr>
@@ -448,6 +450,53 @@ static final String&#160;</td><td class="memItemRight"><b>TITOLO_CONFERMA</b> = 
   </table>
   </dd>
 </dl>
+
+</div>
+</div>
+<a name="doc-variable-members" id="doc-variable-members"></a><h2 id="header-doc-variable-members" class="groupheader">Documentazione dei membri dato</h2>
+<a id="a4775afb5e756c5610f0571faac1baaab" name="a4775afb5e756c5610f0571faac1baaab"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4775afb5e756c5610f0571faac1baaab">&#9670;&#160;</a></span>CARATTERI_MASSIMI</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">final int gui.Avvisi.CARATTERI_MASSIMI = 800</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Oltre questa lunghezza il testo viene mostrato in un'area con barra di scorrimento. </p>
+
+</div>
+</div>
+<a id="a92a64f75eec575cd1267e7bfe81d3138" name="a92a64f75eec575cd1267e7bfe81d3138"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a92a64f75eec575cd1267e7bfe81d3138">&#9670;&#160;</a></span>RIGHE_MASSIME</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">final int gui.Avvisi.RIGHE_MASSIME = 15</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel static">static</span><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Oltre questo numero di righe il testo viene mostrato in un'area con barra di scorrimento. </p>
 
 </div>
 </div>

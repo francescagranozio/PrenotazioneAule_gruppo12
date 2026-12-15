@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['aggiorna_0',['aggiorna',['../classgui_1_1_aule_controller.html#a69d656b4e2c51b4209283fab24cc688f',1,'gui.AuleController.aggiorna()'],['../classgui_1_1_docenti_controller.html#aa994f4e5d8592127604b23fd7da0be9f',1,'gui.DocentiController.aggiorna()'],['../classgui_1_1_prenotazioni_controller.html#a08c9c1c2069b9dbc37cf1aa9dfc83f5a',1,'gui.PrenotazioniController.aggiorna()']]],
+  ['aggiorna_0',['aggiorna',['../classgui_1_1_aule_controller.html#a69d656b4e2c51b4209283fab24cc688f',1,'gui.AuleController.aggiorna()'],['../classgui_1_1_disponibilita_controller.html#a144fb1d824d0e1e1d3e94e2cca9ef8e6',1,'gui.DisponibilitaController.aggiorna()'],['../classgui_1_1_docenti_controller.html#aa994f4e5d8592127604b23fd7da0be9f',1,'gui.DocentiController.aggiorna()'],['../classgui_1_1_prenotazioni_controller.html#a08c9c1c2069b9dbc37cf1aa9dfc83f5a',1,'gui.PrenotazioniController.aggiorna()']]],
   ['aggiornascheda_1',['aggiornaScheda',['../classgui_1_1_finestra_principale_controller.html#a7b9d7d0ee4c13d6a2e03837fd4df2b49',1,'gui::FinestraPrincipaleController']]],
   ['aggiungi_2',['aggiungi',['../classservice_1_1_gestore_aule.html#ac3e92d18befc01ea8db073cf92d0ad71',1,'service.GestoreAule.aggiungi()'],['../classservice_1_1_gestore_docenti.html#ad54b67544747bdad7ae4e58381b676f8',1,'service.GestoreDocenti.aggiungi()']]],
   ['aggiungiaula_3',['aggiungiAula',['../classmodel_1_1_archivio.html#aa53e53d53d4414bf39e3abeaf4cc0758',1,'model::Archivio']]],

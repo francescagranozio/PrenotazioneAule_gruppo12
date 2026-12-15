@@ -117,8 +117,10 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('classgui_1_1_d
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pub-methods" class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Membri pubblici</h2></td></tr>
-<tr class="memitem:ac60bff0808fc3b3cea70df177afb16b9" id="r_ac60bff0808fc3b3cea70df177afb16b9"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ac60bff0808fc3b3cea70df177afb16b9">inizializza</a> (<a class="el" href="classservice_1_1_consultazione_prenotazioni.html">ConsultazionePrenotazioni</a> consultazione, <a class="el" href="classgui_1_1_form_prenotazione_controller.html">FormPrenotazioneController</a> formController)</td></tr>
-<tr class="memdesc:ac60bff0808fc3b3cea70df177afb16b9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Riceve il servizio di consultazione e il form di inserimento.  <br /></td></tr>
+<tr class="memitem:a046b55867663b8f4a509384cb3cb5b56" id="r_a046b55867663b8f4a509384cb3cb5b56"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a046b55867663b8f4a509384cb3cb5b56">inizializza</a> (<a class="el" href="classservice_1_1_gestore_aule.html">GestoreAule</a> gestoreAule, <a class="el" href="classservice_1_1_consultazione_prenotazioni.html">ConsultazionePrenotazioni</a> consultazione, <a class="el" href="classgui_1_1_form_prenotazione_controller.html">FormPrenotazioneController</a> formController)</td></tr>
+<tr class="memdesc:a046b55867663b8f4a509384cb3cb5b56"><td class="mdescLeft">&#160;</td><td class="mdescRight">Riceve il servizio di consultazione e il form di inserimento.  <br /></td></tr>
+<tr class="memitem:a144fb1d824d0e1e1d3e94e2cca9ef8e6" id="r_a144fb1d824d0e1e1d3e94e2cca9ef8e6"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a144fb1d824d0e1e1d3e94e2cca9ef8e6">aggiorna</a> ()</td></tr>
+<tr class="memdesc:a144fb1d824d0e1e1d3e94e2cca9ef8e6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Aggiorna i risultati usando i criteri correnti.  <br /></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-pri-methods" class="groupheader"><a id="pri-methods" name="pri-methods"></a>
 Membri privati</h2></td></tr>
@@ -126,6 +128,7 @@ Membri privati</h2></td></tr>
 <tr class="memdesc:a820ef72fbdeb6771d0d53be6dc266712"><td class="mdescLeft">&#160;</td><td class="mdescRight">Configura la schermata dopo l'iniezione dei componenti.  <br /></td></tr>
 <tr class="memitem:a6571dc157d5028012aa61a4650bcadb2" id="r_a6571dc157d5028012aa61a4650bcadb2"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a6571dc157d5028012aa61a4650bcadb2">cercaAuleDisponibili</a> ()</td></tr>
 <tr class="memdesc:a6571dc157d5028012aa61a4650bcadb2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cerca le aule libere con i criteri inseriti (SD04).  <br /></td></tr>
+<tr class="memitem:ac62c933f0176ff07fc20f0060e1f3c97" id="r_ac62c933f0176ff07fc20f0060e1f3c97"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#ac62c933f0176ff07fc20f0060e1f3c97">cercaAuleDisponibili</a> (boolean avvisaSeVuota)</td></tr>
 <tr class="memitem:a82f3fdf8445d7eb1b29a1469f73b7528" id="r_a82f3fdf8445d7eb1b29a1469f73b7528"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a82f3fdf8445d7eb1b29a1469f73b7528">prenotaAulaSelezionata</a> ()</td></tr>
 <tr class="memdesc:a82f3fdf8445d7eb1b29a1469f73b7528"><td class="mdescLeft">&#160;</td><td class="mdescRight">Apre il form di inserimento con l'aula selezionata già scelta.  <br /></td></tr>
 <tr class="memitem:a866dcfd2daa4c908c597a875b51adc57" id="r_a866dcfd2daa4c908c597a875b51adc57"><td class="memItemLeft">void&#160;</td><td class="memItemRight"><a class="el" href="#a866dcfd2daa4c908c597a875b51adc57">mostraAule</a> (List&lt; <a class="el" href="classmodel_1_1_aula.html">Aula</a> &gt; aule)</td></tr>
@@ -136,12 +139,18 @@ Attributi privati</h2></td></tr>
 <tr class="memitem:a903c0da77dcaa38c5ac3f340fb65846a" id="r_a903c0da77dcaa38c5ac3f340fb65846a"><td class="memItemLeft"><a id="a903c0da77dcaa38c5ac3f340fb65846a" name="a903c0da77dcaa38c5ac3f340fb65846a"></a>
 DatePicker&#160;</td><td class="memItemRight"><b>dpData</b></td></tr>
 <tr class="memdesc:a903c0da77dcaa38c5ac3f340fb65846a"><td class="mdescLeft">&#160;</td><td class="mdescRight">data della ricerca <br /></td></tr>
-<tr class="memitem:a3ce7405f2d770e6d4230084d9facbee5" id="r_a3ce7405f2d770e6d4230084d9facbee5"><td class="memItemLeft"><a id="a3ce7405f2d770e6d4230084d9facbee5" name="a3ce7405f2d770e6d4230084d9facbee5"></a>
-TextField&#160;</td><td class="memItemRight"><b>tfdOraInizio</b></td></tr>
-<tr class="memdesc:a3ce7405f2d770e6d4230084d9facbee5"><td class="mdescLeft">&#160;</td><td class="mdescRight">ora di inizio (hh:mm) <br /></td></tr>
-<tr class="memitem:ae8ed1731effb517f5987284ff05c0402" id="r_ae8ed1731effb517f5987284ff05c0402"><td class="memItemLeft"><a id="ae8ed1731effb517f5987284ff05c0402" name="ae8ed1731effb517f5987284ff05c0402"></a>
-TextField&#160;</td><td class="memItemRight"><b>tfdOraFine</b></td></tr>
-<tr class="memdesc:ae8ed1731effb517f5987284ff05c0402"><td class="mdescLeft">&#160;</td><td class="mdescRight">ora di fine (hh:mm) <br /></td></tr>
+<tr class="memitem:a7403e6c7957b9e2e5818d35490526bec" id="r_a7403e6c7957b9e2e5818d35490526bec"><td class="memItemLeft"><a id="a7403e6c7957b9e2e5818d35490526bec" name="a7403e6c7957b9e2e5818d35490526bec"></a>
+ComboBox&lt; String &gt;&#160;</td><td class="memItemRight"><b>cmbOraInizio</b></td></tr>
+<tr class="memdesc:a7403e6c7957b9e2e5818d35490526bec"><td class="mdescLeft">&#160;</td><td class="mdescRight">ora di inizio (hh) <br /></td></tr>
+<tr class="memitem:aca6774289242263375f2848a52a5c4c7" id="r_aca6774289242263375f2848a52a5c4c7"><td class="memItemLeft"><a id="aca6774289242263375f2848a52a5c4c7" name="aca6774289242263375f2848a52a5c4c7"></a>
+ComboBox&lt; String &gt;&#160;</td><td class="memItemRight"><b>cmbMinutiInizio</b></td></tr>
+<tr class="memdesc:aca6774289242263375f2848a52a5c4c7"><td class="mdescLeft">&#160;</td><td class="mdescRight">minuti di inizio (mm) <br /></td></tr>
+<tr class="memitem:aaffb8b0d3db37bb860ca33e109638a09" id="r_aaffb8b0d3db37bb860ca33e109638a09"><td class="memItemLeft"><a id="aaffb8b0d3db37bb860ca33e109638a09" name="aaffb8b0d3db37bb860ca33e109638a09"></a>
+ComboBox&lt; String &gt;&#160;</td><td class="memItemRight"><b>cmbOraFine</b></td></tr>
+<tr class="memdesc:aaffb8b0d3db37bb860ca33e109638a09"><td class="mdescLeft">&#160;</td><td class="mdescRight">ora di fine (hh) <br /></td></tr>
+<tr class="memitem:a3ed7a6b5a7098d48189b4986eeb8b01d" id="r_a3ed7a6b5a7098d48189b4986eeb8b01d"><td class="memItemLeft"><a id="a3ed7a6b5a7098d48189b4986eeb8b01d" name="a3ed7a6b5a7098d48189b4986eeb8b01d"></a>
+ComboBox&lt; String &gt;&#160;</td><td class="memItemRight"><b>cmbMinutiFine</b></td></tr>
+<tr class="memdesc:a3ed7a6b5a7098d48189b4986eeb8b01d"><td class="mdescLeft">&#160;</td><td class="mdescRight">minuti di fine (mm) <br /></td></tr>
 <tr class="memitem:a6bf9a08bdfcdd707d1b79e82ad5964f6" id="r_a6bf9a08bdfcdd707d1b79e82ad5964f6"><td class="memItemLeft"><a id="a6bf9a08bdfcdd707d1b79e82ad5964f6" name="a6bf9a08bdfcdd707d1b79e82ad5964f6"></a>
 TextField&#160;</td><td class="memItemRight"><b>tfdCapienzaMinima</b></td></tr>
 <tr class="memdesc:a6bf9a08bdfcdd707d1b79e82ad5964f6"><td class="mdescLeft">&#160;</td><td class="mdescRight">capienza minima, facoltativa <br /></td></tr>
@@ -169,6 +178,9 @@ Button&#160;</td><td class="memItemRight"><b>btnCerca</b></td></tr>
 <tr class="memitem:a30f8c9dab4ae6e86e303ea28f3ec174c" id="r_a30f8c9dab4ae6e86e303ea28f3ec174c"><td class="memItemLeft"><a id="a30f8c9dab4ae6e86e303ea28f3ec174c" name="a30f8c9dab4ae6e86e303ea28f3ec174c"></a>
 Button&#160;</td><td class="memItemRight"><b>btnPrenota</b></td></tr>
 <tr class="memdesc:a30f8c9dab4ae6e86e303ea28f3ec174c"><td class="mdescLeft">&#160;</td><td class="mdescRight">pulsante Prenota <br /></td></tr>
+<tr class="memitem:a81cc2f2abc6fd251f1adeec0db012330" id="r_a81cc2f2abc6fd251f1adeec0db012330"><td class="memItemLeft"><a id="a81cc2f2abc6fd251f1adeec0db012330" name="a81cc2f2abc6fd251f1adeec0db012330"></a>
+<a class="el" href="classservice_1_1_gestore_aule.html">GestoreAule</a>&#160;</td><td class="memItemRight"><b>gestoreAule</b></td></tr>
+<tr class="memdesc:a81cc2f2abc6fd251f1adeec0db012330"><td class="mdescLeft">&#160;</td><td class="mdescRight">archivio corrente delle aule <br /></td></tr>
 <tr class="memitem:a5cbc338e24ae8791a9a4f08ea7ccbcb8" id="r_a5cbc338e24ae8791a9a4f08ea7ccbcb8"><td class="memItemLeft"><a id="a5cbc338e24ae8791a9a4f08ea7ccbcb8" name="a5cbc338e24ae8791a9a4f08ea7ccbcb8"></a>
 <a class="el" href="classservice_1_1_consultazione_prenotazioni.html">ConsultazionePrenotazioni</a>&#160;</td><td class="memItemRight"><b>consultazione</b></td></tr>
 <tr class="memdesc:a5cbc338e24ae8791a9a4f08ea7ccbcb8"><td class="mdescLeft">&#160;</td><td class="mdescRight">consultazione delle prenotazioni <br /></td></tr>
@@ -179,17 +191,39 @@ Button&#160;</td><td class="memItemRight"><b>btnPrenota</b></td></tr>
 <tr class="heading"><td colspan="2"><h2 id="header-pri-static-attribs" class="groupheader"><a id="pri-static-attribs" name="pri-static-attribs"></a>
 Attributi privati statici</h2></td></tr>
 <tr class="memitem:ac4aef1f07a573d3cf6f4dbd8226aae5f" id="r_ac4aef1f07a573d3cf6f4dbd8226aae5f"><td class="memItemLeft"><a id="ac4aef1f07a573d3cf6f4dbd8226aae5f" name="ac4aef1f07a573d3cf6f4dbd8226aae5f"></a>
-static final String&#160;</td><td class="memItemRight"><b>ERRORE_ORARI</b> = &quot;Ora di inizio e ora di fine vanno scritte nel formato hh:mm, ad esempio 09:30.&quot;</td></tr>
+static final String&#160;</td><td class="memItemRight"><b>ERRORE_ORARI</b> = &quot;Seleziona un'ora di inizio e un'ora di fine valide.&quot;</td></tr>
 <tr class="memitem:aa76c7c80c65665129a28b3751d52696f" id="r_aa76c7c80c65665129a28b3751d52696f"><td class="memItemLeft"><a id="aa76c7c80c65665129a28b3751d52696f" name="aa76c7c80c65665129a28b3751d52696f"></a>
 static final String&#160;</td><td class="memItemRight"><b>ERRORE_CAPIENZA_MINIMA</b> = &quot;La capienza minima deve essere un numero intero positivo.&quot;</td></tr>
+<tr class="memitem:a2e054e32c7fb439902c37cac8f798c18" id="r_a2e054e32c7fb439902c37cac8f798c18"><td class="memItemLeft"><a id="a2e054e32c7fb439902c37cac8f798c18" name="a2e054e32c7fb439902c37cac8f798c18"></a>
+static final String&#160;</td><td class="memItemRight"><b>ERRORE_AULA_NON_DISPONIBILE</b> = &quot;L'aula selezionata non è più disponibile. La ricerca è stata aggiornata.&quot;</td></tr>
 <tr class="memitem:a32627dbc70103039d587b614f95e69a7" id="r_a32627dbc70103039d587b614f95e69a7"><td class="memItemLeft"><a id="a32627dbc70103039d587b614f95e69a7" name="a32627dbc70103039d587b614f95e69a7"></a>
 static final String&#160;</td><td class="memItemRight"><b>NESSUN_RISULTATO</b> = &quot;Nessuna aula è disponibile con i criteri indicati.&quot;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 id="header-details" class="groupheader">Descrizione dettagliata</h2>
 <div class="textblock"><p>Controller della schermata DisponibilitaView.fxml: gestisce la ricerca delle aule disponibili e la prenotazione dell'aula scelta tra i risultati. </p>
 </div><a name="doc-func-members" id="doc-func-members"></a><h2 id="header-doc-func-members" class="groupheader">Documentazione delle funzioni membro</h2>
+<a id="a144fb1d824d0e1e1d3e94e2cca9ef8e6" name="a144fb1d824d0e1e1d3e94e2cca9ef8e6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a144fb1d824d0e1e1d3e94e2cca9ef8e6">&#9670;&#160;</a></span>aggiorna()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void gui.DisponibilitaController.aggiorna </td>
+          <td>(</td>
+          <td class="paramname"><span class="paramname"><em></em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Aggiorna i risultati usando i criteri correnti. </p>
+<p>Se i criteri obbligatori non sono ancora compilati, svuota i risultati senza mostrare un errore: la ricerca verrà eseguita quando l'utente premerà Cerca. </p>
+
+</div>
+</div>
 <a id="a6571dc157d5028012aa61a4650bcadb2" name="a6571dc157d5028012aa61a4650bcadb2"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6571dc157d5028012aa61a4650bcadb2">&#9670;&#160;</a></span>cercaAuleDisponibili()</h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a6571dc157d5028012aa61a4650bcadb2">&#9670;&#160;</a></span>cercaAuleDisponibili() <span class="overload">[1/2]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -212,7 +246,33 @@ static final String&#160;</td><td class="memItemRight"><b>NESSUN_RISULTATO</b> =
 </div><div class="memdoc">
 
 <p>Cerca le aule libere con i criteri inseriti (SD04). </p>
-<p>Converte gli orari dal formato hh:mm e, se non sono validi, lo segnala con <a class="el" href="classgui_1_1_avvisi.html#a8fcc7df752b6d8391f31c2c09b8c2024" title="Mostra un messaggio di errore e attende la chiusura.">Avvisi.mostraErrore</a>. Usa <a class="el" href="classservice_1_1_consultazione_prenotazioni.html#a7be9ea54455c919582594365da5962c2" title="Cerca le aule libere in una fascia oraria con una capienza minima.">ConsultazionePrenotazioni.cercaAuleDisponibili</a> con o senza capienza minima, a seconda che il campo sia compilato. Se <a class="el" href="classservice_1_1_consultazione_prenotazioni.html" title="Fornisce l&#39;elenco delle prenotazioni, i filtri per aula e per docente e la ricerca delle aule disponi...">ConsultazionePrenotazioni</a> lancia <a class="el" href="classservice_1_1_dati_non_validi_exception.html" title="Segnala che i dati inseriti dall&#39;utente non sono validi.">DatiNonValidiException</a>, mostra il messaggio all'utente tramite <a class="el" href="classgui_1_1_avvisi.html" title="Finestre di dialogo comuni a tutte le schede.">Avvisi</a>. </p>
+<p>Converte i valori selezionati nel formato hh:mm e, se non sono validi, lo segnala con <a class="el" href="classgui_1_1_avvisi.html#a8fcc7df752b6d8391f31c2c09b8c2024" title="Mostra un messaggio di errore e attende la chiusura.">Avvisi.mostraErrore</a>. Usa <a class="el" href="classservice_1_1_consultazione_prenotazioni.html#a7be9ea54455c919582594365da5962c2" title="Cerca le aule libere in una fascia oraria con una capienza minima.">ConsultazionePrenotazioni.cercaAuleDisponibili</a> con o senza capienza minima, a seconda che il campo sia compilato. Se <a class="el" href="classservice_1_1_consultazione_prenotazioni.html" title="Fornisce l&#39;elenco delle prenotazioni, i filtri per aula e per docente e la ricerca delle aule disponi...">ConsultazionePrenotazioni</a> lancia <a class="el" href="classservice_1_1_dati_non_validi_exception.html" title="Segnala che i dati inseriti dall&#39;utente non sono validi.">DatiNonValidiException</a>, mostra il messaggio all'utente tramite <a class="el" href="classgui_1_1_avvisi.html" title="Finestre di dialogo comuni a tutte le schede.">Avvisi</a>. </p>
+
+</div>
+</div>
+<a id="ac62c933f0176ff07fc20f0060e1f3c97" name="ac62c933f0176ff07fc20f0060e1f3c97"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac62c933f0176ff07fc20f0060e1f3c97">&#9670;&#160;</a></span>cercaAuleDisponibili() <span class="overload">[2/2]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">void gui.DisponibilitaController.cercaAuleDisponibili </td>
+          <td>(</td>
+          <td class="paramtype">boolean</td>          <td class="paramname"><span class="paramname"><em>avvisaSeVuota</em></span></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel private">private</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Esegue la ricerca indicando se deve essere mostrato l'avviso per lista vuota. </p>
 
 </div>
 </div>
@@ -244,8 +304,8 @@ static final String&#160;</td><td class="memItemRight"><b>NESSUN_RISULTATO</b> =
 
 </div>
 </div>
-<a id="ac60bff0808fc3b3cea70df177afb16b9" name="ac60bff0808fc3b3cea70df177afb16b9"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac60bff0808fc3b3cea70df177afb16b9">&#9670;&#160;</a></span>inizializza()</h2>
+<a id="a046b55867663b8f4a509384cb3cb5b56" name="a046b55867663b8f4a509384cb3cb5b56"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a046b55867663b8f4a509384cb3cb5b56">&#9670;&#160;</a></span>inizializza()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -253,6 +313,11 @@ static final String&#160;</td><td class="memItemRight"><b>NESSUN_RISULTATO</b> =
         <tr>
           <td class="memname">void gui.DisponibilitaController.inizializza </td>
           <td>(</td>
+          <td class="paramtype"><a class="el" href="classservice_1_1_gestore_aule.html">GestoreAule</a></td>          <td class="paramname"><span class="paramname"><em>gestoreAule</em></span>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
           <td class="paramtype"><a class="el" href="classservice_1_1_consultazione_prenotazioni.html">ConsultazionePrenotazioni</a></td>          <td class="paramname"><span class="paramname"><em>consultazione</em></span>, </td>
         </tr>
         <tr>
@@ -267,12 +332,13 @@ static final String&#160;</td><td class="memItemRight"><b>NESSUN_RISULTATO</b> =
 <p>Chiamato da <a class="el" href="classgui_1_1_finestra_principale_controller.html#a0f6eee3058ff8943aa3bf164bd9c1a0b" title="Passa i service ai controller delle schede e al form.">FinestraPrincipaleController.inizializza()</a>.</p>
 <dl class="params"><dt>Parametri</dt><dd>
   <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">gestoreAule</td><td>il gestore delle aule correnti </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">consultazione</td><td>il servizio di consultazione delle prenotazioni </td></tr>
     <tr><td class="paramdir">[in]</td><td class="paramname">formController</td><td>il controller del form di inserimento </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section pre"><dt>Precondizione</dt><dd>consultazione != null e formController != null </dd></dl>
+<dl class="section pre"><dt>Precondizione</dt><dd>nessun parametro è null </dd></dl>
 
 </div>
 </div>

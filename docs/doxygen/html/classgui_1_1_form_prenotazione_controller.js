@@ -12,6 +12,10 @@ var classgui_1_1_form_prenotazione_controller =
     [ "chkRicorrente", "classgui_1_1_form_prenotazione_controller.html#a4a179d637fc1b4e5ef9cbb587aaf895d", null ],
     [ "cmbAula", "classgui_1_1_form_prenotazione_controller.html#a09835e299fac9996b7bf89b72ce6a290", null ],
     [ "cmbDocente", "classgui_1_1_form_prenotazione_controller.html#a816e7c23e7993d1e479eabe1c7c9b532", null ],
+    [ "cmbMinutiFine", "classgui_1_1_form_prenotazione_controller.html#ac40d7537fb45eb92d3c24172a4ef856d", null ],
+    [ "cmbMinutiInizio", "classgui_1_1_form_prenotazione_controller.html#a83561c0e90c9da6286a455918a620f18", null ],
+    [ "cmbOraFine", "classgui_1_1_form_prenotazione_controller.html#ac4a78b2984c5a04357c1307f0c7c53f4", null ],
+    [ "cmbOraInizio", "classgui_1_1_form_prenotazione_controller.html#a4ea5aa00b931e7a5966c2126ec57195d", null ],
     [ "cmbTipo", "classgui_1_1_form_prenotazione_controller.html#a62be82e177d8a771c2137858efa28d2d", null ],
     [ "dpData", "classgui_1_1_form_prenotazione_controller.html#abdb6eff5c1f8b6bab51c826df1982343", null ],
     [ "dpDataFine", "classgui_1_1_form_prenotazione_controller.html#adc20cbdf8dd1e78cecfdc754a84ddffe", null ],
@@ -22,7 +26,5 @@ var classgui_1_1_form_prenotazione_controller =
     [ "gestoreDocenti", "classgui_1_1_form_prenotazione_controller.html#a7d0525059d99d913ecfdefcb4208a49b", null ],
     [ "prenotazioneInserita", "classgui_1_1_form_prenotazione_controller.html#a6d0cee48a41a416d5fdc40e6ca577c36", null ],
     [ "root", "classgui_1_1_form_prenotazione_controller.html#af46d568264eb776353237e193fb3d5b2", null ],
-    [ "tfdDenominazione", "classgui_1_1_form_prenotazione_controller.html#ae8313a1dbaa792aba2df4d418d7c4535", null ],
-    [ "tfdOraFine", "classgui_1_1_form_prenotazione_controller.html#ad99a91a7b44379c20e6d36be7e8c084b", null ],
-    [ "tfdOraInizio", "classgui_1_1_form_prenotazione_controller.html#ab69e920ea15c10e8fcf6df2db3de49bd", null ]
+    [ "tfdDenominazione", "classgui_1_1_form_prenotazione_controller.html#ae8313a1dbaa792aba2df4d418d7c4535", null ]
 ];

@@ -115,11 +115,11 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_disponibilita
 <p>Controller della scheda Aule disponibili.  
 <a href="#details">Continua...</a></p>
 <div class="textblock"><code>import java.time.LocalTime;</code><br />
-<code>import java.time.format.DateTimeParseException;</code><br />
 <code>import java.util.List;</code><br />
 <code>import javafx.collections.FXCollections;</code><br />
 <code>import javafx.fxml.FXML;</code><br />
 <code>import javafx.scene.control.Button;</code><br />
+<code>import javafx.scene.control.ComboBox;</code><br />
 <code>import javafx.scene.control.DatePicker;</code><br />
 <code>import javafx.scene.control.TableColumn;</code><br />
 <code>import javafx.scene.control.TableView;</code><br />
@@ -128,6 +128,7 @@ document.addEventListener('DOMContentLoaded',() => { initNavTree('_disponibilita
 <code>import model.Aula;</code><br />
 <code>import service.ConsultazionePrenotazioni;</code><br />
 <code>import service.DatiNonValidiException;</code><br />
+<code>import service.GestoreAule;</code><br />
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 id="header-nested-classes" class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Composti</h2></td></tr>

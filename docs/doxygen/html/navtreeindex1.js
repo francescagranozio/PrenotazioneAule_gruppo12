@@ -1,5 +1,12 @@
 var NAVTREEINDEX1 =
 {
+"classmodel_1_1_serie_ricorrente.html#ac8db274672c5c8af065c61c567312501":[0,0,2,5,0],
+"classmodel_1_1_serie_ricorrente.html#ace7606f7085c760ea2be39fc7f4c8810":[0,0,2,5,1],
+"classpersistence_1_1_persistenza_exception.html":[0,0,3,1],
+"classpersistence_1_1_persistenza_exception.html#ad27f72514ecb45cb0ed7a13e36c15f28":[0,0,3,1,0],
+"classpersistence_1_1_persistenza_exception.html#ad73ac4c42c0cf87c44d773ef5815673f":[0,0,3,1,1],
+"classpersistence_1_1_persistenza_exception.html#ae799824aee54d5dc1670b4135b31dfa1":[0,0,3,1,2],
+"classpersistence_1_1_persistenza_su_file.html":[0,0,3,2],
 "classpersistence_1_1_persistenza_su_file.html#a099c6c07c22d4cb240509ee3ad9421f6":[0,0,3,2,4],
 "classpersistence_1_1_persistenza_su_file.html#a205866a25983c07cae0cd3073fa183f4":[0,0,3,2,5],
 "classpersistence_1_1_persistenza_su_file.html#a3132b0cc69fe2ad31ee39d11c82f5860":[0,0,3,2,0],

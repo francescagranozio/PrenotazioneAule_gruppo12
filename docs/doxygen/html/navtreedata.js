@@ -44,7 +44,7 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "_app_8java.html",
-"classpersistence_1_1_persistenza_su_file.html#a099c6c07c22d4cb240509ee3ad9421f6"
+"classmodel_1_1_serie_ricorrente.html#ac8db274672c5c8af065c61c567312501"
 ];
 
 const SYNCONMSG = 'cliccare per disabilitare la sincronizzazione del pannello';
