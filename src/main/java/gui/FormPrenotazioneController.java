@@ -8,9 +8,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.ArrayList;
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
 import javafx.scene.Scene;
@@ -25,7 +23,6 @@ import javafx.stage.Stage;
 import model.Aula;
 import model.Docente;
 import model.Prenotazione;
-import model.SerieRicorrente;
 import model.TipoAttivita;
 import persistence.PersistenzaException;
 import service.DatiNonValidiException;
@@ -289,27 +286,8 @@ public class FormPrenotazioneController {
         if (!prenotazioni.isEmpty()) {
             testo.append("\n\n").append(titolo);
 
-            // Le occorrenze della stessa serie condividono lo stesso oggetto
-            // SerieRicorrente: le raggruppiamo per evitare un messaggio enorme.
-            Map<SerieRicorrente, List<Prenotazione>> serie = new LinkedHashMap<>();
             for (Prenotazione p : prenotazioni) {
-                if (p.getSerie() == null) {
-                    testo.append("\n- ").append(Avvisi.descrivi(p));
-                } else {
-                    serie.computeIfAbsent(p.getSerie(), chiave -> new ArrayList<>()).add(p);
-                }
-            }
-
-            for (List<Prenotazione> occorrenze : serie.values()) {
-                Prenotazione rappresentativa = occorrenze.get(0);
-                testo.append("\n- ").append(Avvisi.descrivi(rappresentativa));
-                if (occorrenze.size() > 1) {
-                    testo.append("\n  Serie ricorrente: ")
-                            .append(occorrenze.size())
-                            .append(" occorrenze in conflitto, fino al ")
-                            .append(rappresentativa.getSerie().getDataTermine())
-                            .append(".");
-                }
+                testo.append("\n- ").append(Avvisi.descrivi(p));
             }
         }
     }

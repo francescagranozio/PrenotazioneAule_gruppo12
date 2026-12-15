@@ -8,6 +8,7 @@ import java.util.List;
 import java.util.Optional;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
+import javafx.scene.control.TextArea;
 import javafx.scene.layout.Region;
 import model.Prenotazione;
 
@@ -27,6 +28,11 @@ public class Avvisi {
     private static final String TITOLO_INFO = "Informazione";
     private static final String TITOLO_CONFERMA = "Conferma";
     
+    /** Oltre questo numero di righe il testo viene mostrato in un'area con barra di scorrimento. */
+    private static final int RIGHE_MASSIME = 15;
+    /** Oltre questa lunghezza il testo viene mostrato in un'area con barra di scorrimento. */
+    private static final int CARATTERI_MASSIMI = 800;
+
     /** Formato di data e ora usato nei messaggi e negli elenchi. */
     static final DateTimeFormatter FORMATO_DATA_ORA = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
 
@@ -115,8 +121,12 @@ public class Avvisi {
      * @brief Crea una finestra di dialogo con il tipo, il titolo e il testo
      * indicati.
      *
-     * La finestra si adatta all'altezza del testo, così anche gli elenchi di
-     * prenotazioni sono mostrati per intero.
+     * Se il testo è breve la finestra si adatta alla sua altezza. Se supera
+     * RIGHE_MASSIME righe o CARATTERI_MASSIMI caratteri, ad esempio un lungo
+     * elenco di prenotazioni in conflitto o una riga con molte date, il testo
+     * viene mostrato in un'area di sola lettura con la
+     * barra di scorrimento: così la finestra non esce dallo schermo e i
+     * pulsanti restano sempre visibili, ma l'elenco è comunque completo.
      *
      * @param[in] tipo il tipo di finestra
      * @param[in] titolo il titolo della finestra
@@ -127,8 +137,18 @@ public class Avvisi {
         Alert alert = new Alert(tipo);
         alert.setTitle(titolo);
         alert.setHeaderText(null);
-        alert.setContentText(messaggio);
-        alert.getDialogPane().setMinHeight(Region.USE_PREF_SIZE);
+        if (messaggio.split("\n", -1).length > RIGHE_MASSIME
+                || messaggio.length() > CARATTERI_MASSIMI) {
+            TextArea area = new TextArea(messaggio);
+            area.setEditable(false);
+            area.setWrapText(true);
+            area.setPrefRowCount(RIGHE_MASSIME);
+            area.setPrefColumnCount(60);
+            alert.getDialogPane().setContent(area);
+        } else {
+            alert.setContentText(messaggio);
+            alert.getDialogPane().setMinHeight(Region.USE_PREF_SIZE);
+        }
         alert.setResizable(true);
         return alert;
     }
