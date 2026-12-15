@@ -171,7 +171,7 @@ else archivio disponibile
       cancellazione usano l'istante
       letto da questo Clock.
     end note
-    CW -> CDI : inizializza(consultazione, formController)
+    CW -> CDI : inizializza(gestoreAule, consultazione,\nformController)
 
     CW -> CA : aggiorna()
     activate CA

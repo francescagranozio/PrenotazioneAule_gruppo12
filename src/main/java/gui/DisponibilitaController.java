@@ -67,7 +67,8 @@ public class DisponibilitaController {
     private FormPrenotazioneController formController; ///< form di inserimento condiviso
 
     /**
-     * @brief Riceve il servizio di consultazione e il form di inserimento.
+     * @brief Riceve il gestore delle aule, il servizio di consultazione e il
+     * form di inserimento.
      *
      * Chiamato da FinestraPrincipaleController.inizializza().
      *
@@ -134,7 +135,15 @@ public class DisponibilitaController {
         cercaAuleDisponibili(true);
     }
 
-    /** Esegue la ricerca indicando se deve essere mostrato l'avviso per lista vuota. */
+    /**
+     * @brief Esegue la ricerca con i criteri inseriti nella schermata.
+     *
+     * Usato sia dal pulsante Cerca sia da aggiorna(): solo nel primo caso,
+     * se non ci sono risultati, lo segnala con Avvisi.mostraInfo.
+     *
+     * @param[in] avvisaSeVuota true se va mostrato l'avviso quando nessuna
+     * aula è disponibile
+     */
     private void cercaAuleDisponibili(boolean avvisaSeVuota) {
         LocalTime oraInizio;
         LocalTime oraFine;
@@ -172,8 +181,10 @@ public class DisponibilitaController {
     /**
      * @brief Apre il form di inserimento con l'aula selezionata già scelta.
      *
-     * Se la prenotazione viene inserita ripete la ricerca perché l'aula
-     * potrebbe non essere più disponibile.
+     * Se l'aula non è più nell'archivio, perché eliminata dopo la ricerca,
+     * mostra un errore e aggiorna i risultati senza aprire il form. Se la
+     * prenotazione viene inserita ripete la ricerca perché l'aula potrebbe
+     * non essere più disponibile.
      */
     @FXML
     private void prenotaAulaSelezionata() {
@@ -191,6 +202,7 @@ public class DisponibilitaController {
     /**
      * @brief Aggiorna i risultati usando i criteri correnti.
      *
+     * Chiamato da FinestraPrincipaleController quando l'utente apre la scheda.
      * Se i criteri obbligatori non sono ancora compilati, svuota i risultati
      * senza mostrare un errore: la ricerca verrà eseguita quando l'utente
      * premerà Cerca.

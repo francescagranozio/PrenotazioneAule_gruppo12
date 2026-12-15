@@ -3,6 +3,7 @@ target/
 
 # Impostazioni personali degli IDE
 nbproject/private/
+nbactions.xml
 .idea/
 *.iml
 .vscode/

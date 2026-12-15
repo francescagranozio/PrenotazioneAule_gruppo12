@@ -109,9 +109,11 @@ package gui {
         - «FXML» tblAuleDisponibili : TableView<Aula>
         - «FXML» btnCerca : Button
         - «FXML» btnPrenota : Button
-        + inizializza(consultazione : ConsultazionePrenotazioni, formController : FormPrenotazioneController) : void
+        + inizializza(gestoreAule : GestoreAule, consultazione : ConsultazionePrenotazioni, formController : FormPrenotazioneController) : void
         - «FXML» initialize() : void
+        + aggiorna() : void
         - «FXML» cercaAuleDisponibili() : void
+        - cercaAuleDisponibili(avvisaSeVuota : boolean) : void
         - «FXML» prenotaAulaSelezionata() : void
         - mostraAule(aule : List<Aula>) : void
     }
@@ -129,6 +131,15 @@ package gui {
         - «FXML» confermaPrenotazione() : void
         - «FXML» annulla() : void
         - svuota() : void
+    }
+
+    class SelettoreOrario {
+        - SelettoreOrario()
+        ~ {static} ore() : List<String>
+        ~ {static} minuti() : List<String>
+        ~ {static} configura(selettore : ComboBox<String>) : void
+        - {static} nuovaCella() : ListCell<String>
+        - {static} valori(dimensione : int) : List<String>
     }
 
     class Avvisi {
@@ -177,6 +188,8 @@ FinestraPrincipaleController ..> FxmlForm : <<load>>
 
 PrenotazioniController --> "1" FormPrenotazioneController : formController
 DisponibilitaController --> "1" FormPrenotazioneController : formController
+DisponibilitaController ..> SelettoreOrario
+FormPrenotazioneController ..> SelettoreOrario
 
 AuleController +-- CriterioAule
 DocentiController +-- CriterioDocenti
@@ -188,6 +201,7 @@ DocentiController --> "1" GestoreDocenti : gestore
 DocentiController --> "1" ConsultazionePrenotazioni : consultazione
 PrenotazioniController --> "1" ConsultazionePrenotazioni : consultazione
 PrenotazioniController --> "1" GestorePrenotazioni : gestore
+DisponibilitaController --> "1" GestoreAule : gestoreAule
 DisponibilitaController --> "1" ConsultazionePrenotazioni : consultazione
 FormPrenotazioneController --> "1" GestorePrenotazioni : gestore
 FormPrenotazioneController --> "1" GestoreAule : gestoreAule

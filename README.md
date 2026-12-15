@@ -13,8 +13,8 @@ PrenotazioneAule è un software per la gestione delle prenotazioni delle aule de
 Il progetto va compilato ed eseguito con il **JDK 8 di Oracle (1.8.0_441)**, che include JavaFX.
 
 ## Documentazione
-- [Documento di Specifica dei Requisiti](docs/requisiti/documento_specifica_requisiti_v4.pdf)
-- [Documento di Progettazione](docs/progettazione/documento_di_progettazione_v4.pdf)
+- [Documento di Specifica dei Requisiti](docs/requisiti/documento_specifica_requisiti_v5.pdf)
+- [Documento di Progettazione](docs/progettazione/documento_di_progettazione_v5.pdf)
 - Documentazione Doxygen: si genera con `doxygen Doxyfile` dalla cartella del progetto; poi si apre `docs/doxygen/html/index.html` nel browser.
 
 ## Compilazione ed esecuzione

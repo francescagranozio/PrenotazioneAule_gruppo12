@@ -15,7 +15,7 @@ entity "p: Prenotazione" as P
 note over V
   Il pulsante "Cerca" è attivo solo se
   data, ora di inizio e ora di fine
-  sono compilate.
+  sono selezionate.
 end note
 
 note over AV
@@ -23,7 +23,7 @@ note over AV
   statiche (dialoghi JavaFX).
 end note
 
-Utente -> V : inserisce data, ora di inizio, ora di fine\ne, se vuole, la capienza minima; preme "Cerca"
+Utente -> V : sceglie data, ora di inizio e ora di fine,\nse vuole scrive la capienza minima; preme "Cerca"
 activate V
 V -> C : cercaAuleDisponibili()
 activate C
@@ -32,21 +32,21 @@ note right of C
   onAction="#cercaAuleDisponibili" nel file FXML.
 end note
 
-C -> C : legge data, ore e capienza minima da\ndpData, tfdOraInizio, tfdOraFine, tfdCapienzaMin
-C -> C : converte le ore in LocalTime (hh:mm)\ne la capienza, se indicata, in int
+C -> C : legge data, ore, minuti e capienza minima da\ndpData, cmbOraInizio, cmbMinutiInizio, cmbOraFine,\ncmbMinutiFine, tfdCapienzaMinima
+C -> C : costruisce oraInizio e oraFine (LocalTime)\ne converte la capienza, se indicata, in int
 
-alt formato di un'ora o della capienza non valido
+alt ora o capienza minima non valida
 
     C -> AV : mostraErrore(messaggio)
     activate AV
-    AV -> Utente : mostra l'errore sul formato
+    AV -> Utente : mostra l'errore
     deactivate AV
     note over C, P
       ConsultazionePrenotazioni
       non viene invocata.
     end note
 
-else formato valido
+else valori validi
 
     alt capienza minima non indicata
         C -> CP : cercaAuleDisponibili(data, oraInizio, oraFine)
