@@ -89,7 +89,7 @@ Il form di prenotazione (Figura~\ref{fig:ui-form}) si apre in una finestra modal
 
 L'aula e il docente si scelgono da due menu. L'aula è descritta con codice, nome, edificio, piano e capienza, il docente con cognome, nome ed e-mail. Nei menu compaiono solo aule e docenti non eliminati. Seguono il tipo di attività (lezione, esame, seminario o altro) e la denominazione, ad esempio il nome del corso. Inizio e fine hanno ciascuno una data e un orario. La data di fine viene proposta uguale a quella di inizio, ma si può cambiare quando una prenotazione occupa più giorni.
 
-Per una prenotazione ricorrente si seleziona \emph{Ripeti ogni settimana} e si indica nel campo \emph{Fino al} la data dell'ultima ripetizione. Il campo resta disabilitato finché la casella non è selezionata, così non si può indicare una data di termine per una prenotazione singola. \emph{Conferma} è il pulsante predefinito e si può attivare anche con il tasto Invio. \emph{Annulla} chiude il form senza salvare.
+Per una prenotazione ricorrente si seleziona \emph{Ripeti ogni settimana} e si indica nel campo \emph{Data di termine} la data dell'ultima ripetizione. Il campo resta disabilitato finché la casella non è selezionata, così non si può indicare una data di termine per una prenotazione singola. \emph{Conferma} è il pulsante predefinito e si può attivare anche con il tasto Invio. \emph{Annulla} chiude il form senza salvare.
 
 \begin{figure}[H]
   \centering
@@ -114,6 +114,7 @@ Nel progettare le schermate abbiamo seguito alcuni criteri comuni.
 
 \begin{itemize}
   \item \textbf{Prevenire gli errori invece di segnalarli.} I pulsanti che non hanno senso nella situazione corrente sono disabilitati: Modifica ed Elimina senza una selezione, Cancella prenotazione su una prenotazione già iniziata, Cancella serie su una prenotazione singola, Cerca senza data e orari. Per lo stesso motivo codice ed e-mail diventano di sola lettura durante la modifica e la data di termine si attiva solo per le prenotazioni ricorrenti.
+  \item \textbf{Indicare che cosa va compilato.} Ogni campo ha un'etichetta con il nome del dato, lo stesso usato nel documento dei requisiti, e i campi obbligatori sono segnati con un asterisco, spiegato da una nota sotto il form. L'unico campo facoltativo, la capienza minima nella ricerca delle aule disponibili, non ha l'asterisco e mostra il suggerimento \emph{facoltativa}. Nei campi di date e orari è indicato il formato richiesto (gg/mm/aaaa e hh:mm).
   \item \textbf{Chiedere conferma prima delle operazioni che cancellano dati.} Eliminazioni e cancellazioni non si possono annullare, quindi l'applicazione chiede sempre conferma e, quando sono coinvolte più prenotazioni, le mostra.
   \item \textbf{Spiegare perché un'operazione non è riuscita.} I messaggi di errore indicano la causa e, se dipende da altre prenotazioni, le elencano. Dopo un errore i dati inseriti non vanno persi.
   \item \textbf{Coerenza tra le schermate.} Le schede hanno la stessa disposizione e lo stesso stile, e operazioni simili hanno lo stesso nome e la stessa posizione nelle varie schede.

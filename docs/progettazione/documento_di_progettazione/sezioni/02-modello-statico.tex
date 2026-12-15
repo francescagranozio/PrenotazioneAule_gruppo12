@@ -204,7 +204,7 @@ Eccezioni del package service & Funzionale & Ognuna rappresenta un solo tipo di 
 File FXML del package gui & Non applicabile & Non sono classi e non hanno metodi: descrivono solo i componenti di una schermata e la loro disposizione. \\ \hline
 Controller del package gui & Comunicazionale & Gestiscono le diverse azioni di una schermata lavorando sugli stessi componenti grafici e sugli stessi service. \\ \hline
 FinestraPrincipaleController, FormPrenotazioneController & Funzionale & Il primo collega le schede ai service e aggiorna la scheda selezionata, il secondo gestisce l'inserimento di una prenotazione. \\ \hline
-Avvisi & Logica & Raggruppa operazioni simili (mostrare un messaggio) usate in contesti diversi. L'abbiamo accettato perché i metodi sono pochi e brevi, non hanno stato e permettono di non ripetere la costruzione delle finestre di dialogo in ogni controller \\ \hline
+Avvisi & Logica & Raggruppa operazioni simili (mostrare un messaggio) usate in contesti diversi. L'abbiamo accettato perché i metodi sono pochi e brevi, non hanno stato e permettono di non ripetere la costruzione delle finestre di dialogo in ogni controller. \\ \hline
 App & Temporale & Contiene le operazioni eseguite all'avvio del programma. È voluto: concentrare la creazione degli oggetti in un solo punto evita che le altre classi creino da sole le classi concrete che usano. \\ \hline
 \end{tabella}
 
@@ -239,13 +239,13 @@ A parte il legame tra un file FXML e il suo controller, descritto in tabella, no
 \textbf{Segregazione delle interfacce (ISP).} L'unica interfaccia del progetto, Persistenza, ha due metodi strettamente collegati. Chi la implementa non è costretto a scrivere metodi che non gli servono.
 
 \clearpage
-\textbf{Inversione delle dipendenze (DIP).} I gestori dipendono dall'interfaccia Persistenza e non da PersistenzaSuFile. Le finestre di messaggio sono create solo in Avvisi, la ricerca per codice ed e-mail sta solo nell'archivio, e lo stesso form invece di leggere direttamente l'ora di sistema. In entrambi i casi la dipendenza concreta viene scelta da App, e nei test si può sostituire.
+\textbf{Inversione delle dipendenze (DIP).} I gestori dipendono dall'interfaccia Persistenza e non da PersistenzaSuFile. Allo stesso modo GestorePrenotazioni e ConsultazionePrenotazioni ricevono un Clock invece di leggere direttamente l'ora di sistema. In entrambi i casi la dipendenza concreta viene scelta da App, e nei test si può sostituire.
 
 \textbf{Altre buone pratiche.}
 
 \begin{itemize}
 \item
-  \emph{Nessuna duplicazione.} Le regole di validazione sono scritte una volta sola, in metodi privati: quelli che controllano i campi valgono sia per l'inserimento sia per la modifica, quelli sull'unicità solo per l'inserimento. siSovrappone è usato per i conflitti e per le aule libere, e filtraPerAula è riusato dalla ricerca delle disponibilità. I messaggi all'utente sono costruiti solo in Avvisi, e lo stesso form di prenotazione serve due schermate.
+  \emph{Nessuna duplicazione.} Le regole di validazione sono scritte una volta sola, in metodi privati: quelli che controllano i campi valgono sia per l'inserimento sia per la modifica, quelli sull'unicità solo per l'inserimento. siSovrappone è usato per i conflitti e per le aule libere, e filtraPerAula è riusato dalla ricerca delle disponibilità. Le finestre di messaggio sono create solo in Avvisi, la ricerca per codice ed e-mail sta solo nell'archivio, e lo stesso form di prenotazione serve due schermate.
 \item
   \emph{Incapsulamento.} Gli attributi sono privati e l'archivio non espone le proprie liste in forma modificabile.
 \item
