@@ -92,7 +92,7 @@ public class FinestraPrincipaleController {
         auleController.inizializza(gestoreAule, consultazione);
         docentiController.inizializza(gestoreDocenti, consultazione);
         prenotazioniController.inizializza(consultazione, gestorePrenotazioni, form, orologio);
-        disponibilitaController.inizializza(consultazione, form);
+        disponibilitaController.inizializza(gestoreAule, consultazione, form);
         auleController.aggiorna();
 
     }
@@ -100,10 +100,10 @@ public class FinestraPrincipaleController {
     /**
      * @brief Ricarica i dati della scheda appena selezionata.
      *
-     * Riconosce la scheda confrontandola con i campi tabAule, tabDocenti e
-     * tabPrenotazioni, e chiama aggiorna() sul controller corrispondente. La
-     * scheda Aule disponibili (tabDisponibilita) non va aggiornata: mostra risultati solo dopo una
-     * ricerca.
+     * Riconosce la scheda confrontandola con i campi tabAule, tabDocenti,
+     * tabPrenotazioni e tabDisponibilita, e chiama aggiorna() sul controller
+     * corrispondente. La scheda Aule disponibili mantiene i criteri inseriti,
+     * ma ricarica i risultati quando viene aperta.
      *
      * @param[in] scheda la scheda selezionata
      */
@@ -114,6 +114,8 @@ public class FinestraPrincipaleController {
             docentiController.aggiorna();
         } else if (scheda == tabPrenotazioni) {
             prenotazioniController.aggiorna();
+        } else if (scheda == tabDisponibilita) {
+            disponibilitaController.aggiorna();
         }
     }
 }

@@ -148,9 +148,13 @@ public class FormPrenotazioneController {
             finestra.setScene(new Scene(root));
         }
         svuota();
-        cmbAula.setItems(FXCollections.observableArrayList(gestoreAule.getAule()));
+        List<Aula> aule = gestoreAule.getAule();
+        cmbAula.setItems(FXCollections.observableArrayList(aule));
         cmbDocente.setItems(FXCollections.observableArrayList(gestoreDocenti.getDocentiOrdinati()));
-        cmbAula.setValue(aulaPreselezionata);
+        // Si preseleziona l'aula dell'archivio con lo stesso codice: se l'aula
+        // ricevuta è stata rimossa o eliminata, nessuna aula viene preselezionata.
+        int indice = aule.indexOf(aulaPreselezionata);
+        cmbAula.setValue(indice >= 0 ? aule.get(indice) : null);
         prenotazioneInserita = false;
         finestra.showAndWait();
         return prenotazioneInserita;

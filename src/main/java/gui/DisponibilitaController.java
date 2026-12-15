@@ -18,6 +18,7 @@ import javafx.scene.control.cell.PropertyValueFactory;
 import model.Aula;
 import service.ConsultazionePrenotazioni;
 import service.DatiNonValidiException;
+import service.GestoreAule;
 
 /**
  * @brief Controller della schermata DisponibilitaView.fxml: gestisce la ricerca
@@ -28,6 +29,8 @@ public class DisponibilitaController {
     private static final String ERRORE_ORARI
             = "Ora di inizio e ora di fine vanno scritte nel formato hh:mm, ad esempio 09:30.";
     private static final String ERRORE_CAPIENZA_MINIMA = "La capienza minima deve essere un numero intero positivo.";
+    private static final String ERRORE_AULA_NON_DISPONIBILE
+            = "L'aula selezionata non è più disponibile. La ricerca è stata aggiornata.";
     private static final String NESSUN_RISULTATO = "Nessuna aula è disponibile con i criteri indicati.";
 
     @FXML
@@ -55,6 +58,7 @@ public class DisponibilitaController {
     @FXML
     private Button btnPrenota;                     ///< pulsante Prenota
 
+    private GestoreAule gestoreAule; ///< archivio corrente delle aule
     private ConsultazionePrenotazioni consultazione; ///< consultazione delle prenotazioni
     private FormPrenotazioneController formController; ///< form di inserimento condiviso
 
@@ -63,11 +67,14 @@ public class DisponibilitaController {
      *
      * Chiamato da FinestraPrincipaleController.inizializza().
      *
+     * @param[in] gestoreAule il gestore delle aule correnti
      * @param[in] consultazione il servizio di consultazione delle prenotazioni
      * @param[in] formController il controller del form di inserimento
-     * @pre consultazione != null e formController != null
+     * @pre nessun parametro è null
      */
-    public void inizializza(ConsultazionePrenotazioni consultazione,FormPrenotazioneController formController) {
+    public void inizializza(GestoreAule gestoreAule, ConsultazionePrenotazioni consultazione,
+            FormPrenotazioneController formController) {
+        this.gestoreAule = gestoreAule;
         this.consultazione = consultazione;
         this.formController = formController;
     }
@@ -107,6 +114,11 @@ public class DisponibilitaController {
      */
     @FXML
     private void cercaAuleDisponibili() {
+        cercaAuleDisponibili(true);
+    }
+
+    /** Esegue la ricerca indicando se deve essere mostrato l'avviso per lista vuota. */
+    private void cercaAuleDisponibili(boolean avvisaSeVuota) {
         LocalTime oraInizio;
         LocalTime oraFine;
         try {
@@ -133,7 +145,7 @@ public class DisponibilitaController {
             return;
         }
         mostraAule(aule);
-        if (aule.isEmpty()) {
+        if (avvisaSeVuota && aule.isEmpty()) {
             Avvisi.mostraInfo(NESSUN_RISULTATO);
         }
     }
@@ -146,11 +158,31 @@ public class DisponibilitaController {
      */
     @FXML
     private void prenotaAulaSelezionata() {
-        
         Aula aula = tblAuleDisponibili.getSelectionModel().getSelectedItem();
+        if (gestoreAule.getAule().indexOf(aula) < 0) {
+            Avvisi.mostraErrore(ERRORE_AULA_NON_DISPONIBILE);
+            aggiorna();
+            return;
+        }
         if (formController.apri(aula)) {
             cercaAuleDisponibili();
         }
+    }
+
+    /**
+     * @brief Aggiorna i risultati usando i criteri correnti.
+     *
+     * Se i criteri obbligatori non sono ancora compilati, svuota i risultati
+     * senza mostrare un errore: la ricerca verrà eseguita quando l'utente
+     * premerà Cerca.
+     */
+    public void aggiorna() {
+        if (dpData.getValue() == null || tfdOraInizio.getText().trim().isEmpty()
+                || tfdOraFine.getText().trim().isEmpty()) {
+            mostraAule(FXCollections.observableArrayList());
+            return;
+        }
+        cercaAuleDisponibili(false);
     }
 
     /**
