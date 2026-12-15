@@ -14,6 +14,7 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.util.StringConverter;
 import model.Aula;
 import model.Prenotazione;
 import persistence.PersistenzaException;
@@ -134,6 +135,19 @@ public class AuleController {
         colPiano.setCellValueFactory(new PropertyValueFactory<>("piano"));
         colCapienza.setCellValueFactory(new PropertyValueFactory<>("capienza"));
 
+        cmbCriterio.setConverter(new StringConverter<Criterio>() {
+            @Override
+            public String toString(Criterio criterio) {
+                return criterio == null ? "" : criterio.name().replace('_', ' ');
+            }
+
+            @Override
+            public Criterio fromString(String testo) {
+                return testo == null || testo.trim().isEmpty()
+                        ? null
+                        : Criterio.valueOf(testo.replace(' ', '_'));
+            }
+        });
         cmbCriterio.setItems(FXCollections.observableArrayList(Criterio.values()));
         cmbCriterio.getSelectionModel().selectFirst();
 
