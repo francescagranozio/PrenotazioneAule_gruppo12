@@ -54,6 +54,7 @@ public class DocentiController {
     private static final String NESSUN_RISULTATO = "Nessun docente corrisponde alla ricerca.";
     private static final String ESITO_INSERIMENTO = "Docente registrato.";
     private static final String ESITO_MODIFICA = "Docente modificato.";
+    private static final String NESSUNA_MODIFICA = "Nessuna modifica effettuata.";
     private static final String ESITO_ELIMINAZIONE = "Docente eliminato.";
 
 
@@ -209,10 +210,22 @@ public class DocentiController {
     @FXML
     private void modificaDocente() {
         Docente docente = tblDocenti.getSelectionModel().getSelectedItem();
+        if (docente == null) {
+            return;
+        }
         Docente nuoviDati = new Docente(docente.getEmail(), tfdNome.getText().trim(), tfdCognome.getText().trim());
+        if (docente.getNome().equals(nuoviDati.getNome())
+                && docente.getCognome().equals(nuoviDati.getCognome())) {
+            Avvisi.mostraInfo(NESSUNA_MODIFICA);
+            return;
+        }
         try {
             gestore.modifica(docente, nuoviDati);
-            aggiorna();
+            // Il docente è lo stesso oggetto già contenuto nella tabella.
+            // Forziamo il refresh per aggiornare subito le celle dopo i setter.
+            tblDocenti.refresh();
+            svuotaForm();
+            mostraDocenti(gestore.getDocentiOrdinati());
             Avvisi.mostraInfo(ESITO_MODIFICA);
         }catch (DatiNonValidiException e) {
             Avvisi.mostraErrore(e.getMessage());
@@ -267,6 +280,7 @@ public class DocentiController {
      */
     private void mostraDocenti(List<Docente> docenti) {
         tblDocenti.setItems(FXCollections.observableArrayList(docenti)); 
+        tblDocenti.refresh();
         
     }
     /**

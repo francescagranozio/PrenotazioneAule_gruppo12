@@ -64,6 +64,7 @@ public class AuleController {
     private static final String NESSUN_RISULTATO = "Nessuna aula corrisponde alla ricerca.";
     private static final String ESITO_INSERIMENTO = "Aula registrata.";
     private static final String ESITO_MODIFICA = "Aula modificata.";
+    private static final String NESSUNA_MODIFICA = "Nessuna modifica effettuata.";
     private static final String ESITO_ELIMINAZIONE = "Aula eliminata.";
 
     @FXML
@@ -161,6 +162,11 @@ public class AuleController {
                 tfdPiano.setText(String.valueOf(aula.getPiano()));
                 tfdCapienza.setText(String.valueOf(aula.getCapienza()));
                 tfdCodice.setEditable(false);
+            }
+        });
+        tfdEdificio.focusedProperty().addListener((osservato, prima, attivo) -> {
+            if (prima && !attivo) {
+                tfdEdificio.setText(normalizzaEdificio(tfdEdificio.getText()));
             }
         });
 
@@ -263,9 +269,19 @@ public class AuleController {
      */
     @FXML
     private void modificaAula() {
-         Aula aula = tblAule.getSelectionModel().getSelectedItem();
+        Aula aula = tblAule.getSelectionModel().getSelectedItem();
+        if (aula == null) {
+            return;
+        }
         Aula nuoviDati = leggiForm(aula.getCodice());
         if (nuoviDati == null) {
+            return;
+        }
+        if (aula.getNome().equals(nuoviDati.getNome())
+                && aula.getEdificio().equals(nuoviDati.getEdificio())
+                && aula.getPiano() == nuoviDati.getPiano()
+                && aula.getCapienza() == nuoviDati.getCapienza()) {
+            Avvisi.mostraInfo(NESSUNA_MODIFICA);
             return;
         }
         try {
@@ -276,7 +292,11 @@ public class AuleController {
                 return;
             }
             gestore.modifica(aula, nuoviDati);
-            aggiorna();
+            // L'aula è lo stesso oggetto già contenuto nella tabella.
+            // Forziamo il refresh per mostrare subito i valori aggiornati.
+            tblAule.refresh();
+            svuotaForm();
+            mostraAule(gestore.getAule());
             Avvisi.mostraInfo(ESITO_MODIFICA);
         } catch (DatiNonValidiException e) {
             Avvisi.mostraErrore(e.getMessage());
@@ -331,6 +351,7 @@ public class AuleController {
      */
     private void mostraAule(List<Aula> aule) {
         tblAule.setItems(FXCollections.observableArrayList(aule));
+        tblAule.refresh();
 
     }
 
@@ -377,7 +398,24 @@ public class AuleController {
             Avvisi.mostraErrore(ERRORE_CAPIENZA);
             return null;
         }
-        return new Aula(codice, tfdNome.getText().trim(), tfdEdificio.getText().trim(), piano, capienza);
+        String edificio = normalizzaEdificio(tfdEdificio.getText());
+        tfdEdificio.setText(edificio);
+        return new Aula(codice, tfdNome.getText().trim(), edificio, piano, capienza);
+    }
+
+    /**
+     * @brief Completa il prefisso dell'edificio inserito dall'utente.
+     *
+     * Accetta sia "I" sia "Edificio I" e restituisce sempre il formato
+     * uniforme "Edificio I".
+     */
+    private String normalizzaEdificio(String edificio) {
+        String valore = edificio == null ? "" : edificio.trim();
+        if (valore.regionMatches(true, 0, "Edificio", 0, "Edificio".length())) {
+            String resto = valore.substring("Edificio".length()).trim();
+            return resto.isEmpty() ? "Edificio" : "Edificio " + resto;
+        }
+        return valore.isEmpty() ? "" : "Edificio " + valore;
     }
 }
 
